@@ -5,10 +5,10 @@ Run with the Python 3.11 voice venv:
     HF_HOME="$PWD/.cache/hf" .cache/voice-venv/bin/python video/clone_voice.py
 
 Inputs (local only, never committed):
-  .cache/voice/ref-10s.wav          - 10.9s clip of 我的科普录音.m4a, 24kHz mono
+  .cache/voice/ref-6.4s.wav         - 6.4s clip ending in silence, 24kHz mono
   .cache/voice/user-reference.m4a   - original user recording (voice sample)
 
-Output: video/motion-build/clone-raw/v01.wav … v08.wav (24kHz mono)
+Output: video/motion-build/clone-raw2/v01.wav … v08.wav (24kHz mono)
 The clips are aligned to the timing of the previous voice-over so the motion
 timeline stays in sync. Voice cloning consent: user supplied the recording for
 this project.
@@ -31,9 +31,9 @@ from f5_tts_mlx.cfm import F5TTS
 from f5_tts_mlx.generate import FRAMES_PER_SEC, SAMPLE_RATE, TARGET_RMS
 from f5_tts_mlx.utils import convert_char_to_pinyin
 
-REF = PROJECT / ".cache" / "voice" / "ref-10s.wav"
-REF_TEXT = "大家好，今天我们来聊一聊人工智能。你有没有想过，为什么有些大模型拥有如此庞大的参数规模？"
-OUT = HERE / "motion-build" / "clone-raw"
+REF = PROJECT / ".cache" / "voice" / "ref-6.4s.wav"
+REF_TEXT = "大家好，今天我们来聊一聊人工智能。"
+OUT = HERE / "motion-build" / "clone-raw2"
 
 # Same script as build_motion_video.py, with a few pronunciation-oriented
 # number/letter spellings for the cloned voice.
@@ -51,9 +51,22 @@ SAYS = [
     "结果，相对深度求索六十七 B，KV 缓存减少百分之九十三点三。最大吞吐量提升至五点七六倍；支持十二万八千上下文，每个 token 只激活两百一十亿个参数。",
     "这就是 MLA。用一张低秩摘要卡，换掉了完整的 K 和 V。完整图解，在 DeepSeek Papers。",
 ]
-# The final cut generated scenes 5, 7 and 8 as shorter phrase chunks (for
-# clearer articulation) then concatenated them; the durations above are the
-# final scene totals.
+# Final takes. Scenes 5, 7 and 8 are generated as short phrase chunks and
+# concatenated for clearer articulation. (text, target_seconds, seed)
+TAKES = [
+    [(SAYS[0], 6.892, 20261221)],
+    [(SAYS[1], 7.276, 20261222)],
+    [(SAYS[2], 8.481333, 20261223)],
+    [(SAYS[3], 6.540, 20261224)],
+    [("一张五百一十二维的卡片，就装下一个 token 的键和值。", 5.4, 20261235),
+     ("需要的时候再展开；更妙的是，连展开都能被吸收进查询和输出的矩阵里。", 6.6, 20261236)],
+    [(SAYS[5], 7.233333, 20261226)],
+    [("结果，相对深度求索六十七 B，KV 缓存减少百分之九十三点三。", 5.8, 20261237),
+     ("最大吞吐量提升至五点七六倍；支持十二万八千上下文，每个 token 只激活两百一十亿个参数。", 8.2, 20261238)],
+    [("这就是 MLA。", 2.4, 20261239),
+     ("用一张低秩摘要卡，换掉了完整的 K 和 V。", 3.9, 20261240),
+     ("完整图解，在 DeepSeek Papers。", 2.5, 20261241)],
+]
 
 
 def main():
@@ -71,30 +84,32 @@ def main():
     f5 = F5TTS.from_pretrained("lucasnewman/f5-tts-mlx")
     print("model loaded; reference", round(ref_duration, 2), "s", flush=True)
 
-    for i, (text, target) in enumerate(zip(SAYS, TARGET_DURATIONS), 1):
+    for i, chunks in enumerate(TAKES, 1):
         out = OUT / f"v{i:02d}.wav"
         if out.exists() and "--force" not in sys.argv:
             print("skip existing", out.name, flush=True)
             continue
-        total = ref_duration + target
-        frames = int(round(total * FRAMES_PER_SEC))
-        txt = convert_char_to_pinyin([REF_TEXT + " " + text])
-        wave, _ = f5.sample(
-            mx.expand_dims(audio, axis=0),
-            text=txt,
-            duration=frames,
-            steps=16,
-            method="rk4",
-            cfg_strength=2.0,
-            sway_sampling_coef=-1.0,
-            seed=20261220 + i,
-        )
-        wave = wave[ref_samples:]
-        mx.eval(wave)
-        data = np.asarray(wave, dtype=np.float32)
+        pieces = []
+        for text, target, seed in chunks:
+            total = ref_duration + target
+            frames = int(round(total * FRAMES_PER_SEC))
+            txt = convert_char_to_pinyin([REF_TEXT + " " + text])
+            wave, _ = f5.sample(
+                mx.expand_dims(audio, axis=0),
+                text=txt,
+                duration=frames,
+                steps=16,
+                method="rk4",
+                cfg_strength=2.0,
+                sway_sampling_coef=-1.0,
+                seed=seed,
+            )
+            wave = wave[ref_samples:]
+            mx.eval(wave)
+            pieces.append(np.asarray(wave, dtype=np.float32))
+        data = np.concatenate(pieces)
         sf.write(out, data, SAMPLE_RATE)
         print("wrote", out.name, round(len(data) / SAMPLE_RATE, 2), "s", flush=True)
-
 
 if __name__ == "__main__":
     main()

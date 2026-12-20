@@ -412,7 +412,7 @@ def scene3(d, img, lt, dur):
         for i0, i1, cx, name in groups:
             rounded(d, (cx - 158, 700, cx + 158, 824), 22, fill=(15, 48, 41), outline=CYAN_D, width=2)
             d.text((cx, 722), "KV", font=f_mono(64), fill=CYAN, anchor="ma")
-            d.text((cx, 800), name, font=f_sans(26), fill=MUTED, anchor="ma")
+            d.text((cx, 776), name, font=f_sans(26), fill=MUTED, anchor="ma")
             for i in range(i0, i1):
                 arrow(d, (xs[i], 402), (cx - 90 + (i - i0) * 60, 696), width=2, head=13, color=CYAN_D)
     else:
@@ -613,7 +613,7 @@ def scene8(d, img, lt, dur):
                   outline=CYAN_DD, width=2)
     d.rounded_rectangle((84, 1190, 996, 1300), 24, fill=(8, 25, 21), outline=(42, 95, 82), width=2)
     d.text((540, 1210), "lingodan.github.io/deepseek-learning", font=f_mono(34), fill=CYAN, anchor="ma")
-    d.text((540, 1270), "DeepSeek Papers · 完整双语 · 公式 · 互动实验", font=f_sans(28), fill=MUTED, anchor="ma")
+    d.text((540, 1249), "DeepSeek Papers · 完整双语 · 公式 · 互动实验", font=f_sans(28), fill=MUTED, anchor="ma")
 
 
 DRAW = [scene1, scene2, scene3, scene4, scene5, scene6, scene7, scene8]
