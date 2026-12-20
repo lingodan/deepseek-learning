@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="词嵌入：把 token ID 查表变成一个可训练的稠密向量。">
+  <meta name="color-scheme" content="light dark">
+  <title>词嵌入（Embedding） · DeepSeek Papers 论文研读室</title>
+  <script>try{var s=JSON.parse(localStorage.getItem('deeppapers:v1')||'{}');var t=s.theme||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+  <script defer src="../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script defer src="../assets/data.js"></script>
+  <script defer src="../assets/app.js"></script>
+  
+</head>
+<body data-page="term" data-root="../" data-slug="embedding">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="../index.html" aria-label="DeepSeek Papers 首页"><span class="brand-mark">DS</span>DeepSeek Papers<small>论文研读室</small></a>
+      <nav class="site-nav" aria-label="主导航"><a href="../index.html">首页</a><a href="../index.html#papers">论文库</a><a href="../paths.html">学习路线</a><a href="../graph.html">图谱</a><a href="../glossary.html" class="active">术语</a><a href="../lab.html">实验室</a><a href="../me.html">我的学习</a></nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+
+<div class="shell term-page">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span>/</span><a href="../glossary.html">术语</a><span>/</span><span class="here">词嵌入</span></nav>
+  <header class="page-header">
+    <p class="eyebrow">Term · embedding</p>
+    <h1>词嵌入</h1>
+    <p class="term-en">Embedding · Token Embedding</p>
+    <p class="lede" style="margin-top:16px">把 token ID 查表变成一个可训练的稠密向量。</p>
+    <div class="mastery-row">
+      <button class="mastery-btn" type="button" data-mastery="learning">在学</button>
+      <button class="mastery-btn" type="button" data-mastery="mastered">✓ 已掌握</button>
+      <button class="mastery-btn" type="button" data-mastery="review">↻ 要复习</button>
+    </div>
+    <div class="paper-actions">
+      <button class="btn quiet" type="button" data-back>← 返回刚才的阅读</button>
+      <a class="btn quiet" href="../glossary.html">全部术语</a>
+    </div>
+  </header>
+  <div class="term-detail-grid">
+    <div class="prose" data-term-scope>
+      <div class="term-field"><h2>一句话解释</h2><p>把 token ID 查表变成一个可训练的稠密向量。</p></div>
+      <div class="term-field"><h2>通俗类比</h2><p class="analogy">给每个词一张可学习的“特征卡”；意思相近的词，卡上的数字也会慢慢靠近。</p></div>
+      <div class="term-field"><h2>专业定义</h2><p>一个 $V	imes d$ 的查找表：第 $i$ 行是 token $i$ 的向量表示。</p></div>
+      <div class="term-field"><h2>工作原理</h2><p>输入 token ID → 查表 → 得到 $d$ 维向量；位置还需要额外的位置编码（如 RoPE）。</p></div>
+      <div class="term-field"><h2>数学表达</h2><div class="math">$\mathbf{e}_i=E[t_i],\quad E\in\mathbb{R}^{V\times d}$。</div></div>
+      <div class="term-field"><h2>工程示例</h2><p>一句话 10 个 token、$d=5120$ 时，嵌入矩阵每行有 5120 个数；但一次只取出这 10 行。</p></div>
+      <div class="term-field"><h2>相关概念</h2><div class="related-links"><a class="tag green" href="token.html">词元</a><a class="tag green" href="attention.html">注意力</a><a class="tag green" href="rope.html">旋转位置编码</a></div></div>
+      <div class="term-field"><h2>出现在这些论文</h2><div class="related-links"><a class="tag" href="../papers/deepseek-v2.html">DeepSeek-V2</a> <a class="tag" href="../papers/deepseek-v3.html">DeepSeek-V3</a></div></div>
+    </div>
+    <aside class="paper-side">
+      <div class="side-card"><h3>怎么往前走</h3><p>先把“一句话解释”和“类比”讲给一个没读过论文的人听；再尝试从专业定义里指出一个边界条件。</p></div>
+      <div class="side-card"><h3>术语的边界</h3><p>类比只是脚手架，不是定义。比如 KV cache 不是“永久记忆”，MoE 也不是“多模型投票”。</p></div>
+    </aside>
+  </div>
+</div>
+
+  </main>
+  <footer class="footer">
+    <div class="shell foot-row">
+      <div><strong>DeepSeek Papers</strong> · 独立学习项目，不是 DeepSeek 官方产品。论文原文版权归原作者；本项目的解读为 AI 辅助生成，引用请以 arXiv 原文为准。</div>
+      <div><a href="../about.html">关于本项目</a> · <a href="../index.html#papers">论文库</a> · Sprint 1 · 2026-12-20</div>
+    </div>
+  </footer>
+</body>
+</html>

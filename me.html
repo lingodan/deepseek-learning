@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DeepSeek Papers 的个人学习中心：本地阅读进度、收藏、笔记与导出。">
+  <meta name="color-scheme" content="light dark">
+  <title>我的学习 · DeepSeek Papers 论文研读室</title>
+  <script>try{var s=JSON.parse(localStorage.getItem('deeppapers:v1')||'{}');var t=s.theme||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <script defer src="assets/vendor/katex/katex.min.js"></script>
+  <script defer src="assets/vendor/katex/auto-render.min.js"></script>
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/app.js"></script>
+  
+</head>
+<body data-page="me" data-root="" >
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="index.html" aria-label="DeepSeek Papers 首页"><span class="brand-mark">DS</span>DeepSeek Papers<small>论文研读室</small></a>
+      <nav class="site-nav" aria-label="主导航"><a href="index.html">首页</a><a href="index.html#papers">论文库</a><a href="paths.html">学习路线</a><a href="graph.html">图谱</a><a href="glossary.html">术语</a><a href="lab.html">实验室</a><a href="me.html" class="active">我的学习</a></nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+
+<header class="page-header">
+  <div class="shell">
+    <p class="eyebrow">Personal Learning Centre · 我的学习</p>
+    <h1>你的学习，只存在本地</h1>
+    <p class="lede">阅读进度、收藏段落、读书笔记、术语掌握都保存在这个浏览器的 localStorage 里。这里可以导出 JSON 作为备份，也可以导出 Markdown 笔记放进 Obsidian。</p>
+  </div>
+</header>
+<div class="shell" style="padding-bottom:60px">
+  <div class="me-grid">
+    <div class="me-stat"><span class="big" data-me-stat="started">0</span><span>已开始阅读的论文</span></div>
+    <div class="me-stat"><span class="big" data-me-stat="read">0</span><span>已标记读完的章节</span></div>
+    <div class="me-stat"><span class="big" data-me-stat="favorites">0</span><span>收藏的重点段落</span></div>
+    <div class="me-stat"><span class="big" data-me-stat="notes">0</span><span>写过笔记的论文</span></div>
+    <div class="me-stat"><span class="big" data-me-stat="mastered">0</span><span>已掌握的术语</span></div>
+    <div class="me-stat"><span class="big">25</span><span>论文库总篇数（元数据）</span></div>
+  </div>
+  <section class="me-section"><h2>阅读进度</h2><div id="meProgress"></div></section>
+  <section class="me-section"><h2>收藏段落</h2><div id="meFavorites"></div></section>
+  <section class="me-section"><h2>我的笔记</h2><div id="meNotes"></div></section>
+  <section class="me-section"><h2>术语掌握</h2><div id="meTerms"></div></section>
+  <section class="me-section">
+    <h2>数据与导出</h2>
+    <p class="muted">你的数据不会上传到任何服务器。导出的 JSON 可再导入；Markdown 可放入 Obsidian。</p>
+    <div class="data-actions">
+      <button class="btn quiet" id="exportJson" type="button">导出进度 JSON</button>
+      <button class="btn quiet" id="exportMarkdown" type="button">导出 Markdown 笔记</button>
+      <button class="btn quiet" id="importJson" type="button">导入 JSON</button>
+      <input type="file" id="importFile" accept="application/json,.json">
+      <button class="btn quiet" id="resetState" type="button">清空全部记录</button>
+    </div>
+  </section>
+</div>
+
+  </main>
+  <footer class="footer">
+    <div class="shell foot-row">
+      <div><strong>DeepSeek Papers</strong> · 独立学习项目，不是 DeepSeek 官方产品。论文原文版权归原作者；本项目的解读为 AI 辅助生成，引用请以 arXiv 原文为准。</div>
+      <div><a href="about.html">关于本项目</a> · <a href="index.html#papers">论文库</a> · Sprint 1 · 2026-12-20</div>
+    </div>
+  </footer>
+</body>
+</html>

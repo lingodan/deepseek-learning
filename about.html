@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="关于 DeepSeek Papers 项目：当前状态、内容边界、技术选择与版权说明。">
+  <meta name="color-scheme" content="light dark">
+  <title>关于 · DeepSeek Papers 论文研读室</title>
+  <script>try{var s=JSON.parse(localStorage.getItem('deeppapers:v1')||'{}');var t=s.theme||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <script defer src="assets/vendor/katex/katex.min.js"></script>
+  <script defer src="assets/vendor/katex/auto-render.min.js"></script>
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/app.js"></script>
+  
+</head>
+<body data-page="about" data-root="" >
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="index.html" aria-label="DeepSeek Papers 首页"><span class="brand-mark">DS</span>DeepSeek Papers<small>论文研读室</small></a>
+      <nav class="site-nav" aria-label="主导航"><a href="index.html">首页</a><a href="index.html#papers">论文库</a><a href="paths.html">学习路线</a><a href="graph.html">图谱</a><a href="glossary.html">术语</a><a href="lab.html">实验室</a><a href="me.html">我的学习</a></nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+
+<header class="page-header">
+  <div class="shell">
+    <p class="eyebrow">About · 关于本项目</p>
+    <h1>DeepSeek Papers 是什么</h1>
+    <p class="lede">一个开源的、静态的 DeepSeek 论文研读项目。它想帮工程师把“我听说过 MLA”变成“我能画出它、算出来、说出它省了什么”。</p>
+  </div>
+</header>
+<div class="shell shell-narrow" style="padding-bottom:64px">
+  <div class="prose">
+    <h2>当前状态：Sprint 1 完成</h2>
+    <ul>
+      <li><strong>已打通完整阅读闭环的首篇样板：DeepSeek-V2</strong>——L1 5 分钟速读、L2 30 分钟理解、L3 逐节精读、L4 工程复现、22 段中英双语对照、5 个公式解读、6 道自测、阅读进度 / 收藏 / 笔记。</li>
+      <li><strong>论文库：</strong>25 篇 DeepSeek 相关论文的元数据（含指定八篇及后续重要成果），支持搜索、方向筛选、难度筛选与排序。</li>
+      <li><strong>术语词典：</strong>39 个术语；阅读时自动标注，悬停/点击显示解释卡，可跳转完整术语页并标记“在学 / 已掌握 / 要复习”。</li>
+      <li><strong>学习工具：</strong>三条学习路线、25 节点 / 25 条带证据的技术图谱、KV cache 计算实验室、学习中心与 JSON / Markdown 导出。</li>
+      <li><strong>其他经典论文：</strong>已核实元数据与链接，但分层解读与双语对照尚未建设——页面会明确标“解读待建”，不会冒充已完成。</li>
+    </ul>
+    <h2>内容边界</h2>
+    <p>“原文”永远指 arXiv 官方论文；“译文”是 AI 辅助的精选段落翻译；“解读 / 旁批 / 速读”是 AI 辅助的阅读材料。三者在本项目中用不同标签区分。引用、考试或研究请回到原文核对。</p>
+    <p>我们不做“完整原文重新公开分发”。批量下载脚本只用于你的本地阅读；默认公开构建不包含 PDF。请遵守每篇论文在 arXiv 上的许可；如要公开再分发译文，请先确认作者许可。</p>
+    <h2>技术选择</h2>
+    <p>纯静态输出：Python 3 + Markdown 内容 → HTML/CSS/原生 JavaScript；公式用本地 KaTeX，所有阅读状态留在 localStorage；无后端、无数据库、不调用大模型 API。默认子路径相对链接，适合 GitHub Pages。</p>
+    <h2>致谢与来源</h2>
+    <p>论文版权归 DeepSeek-AI 及各作者。元数据来自 arXiv、Nature 与 DeepSeek 官方仓库。这是一个独立学习项目，不代表 DeepSeek 官方。</p>
+    <h2>继续迭代</h2>
+    <p>Sprint 2 将按论文补全 L1–L4 与双语对照；Sprint 3 将扩展 Attention / MoE / GRPO 交互实验；Sprint 4 将完善自动内容流水线与社区审核流程。详见项目仓库的 <code>docs/ROADMAP.md</code>。</p>
+  </div>
+</div>
+
+  </main>
+  <footer class="footer">
+    <div class="shell foot-row">
+      <div><strong>DeepSeek Papers</strong> · 独立学习项目，不是 DeepSeek 官方产品。论文原文版权归原作者；本项目的解读为 AI 辅助生成，引用请以 arXiv 原文为准。</div>
+      <div><a href="about.html">关于本项目</a> · <a href="index.html#papers">论文库</a> · Sprint 1 · 2026-12-20</div>
+    </div>
+  </footer>
+</body>
+</html>

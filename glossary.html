@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DeepSeek Papers 的 AI 术语词典：Token、Attention、KV cache、MoE、MLA、GRPO 等。">
+  <meta name="color-scheme" content="light dark">
+  <title>术语词典 · DeepSeek Papers 论文研读室</title>
+  <script>try{var s=JSON.parse(localStorage.getItem('deeppapers:v1')||'{}');var t=s.theme||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <script defer src="assets/vendor/katex/katex.min.js"></script>
+  <script defer src="assets/vendor/katex/auto-render.min.js"></script>
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/app.js"></script>
+  
+</head>
+<body data-page="glossary" data-root="" >
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="index.html" aria-label="DeepSeek Papers 首页"><span class="brand-mark">DS</span>DeepSeek Papers<small>论文研读室</small></a>
+      <nav class="site-nav" aria-label="主导航"><a href="index.html">首页</a><a href="index.html#papers">论文库</a><a href="paths.html">学习路线</a><a href="graph.html">图谱</a><a href="glossary.html" class="active">术语</a><a href="lab.html">实验室</a><a href="me.html">我的学习</a></nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+
+<header class="page-header">
+  <div class="shell">
+    <p class="eyebrow">Glossary · 术语词典</p>
+    <h1>术语词典</h1>
+    <p class="lede">AI 术语不是背定义，而是知道它在论文的哪一步起作用。这里每个术语都有：一句话解释、类比、专业定义、工作原理、数学表达、工程示例、相关概念与出现论文。</p>
+    <div class="filter-bar" style="margin-top:28px">
+      <label class="sr-only" for="glossarySearch">搜索术语</label>
+      <input type="search" id="glossarySearch" placeholder="搜索术语：MLA、KV cache、GRPO…" autocomplete="off">
+      <span class="term-index-count">当前显示 <strong id="glossaryCount">39</strong> / 39 个术语</span>
+    </div>
+  </div>
+</header>
+<div class="shell" style="padding-bottom:62px">
+  <div class="term-grid" id="termGrid">
+<a class="term-card" href="glossary/fp8.html" data-term-slug="fp8" data-search="fp8 8-bit floating point 8 位浮点 用 8 位浮点表示大部分矩阵乘法，降低显存与计算开销，同时保留敏感部分高精度。 fp8 8-bit floating point 8 位浮点 fp8 混合精度">
+  <h3>8 位浮点</h3><div class="en">FP8</div>
+  <p>用 8 位浮点表示大部分矩阵乘法，降低显存与计算开销，同时保留敏感部分高精度。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/dsa.html" data-term-slug="dsa" data-search="dsa deepseek sparse attention deepseek 稀疏注意力 一个轻量 lightning indexer 为历史 token 打分，主注意力只对 top-k 个 token 计算。 dsa deepseek sparse attention deepseek 稀疏注意力">
+  <h3>DeepSeek 稀疏注意力</h3><div class="en">DSA</div>
+  <p>一个轻量 lightning indexer 为历史 token 打分，主注意力只对 top-k 个 token 计算。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/engram.html" data-term-slug="engram" data-search="engram engram / conditional memory engram / 条件记忆 用上下文中的哈希 n-gram 以 o(1) 查静态可训练嵌入表，作为与 moe 互补的稀疏轴。 engram conditional memory 条件记忆">
+  <h3>Engram / 条件记忆</h3><div class="en">Engram</div>
+  <p>用上下文中的哈希 N-gram 以 O(1) 查静态可训练嵌入表，作为与 MoE 互补的稀疏轴。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/flash-attention.html" data-term-slug="flash-attention" data-search="flashattention flashattention flashattention 通过分块与融合在 gpu 上高效计算注意力，不物化完整的 $l^2$ 矩阵。 flashattention flash attention flash attention">
+  <h3>FlashAttention</h3><div class="en">FlashAttention</div>
+  <p>通过分块与融合在 GPU 上高效计算注意力，不物化完整的 $L^2$ 矩阵。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/muon.html" data-term-slug="muon" data-search="muon muon optimizer muon 优化器 对梯度/动量矩阵做正交化更新的优化器（区别于 adam）。 muon muon optimizer muon 优化器">
+  <h3>Muon 优化器</h3><div class="en">Muon</div>
+  <p>对梯度/动量矩阵做正交化更新的优化器（区别于 Adam）。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/softmax.html" data-term-slug="softmax" data-search="softmax softmax softmax 函数 把一组实数（logits）变成非负、和为 1 的概率分布。 softmax softmax softmax 函数">
+  <h3>Softmax 函数</h3><div class="en">Softmax</div>
+  <p>把一组实数（logits）变成非负、和为 1 的概率分布。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/transformer.html" data-term-slug="transformer" data-search="transformer transformer transformer 架构 由注意力层和前馈网络层反复堆叠成的序列建模架构。 transformer transformer 架构">
+  <h3>Transformer 架构</h3><div class="en">Transformer</div>
+  <p>由注意力层和前馈网络层反复堆叠成的序列建模架构。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/context-window.html" data-term-slug="context-window" data-search="context window context window 上下文窗口 模型一次能看到的最大 token 数（训练时设定，推理时可扩展）。 context length context window 上下文长度 上下文窗口">
+  <h3>上下文窗口</h3><div class="en">Context Window</div>
+  <p>模型一次能看到的最大 token 数（训练时设定，推理时可扩展）。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/gqa.html" data-term-slug="gqa" data-search="gqa grouped-query attention 分组查询注意力 把 query 头分组，每组共享一组 k/v，借此缩小 kv cache。 gqa grouped-query attention 分组查询注意力">
+  <h3>分组查询注意力</h3><div class="en">GQA</div>
+  <p>把 query 头分组，每组共享一组 K/V，借此缩小 KV cache。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/csa-hca.html" data-term-slug="csa-hca" data-search="csa / hca compressed sparse attention / heavily compressed attention 压缩稀疏注意力 / 重压缩注意力 v4 的两条长上下文注意力路径：csa 先压缩再稀疏选择，hca 更狠地压缩但保留稠密注意力。 csa hca csa/hca compressed sparse attention heavily compressed attention">
+  <h3>压缩稀疏注意力 / 重压缩注意力</h3><div class="en">CSA / HCA</div>
+  <p>V4 的两条长上下文注意力路径：CSA 先压缩再稀疏选择，HCA 更狠地压缩但保留稠密注意力。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/nsa.html" data-term-slug="nsa" data-search="nsa native sparse attention 原生稀疏注意力 把压缩、细粒度选择、滑窗三种注意力路径合在一起，并从头端到端训练。 nsa native sparse attention 原生稀疏注意力">
+  <h3>原生稀疏注意力</h3><div class="en">NSA</div>
+  <p>把压缩、细粒度选择、滑窗三种注意力路径合在一起，并从头端到端训练。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/rlvr.html" data-term-slug="rlvr" data-search="rlvr rl with verifiable rewards 可验证奖励的强化学习 用可自动校验的奖励（答案正确、代码测试通过、格式正确）做强化学习。 rlvr rl with verifiable rewards 可验证奖励强化学习">
+  <h3>可验证奖励的强化学习</h3><div class="en">RLVR</div>
+  <p>用可自动校验的奖励（答案正确、代码测试通过、格式正确）做强化学习。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/rmsnorm.html" data-term-slug="rmsnorm" data-search="rmsnorm root mean square layer normalization 均方根归一化 只按向量的均方根做归一化，不加均值中心化，计算简单。 rmsnorm root mean square normalization 均方根归一化">
+  <h3>均方根归一化</h3><div class="en">RMSNorm</div>
+  <p>只按向量的均方根做归一化，不加均值中心化，计算简单。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/rlhf.html" data-term-slug="rlhf" data-search="rlhf reinforcement learning from human feedback 基于人类反馈的强化学习 用人类偏好训练一个奖励模型，再用 rl 让模型优化这个奖励。 rlhf reinforcement learning from human feedback 人类反馈强化学习">
+  <h3>基于人类反馈的强化学习</h3><div class="en">RLHF</div>
+  <p>用人类偏好训练一个奖励模型，再用 RL 让模型优化这个奖励。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/mtp.html" data-term-slug="mtp" data-search="mtp multi-token prediction 多 token 预测 在预测下一个 token 之外，再额外预测未来一个或多个 token 的训练目标。 mtp multi-token prediction 多 token 预测 多 token 预测目标">
+  <h3>多 token 预测</h3><div class="en">MTP</div>
+  <p>在预测下一个 token 之外，再额外预测未来一个或多个 token 的训练目标。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/multi-head-attention.html" data-term-slug="multi-head-attention" data-search="multi-head attention multi-head attention (mha) 多头注意力 把注意力并行做在多组子空间上，再拼起来。 multi-head attention multi-head attention (mha) mha">
+  <h3>多头注意力</h3><div class="en">Multi-Head Attention</div>
+  <p>把注意力并行做在多组子空间上，再拼起来。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/mla.html" data-term-slug="mla" data-search="mla multi-head latent attention 多头潜在注意力 先把 k/v 联合压成一个低秩潜在向量，只缓存这个更小的向量，再按需还原。 mla multi-head latent attention 多头潜在注意力">
+  <h3>多头潜在注意力</h3><div class="en">MLA</div>
+  <p>先把 K/V 联合压成一个低秩潜在向量，只缓存这个更小的向量，再按需还原。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/mqa.html" data-term-slug="mqa" data-search="mqa multi-query attention 多查询注意力 所有 query 头共享同一组 k/v，缓存省得最多，但可能损失质量。 mqa multi-query attention 多查询注意力">
+  <h3>多查询注意力</h3><div class="en">MQA</div>
+  <p>所有 query 头共享同一组 K/V，缓存省得最多，但可能损失质量。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/reward-model.html" data-term-slug="reward-model" data-search="reward model reward model 奖励模型 学习给回答打分的模型，通常在人类偏好对上训练。 reward model reward model 奖励模型">
+  <h3>奖励模型</h3><div class="en">Reward Model</div>
+  <p>学习给回答打分的模型，通常在人类偏好对上训练。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/rope.html" data-term-slug="rope" data-search="rope rotary position embedding 旋转位置编码 按位置旋转 q/k 向量，让点积自然带上相对位置信息。 rope rotary position embedding 旋转位置编码">
+  <h3>旋转位置编码</h3><div class="en">RoPE</div>
+  <p>按位置旋转 Q/K 向量，让点积自然带上相对位置信息。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/residual-connection.html" data-term-slug="residual-connection" data-search="residual connection residual connection 残差连接 把一层的输入直接加到输出上，让深层网络有恒等捷径，便于梯度传播。 residual connection residual connections 残差连接 residual">
+  <h3>残差连接</h3><div class="en">Residual Connection</div>
+  <p>把一层的输入直接加到输出上，让深层网络有恒等捷径，便于梯度传播。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/attention.html" data-term-slug="attention" data-search="attention scaled dot-product attention 注意力 用 query 和每个 key 的相似度，给对应的 value 做加权平均。 attention attention 注意力">
+  <h3>注意力</h3><div class="en">Attention</div>
+  <p>用 query 和每个 key 的相似度，给对应的 value 做加权平均。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/mhc.html" data-term-slug="mhc" data-search="mhc manifold-constrained hyper-connections 流形约束超连接 把 hyper-connections 的残差映射限制为双随机矩阵，恢复恒等映射、让训练更稳定。 mhc manifold-constrained hyper-connections 流形约束超连接">
+  <h3>流形约束超连接</h3><div class="en">mHC</div>
+  <p>把 Hyper-Connections 的残差映射限制为双随机矩阵，恢复恒等映射、让训练更稳定。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/test-time-compute.html" data-term-slug="test-time-compute" data-search="test-time compute test-time compute / inference-time scaling 测试时计算 / 推理时扩展 在推理时多花算力：多采样、搜索、验证、延长思考，以换取更好答案。 test-time compute test time compute test-time scaling 推理时计算">
+  <h3>测试时计算 / 推理时扩展</h3><div class="en">Test-time Compute</div>
+  <p>在推理时多花算力：多采样、搜索、验证、延长思考，以换取更好答案。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/moe.html" data-term-slug="moe" data-search="moe mixture of experts 混合专家模型 把 ffn 换成很多个专家，每个 token 只让其中少数几个专家计算。 moe mixture-of-experts mixture of experts 混合专家">
+  <h3>混合专家模型</h3><div class="en">MoE</div>
+  <p>把 FFN 换成很多个专家，每个 token 只让其中少数几个专家计算。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/sft.html" data-term-slug="sft" data-search="sft supervised fine-tuning 监督微调 用人工或合成的高质量“指令 → 回答”示例继续训练基础模型，让它更会听指令。 sft supervised fine-tuning 监督微调">
+  <h3>监督微调</h3><div class="en">SFT</div>
+  <p>用人工或合成的高质量“指令 → 回答”示例继续训练基础模型，让它更会听指令。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/dpo.html" data-term-slug="dpo" data-search="dpo direct preference optimization 直接偏好优化 不用单独训 reward model，直接用成对偏好数据优化语言模型。 dpo direct preference optimization 直接偏好优化">
+  <h3>直接偏好优化</h3><div class="en">DPO</div>
+  <p>不用单独训 reward model，直接用成对偏好数据优化语言模型。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/distillation.html" data-term-slug="distillation" data-search="distillation knowledge distillation 知识蒸馏 让一个小模型去学强模型的输出、推理链或概率分布。 distillation distillation 蒸馏 知识蒸馏">
+  <h3>知识蒸馏</h3><div class="en">Distillation</div>
+  <p>让一个小模型去学强模型的输出、推理链或概率分布。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/sparse-attention.html" data-term-slug="sparse-attention" data-search="sparse attention sparse attention 稀疏注意力 不让每个 query 看全部历史 token，只访问被选中的一小部分。 sparse attention sparse-attention 稀疏注意力">
+  <h3>稀疏注意力</h3><div class="en">Sparse Attention</div>
+  <p>不让每个 query 看全部历史 token，只访问被选中的一小部分。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/grpo.html" data-term-slug="grpo" data-search="grpo group relative policy optimization 组相对策略优化 对同一道题采样一组答案，用组内平均/标准差算相对优势，省掉 value model。 grpo group relative policy optimization 组相对策略优化">
+  <h3>组相对策略优化</h3><div class="en">GRPO</div>
+  <p>对同一道题采样一组答案，用组内平均/标准差算相对优势，省掉 value model。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/scaling-law.html" data-term-slug="scaling-law" data-search="scaling law scaling law 缩放规律 模型/数据/算力规模与损失之间的经验幂律关系，用来指导如何分配训练预算。 scaling law scaling laws scaling law 缩放规律">
+  <h3>缩放规律</h3><div class="en">Scaling Law</div>
+  <p>模型/数据/算力规模与损失之间的经验幂律关系，用来指导如何分配训练预算。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/self-attention.html" data-term-slug="self-attention" data-search="self-attention self-attention 自注意力 q、k、v 都来自同一个输入序列的注意力；训练时加因果掩码。 self-attention self-attention 自注意力">
+  <h3>自注意力</h3><div class="en">Self-Attention</div>
+  <p>Q、K、V 都来自同一个输入序列的注意力；训练时加因果掩码。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/token.html" data-term-slug="token" data-search="token token 词元 模型读写文本的最小单位，可以是一个词、词的一部分或一个字节。 token tokens 词元">
+  <h3>词元</h3><div class="en">Token</div>
+  <p>模型读写文本的最小单位，可以是一个词、词的一部分或一个字节。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/embedding.html" data-term-slug="embedding" data-search="embedding token embedding 词嵌入 把 token id 查表变成一个可训练的稠密向量。 embedding embeddings 词嵌入 嵌入">
+  <h3>词嵌入</h3><div class="en">Embedding</div>
+  <p>把 token ID 查表变成一个可训练的稠密向量。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/load-balancing.html" data-term-slug="load-balancing" data-search="load balancing load balancing / auxiliary loss 负载均衡 防止路由把大多 token 都送进少数专家，导致其他专家闲置、通信倾斜。 load balance load balancing 负载均衡">
+  <h3>负载均衡</h3><div class="en">Load Balancing</div>
+  <p>防止路由把大多 token 都送进少数专家，导致其他专家闲置、通信倾斜。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/routing.html" data-term-slug="routing" data-search="routing router / gating 路由 / 门控 moe 中决定每个 token 去哪些专家的小网络。 router router routing 路由 门控">
+  <h3>路由 / 门控</h3><div class="en">Routing</div>
+  <p>MoE 中决定每个 token 去哪些专家的小网络。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/auxiliary-loss.html" data-term-slug="auxiliary-loss" data-search="auxiliary loss auxiliary loss 辅助损失 为了约束某个目标（如均衡负载）额外加到总损失里的项。 auxiliary loss auxiliary-loss 辅助损失 aux loss">
+  <h3>辅助损失</h3><div class="en">Auxiliary Loss</div>
+  <p>为了约束某个目标（如均衡负载）额外加到总损失里的项。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/ppo.html" data-term-slug="ppo" data-search="ppo proximal policy optimization 近端策略优化 一种策略梯度 rl 算法：用裁剪限制每次策略更新幅度，常配 value model 估基线。 ppo proximal policy optimization 近端策略优化">
+  <h3>近端策略优化</h3><div class="en">PPO</div>
+  <p>一种策略梯度 RL 算法：用裁剪限制每次策略更新幅度，常配 value model 估基线。</p><span class="mastery" data-mastery-label></span>
+</a>
+<a class="term-card" href="glossary/kv-cache.html" data-term-slug="kv-cache" data-search="kv cache key-value cache 键值缓存 解码时保存过去 token 每层的 k/v，避免每一步重新计算历史。 kv cache kv cache kv-cache kv cache 键值缓存 kv 缓存">
+  <h3>键值缓存</h3><div class="en">KV Cache</div>
+  <p>解码时保存过去 token 每层的 K/V，避免每一步重新计算历史。</p><span class="mastery" data-mastery-label></span>
+</a>
+  </div>
+  <div class="empty-state" id="glossaryEmpty" style="margin-top:18px">没有匹配的术语。换个短词试试。</div>
+</div>
+
+  </main>
+  <footer class="footer">
+    <div class="shell foot-row">
+      <div><strong>DeepSeek Papers</strong> · 独立学习项目，不是 DeepSeek 官方产品。论文原文版权归原作者；本项目的解读为 AI 辅助生成，引用请以 arXiv 原文为准。</div>
+      <div><a href="about.html">关于本项目</a> · <a href="index.html#papers">论文库</a> · Sprint 1 · 2026-12-20</div>
+    </div>
+  </footer>
+</body>
+</html>

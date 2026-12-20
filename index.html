@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DeepSeek Papers：用中文解读、双语对照、公式推导与交互实验读懂 DeepSeek 的经典论文。">
+  <meta name="color-scheme" content="light dark">
+  <title>首页 · DeepSeek Papers 论文研读室</title>
+  <script>try{var s=JSON.parse(localStorage.getItem('deeppapers:v1')||'{}');var t=s.theme||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <script defer src="assets/vendor/katex/katex.min.js"></script>
+  <script defer src="assets/vendor/katex/auto-render.min.js"></script>
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/app.js"></script>
+  
+</head>
+<body data-page="home" data-root="" >
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="index.html" aria-label="DeepSeek Papers 首页"><span class="brand-mark">DS</span>DeepSeek Papers<small>论文研读室</small></a>
+      <nav class="site-nav" aria-label="主导航"><a href="index.html" class="active">首页</a><a href="index.html#papers">论文库</a><a href="paths.html">学习路线</a><a href="graph.html">图谱</a><a href="glossary.html">术语</a><a href="lab.html">实验室</a><a href="me.html">我的学习</a></nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+
+<section class="hero-home">
+  <div class="shell hero-grid">
+    <div>
+      <p class="eyebrow">DeepSeek Papers · 中文论文精读</p>
+      <h1>读懂 DeepSeek，<br>从<em>一张图、一个公式</em>开始。</h1>
+      <p class="lede">不是把论文翻译一遍。先用人话建立直觉，再用架构图、逐段双语、公式推导和可运行的实验，把「为什么这样设计」想清楚。</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="read/deepseek-v2.html?view=l1">从 DeepSeek-V2 开始 →</a>
+        <a class="btn quiet" href="paths.html">选一条学习路线</a>
+      </div>
+      <blockquote class="hero-quote">
+        <p>先能画出机制，再谈读过论文。</p>
+        <footer>本项目的阅读方法：瓶颈 → 设计 → 证据 → 代价</footer>
+      </blockquote>
+    </div>
+    <aside class="hero-side">
+      <h2>这里有什么</h2>
+      <div class="stat"><strong>25</strong><span>篇 DeepSeek 论文 · 元数据、分类与时间线</span></div>
+      <div class="stat"><strong>1</strong><span>篇完整样板：DeepSeek-V2（L1–L4 + 双语 + 公式 + 自测）</span></div>
+      <div class="stat"><strong>39</strong><span>个术语 · 阅读时自动标注，悬停可查</span></div>
+      <div class="stat"><strong>5</strong><span>个公式解读 · 符号、维度、代入例、代码</span></div>
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <div class="home-grid">
+      <div class="continue-box">
+        <div id="continueMount">
+          <p class="eyebrow">继续阅读</p>
+          <h3>DeepSeek-V2 <span class="muted small">· 强、省、快的混合专家模型</span></h3>
+          <p>从最核心的一篇开始：先用 5 分钟读懂它想解决什么，再进入 30 分钟与双语对照。</p>
+          <div class="hero-actions" style="margin-top:12px">
+            <a class="btn primary" href="read/deepseek-v2.html?view=l1">5 分钟速读 →</a>
+            <a class="btn quiet" href="read/deepseek-v2.html?view=bilingual">双语对照</a>
+          </div>
+        </div>
+        <div id="recentWrap" hidden>
+          <p class="recent-heading">最近阅读</p>
+          <ul class="recent-list" id="recentList"></ul>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">你的阅读记录</p>
+        <p class="muted">开始 <strong data-home-stat="started">0</strong> 篇 · 读完 <strong data-home-stat="read">0</strong> 节 · 收藏 <strong data-home-stat="favorites">0</strong> 段</p>
+        <p class="small muted">数据只保存在此浏览器。可以导出为 JSON，或在“我的学习”里导出 Markdown 笔记。</p>
+        <div class="hero-actions" style="margin-top:12px">
+          <a class="btn quiet" href="me.html">打开学习中心</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <div class="section-heading">
+      <div><p class="eyebrow">Pathways</p><h2>三条学习路线</h2></div>
+      <p>不知道从哪读？先选一个目标。每条路线都有顺序、耗时与掌握程度检查。</p>
+    </div>
+    <div class="route-cards"><a class="route-card" href="paths.html#route-a">
+  <span class="tag green">路线 A</span>
+  <h3>快速理解大模型核心原理</h3>
+  <p>用最少论文串起：预训练 → 稀疏架构 → RL → 长上下文 → 下一代架构。</p>
+  <span class="meta">约 8–10 小时 · 8 篇</span>
+</a>
+<a class="route-card" href="paths.html#route-b">
+  <span class="tag green">路线 B</span>
+  <h3>系统掌握 DeepSeek 技术演进</h3>
+  <p>沿着 2024→2026 的主线，理解每个阶段在解决什么问题。</p>
+  <span class="meta">约 18–24 小时 · 13 篇</span>
+</a>
+<a class="route-card" href="paths.html#route-c">
+  <span class="tag green">路线 C</span>
+  <h3>从软件工程师视角理解底层实现</h3>
+  <p>从代码和数字出发：KV cache、TLB 级联、并行、内存、推理成本。</p>
+  <span class="meta">约 6–8 小时 · 6 篇</span>
+</a></div>
+  </div>
+</section>
+
+<section class="section" id="papers">
+  <div class="shell">
+    <div class="section-heading">
+      <div><p class="eyebrow">Library</p><h2>论文库</h2></div>
+      <p>25 篇元数据；全部链接已核实。带「完整样板」的《DeepSeek-V2》已打通精读闭环，其余论文的分层解读按 Sprint 2 逐步补齐。</p>
+    </div>
+    <div class="filter-bar">
+      <label class="sr-only" for="paperSearch">搜索论文</label>
+      <input type="search" id="paperSearch" placeholder="搜索标题、中文名、贡献、标签…" autocomplete="off">
+      <label class="sr-only" for="categoryFilter">技术方向</label>
+      <select id="categoryFilter"><option value="">全部方向</option><option value="foundation">基础与预训练</option>
+<option value="architecture">架构与稀疏化</option>
+<option value="reasoning">推理与强化学习</option>
+<option value="code">代码智能</option>
+<option value="math">数学与形式化证明</option>
+<option value="multimodal">多模态与视觉</option>
+<option value="longcontext">长上下文</option>
+<option value="systems">系统与效率</option></select>
+      <label class="sr-only" for="difficultyFilter">阅读难度</label>
+      <select id="difficultyFilter">
+        <option value="all">全部难度</option>
+        <option value="low">入门 / 轻量（1–2）</option>
+        <option value="mid">进阶（3）</option>
+        <option value="high">硬核 / 专家（4–5）</option>
+      </select>
+      <label class="sr-only" for="sortSelect">排序</label>
+      <select id="sortSelect">
+        <option value="date-desc">最新优先</option>
+        <option value="date-asc">最早优先</option>
+        <option value="diff-asc">难度从低到高</option>
+        <option value="diff-desc">难度从高到低</option>
+        <option value="title">按名称</option>
+      </select>
+    </div>
+    <div class="filter-note"><span>显示 <strong id="paperCount">25</strong> / 25 篇</span><span>按发布时间 · 技术方向 · 阅读难度筛选</span></div>
+    <div class="paper-grid" id="paperGrid">
+<a class="paper-card" href="papers/dsec.html"
+  data-slug="dsec" data-cats="systems" data-diff="3"
+  data-date="2026-09-19" data-short="DSec" data-search="dsec deepseek elastic compute (dsec): a sandbox infrastructure for effective agentic training at scale deepseek 弹性计算（dsec）：面向大规模 agent 训练的沙箱基础设施 让 agentic rl 的百万级沙箱既隔离又有状态可回放：统一 fncall、容器、microvm 与 vm 后端。 生产级弹性沙箱平台；单生产单元约 160 节点、每日约 300 万沙箱、38 万并发；与 rl 框架协同。 agentic rl sandbox infrastructure 系统与效率">
+  <span class="card-top">
+    <span class="date">2026.09</span>
+    <span class="tag">系统与效率</span>
+    
+  </span>
+  <h3>DSec</h3>
+  <p class="zh">DeepSeek 弹性计算（DSec）：面向大规模 Agent 训练的沙箱基础设施</p>
+  <p class="one">让 agentic RL 的百万级沙箱既隔离又有状态可回放：统一 FnCall、容器、microVM 与 VM 后端。</p>
+  <span class="card-bottom">
+    <span class="tag">agentic RL</span><span class="tag">sandbox</span>
+    <span class="tag" title="阅读难度：3/5">●●●○○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/deepseek-v4.1-flash.html"
+  data-slug="deepseek-v4.1-flash" data-cats="architecture longcontext" data-diff="4"
+  data-date="2026-09-10" data-short="DeepSeek-V4.1-Flash" data-search="deepseek-v4.1-flash deepseek-v4.1-flash: pushing the limits of kv cache compression deepseek-v4.1-flash：逼近 kv cache 压缩的极限 552b 骨干 + 196b engram；ced 让 prefill 激活 8b、decode 激活 16b；fp4 kv 与 csa2 把 hbm kv 压到约 890 字节/token。 causal encoder-decoder；csa2 跨层 kv/索引复用；fp4 kv；原生长上下文与多模态；45t tokens。 ced csa2 fp4 kv engram 架构与稀疏化 长上下文">
+  <span class="card-top">
+    <span class="date">2026.09</span>
+    <span class="tag">架构与稀疏化</span>
+    
+  </span>
+  <h3>DeepSeek-V4.1-Flash</h3>
+  <p class="zh">DeepSeek-V4.1-Flash：逼近 KV cache 压缩的极限</p>
+  <p class="one">552B 骨干 + 196B Engram；CED 让 prefill 激活 8B、decode 激活 16B；FP4 KV 与 CSA2 把 HBM KV 压到约 890 字节/token。</p>
+  <span class="card-bottom">
+    <span class="tag">CED</span><span class="tag">CSA2</span>
+    <span class="tag" title="阅读难度：4/5">●●●●○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/deepseek-v4.html"
+  data-slug="deepseek-v4" data-cats="architecture longcontext" data-diff="5"
+  data-date="2026-04-24" data-short="DeepSeek-V4" data-search="deepseek-v4 deepseek-v4: towards highly efficient million-token context intelligence deepseek-v4：迈向高效的百万 token 上下文智能 v4-pro 1.6t/49b 与 v4-flash 284b/13b，均支持 1m 上下文：用 csa/hca、mhc、muon 把长上下文成本压低。 csa+hca 混合注意力、mhc、muon、1m 上下文；1m 下 pro 约 v3.2 的 27% 推理 flops / 10% kv cache。 csa hca mhc muon 1m context 架构与稀疏化 长上下文">
+  <span class="card-top">
+    <span class="date">2026.04</span>
+    <span class="tag">架构与稀疏化</span>
+    
+  </span>
+  <h3>DeepSeek-V4</h3>
+  <p class="zh">DeepSeek-V4：迈向高效的百万 token 上下文智能</p>
+  <p class="one">V4-Pro 1.6T/49B 与 V4-Flash 284B/13B，均支持 1M 上下文：用 CSA/HCA、mHC、Muon 把长上下文成本压低。</p>
+  <span class="card-bottom">
+    <span class="tag">CSA</span><span class="tag">HCA</span>
+    <span class="tag" title="阅读难度：5/5">●●●●●</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/deepseek-ocr2.html"
+  data-slug="deepseek-ocr2" data-cats="multimodal" data-diff="3"
+  data-date="2026-01-28" data-short="DeepSeek-OCR 2" data-search="deepseek-ocr 2 deepseek-ocr 2: visual causal flow deepseek-ocr 2：视觉因果流 不再按固定的从上到下、从左到右读图：让编码器按图像语义动态重排视觉 token。 deepencoder v2 做语义驱动的视觉 token 重排，探索两段 1d 因果结构处理 2d 图像。 visual causal flow deepencoder v2 多模态与视觉">
+  <span class="card-top">
+    <span class="date">2026.01</span>
+    <span class="tag">多模态与视觉</span>
+    
+  </span>
+  <h3>DeepSeek-OCR 2</h3>
+  <p class="zh">DeepSeek-OCR 2：视觉因果流</p>
+  <p class="one">不再按固定的从上到下、从左到右读图：让编码器按图像语义动态重排视觉 token。</p>
+  <span class="card-bottom">
+    <span class="tag">visual causal flow</span><span class="tag">DeepEncoder V2</span>
+    <span class="tag" title="阅读难度：3/5">●●●○○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/engram.html"
+  data-slug="engram" data-cats="architecture" data-diff="4"
+  data-date="2026-01-12" data-short="Engram" data-search="engram conditional memory via scalable lookup: a new axis of sparsity for large language models 条件记忆：以可扩展查找开辟大语言模型的新稀疏性维度 moe 是“选谁来算”，engram 是“直接查记忆”：用哈希 n-gram 以 o(1) 查可训练表。 提出条件记忆与 engram 模块；moe/记忆分配的 u 形 scaling law；27b 在等参数、等 flops 下优于 moe 基线。v4.1-flash 才采用的。 engram conditional memory n-gram 架构与稀疏化">
+  <span class="card-top">
+    <span class="date">2026.01</span>
+    <span class="tag">架构与稀疏化</span>
+    
+  </span>
+  <h3>Engram</h3>
+  <p class="zh">条件记忆：以可扩展查找开辟大语言模型的新稀疏性维度</p>
+  <p class="one">MoE 是“选谁来算”，Engram 是“直接查记忆”：用哈希 N-gram 以 O(1) 查可训练表。</p>
+  <span class="card-bottom">
+    <span class="tag">Engram</span><span class="tag">conditional memory</span>
+    <span class="tag" title="阅读难度：4/5">●●●●○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/mhc.html"
+  data-slug="mhc" data-cats="architecture" data-diff="4"
+  data-date="2025-12-31" data-short="mHC" data-search="mhc mhc: manifold-constrained hyper-connections mhc：流形约束的超连接 给残差连接加几何约束：把映射限制为双随机矩阵，恢复恒等性质，让更宽、更复杂的残差流也训得稳。 把 hc 的残差映射用 sinkhorn-knopp 投影到双随机矩阵流形；27b 实验；v4 采用。 hyper-connections residual sinkhorn 架构与稀疏化">
+  <span class="card-top">
+    <span class="date">2025.12</span>
+    <span class="tag">架构与稀疏化</span>
+    
+  </span>
+  <h3>mHC</h3>
+  <p class="zh">mHC：流形约束的超连接</p>
+  <p class="one">给残差连接加几何约束：把映射限制为双随机矩阵，恢复恒等性质，让更宽、更复杂的残差流也训得稳。</p>
+  <span class="card-bottom">
+    <span class="tag">Hyper-Connections</span><span class="tag">residual</span>
+    <span class="tag" title="阅读难度：4/5">●●●●○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/deepseek-v3.2.html"
+  data-slug="deepseek-v3.2" data-cats="longcontext reasoning" data-diff="4"
+  data-date="2025-12-02" data-short="DeepSeek-V3.2" data-search="deepseek-v3.2 deepseek-v3.2: pushing the frontier of open large language models deepseek-v3.2：推动开源大语言模型的前沿 用 dsa 把核心注意力从 o(l²) 降到 o(lk)，同时把 rl 后训练、工具使用和 agent 任务规模做大。 deepseek sparse attention；可扩展 rl 框架与 agentic task synthesis；v3.2-speciale 自报 imo/ioi 2025 金牌级。 dsa scaled grpo agentic tasks 长上下文 推理与强化学习">
+  <span class="card-top">
+    <span class="date">2025.12</span>
+    <span class="tag">长上下文</span>
+    
+  </span>
+  <h3>DeepSeek-V3.2</h3>
+  <p class="zh">DeepSeek-V3.2：推动开源大语言模型的前沿</p>
+  <p class="one">用 DSA 把核心注意力从 O(L²) 降到 O(Lk)，同时把 RL 后训练、工具使用和 agent 任务规模做大。</p>
+  <span class="card-bottom">
+    <span class="tag">DSA</span><span class="tag">scaled GRPO</span>
+    <span class="tag" title="阅读难度：4/5">●●●●○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/deepseek-math-v2.html"
+  data-slug="deepseek-math-v2" data-cats="math reasoning" data-diff="4"
+  data-date="2025-11-27" data-short="DeepSeekMath-V2" data-search="deepseekmath-v2 deepseekmath-v2: towards self-verifiable mathematical reasoning deepseekmath-v2：迈向可自我验证的数学推理 不只奖励最终答案：训练一个能挑错的 verifier 当奖励，让生成器学会检查并修正自己的证明。 用 verifier 作 reward，扩大验证计算来自动标注难验证的证明；自报 imo 2025/cmo 2024 金牌级、putnam 2024 118/120。 self-verification verifier theorem proving 数学与形式化证明 推理与强化学习">
+  <span class="card-top">
+    <span class="date">2025.11</span>
+    <span class="tag">数学与形式化证明</span>
+    
+  </span>
+  <h3>DeepSeekMath-V2</h3>
+  <p class="zh">DeepSeekMath-V2：迈向可自我验证的数学推理</p>
+  <p class="one">不只奖励最终答案：训练一个能挑错的 verifier 当奖励，让生成器学会检查并修正自己的证明。</p>
+  <span class="card-bottom">
+    <span class="tag">self-verification</span><span class="tag">verifier</span>
+    <span class="tag" title="阅读难度：4/5">●●●●○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/deepseek-ocr.html"
+  data-slug="deepseek-ocr" data-cats="multimodal longcontext" data-diff="3"
+  data-date="2025-10-21" data-short="DeepSeek-OCR" data-search="deepseek-ocr deepseek-ocr: contexts optical compression deepseek-ocr：上下文的光学压缩 把文本画成 2d 图像再用视觉 token 读：当压缩比 &lt;10× 时，ocr 精度约 97%。 deepencoder + 3b moe 解码器；10× 内约 97% ocr 精度，20× 约 60%；探索用视觉模态压缩长上下文。 ocr optical compression vision tokens 多模态与视觉 长上下文">
+  <span class="card-top">
+    <span class="date">2025.10</span>
+    <span class="tag">多模态与视觉</span>
+    
+  </span>
+  <h3>DeepSeek-OCR</h3>
+  <p class="zh">DeepSeek-OCR：上下文的光学压缩</p>
+  <p class="one">把文本画成 2D 图像再用视觉 token 读：当压缩比 &lt;10× 时，OCR 精度约 97%。</p>
+  <span class="card-bottom">
+    <span class="tag">OCR</span><span class="tag">optical compression</span>
+    <span class="tag" title="阅读难度：3/5">●●●○○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/deepseek-prover-v2.html"
+  data-slug="deepseek-prover-v2" data-cats="math reasoning" data-diff="4"
+  data-date="2025-04-30" data-short="DeepSeek-Prover-V2" data-search="deepseek-prover-v2 deepseek-prover-v2: advancing formal mathematical reasoning via reinforcement learning for subgoal decomposition deepseek-prover-v2：以子目标分解强化学习推进形式化数学推理 让 v3 把难题拆成子目标、合成 cold start，再用 rl 训练 lean 4 证明器。 子目标分解 + rl；prover-v2-671b 在 minif2f 达 88.9%，putnambench 49/658。 lean 4 subgoal rl 数学与形式化证明 推理与强化学习">
+  <span class="card-top">
+    <span class="date">2025.04</span>
+    <span class="tag">数学与形式化证明</span>
+    
+  </span>
+  <h3>DeepSeek-Prover-V2</h3>
+  <p class="zh">DeepSeek-Prover-V2：以子目标分解强化学习推进形式化数学推理</p>
+  <p class="one">让 V3 把难题拆成子目标、合成 cold start，再用 RL 训练 Lean 4 证明器。</p>
+  <span class="card-bottom">
+    <span class="tag">Lean 4</span><span class="tag">subgoal</span>
+    <span class="tag" title="阅读难度：4/5">●●●●○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/nsa.html"
+  data-slug="nsa" data-cats="longcontext architecture" data-diff="4"
+  data-date="2025-02-16" data-short="Native Sparse Attention" data-search="native sparse attention native sparse attention: hardware-aligned and natively trainable sparse attention 原生稀疏注意力：硬件对齐且可原生训练的稀疏注意力 把注意力拆成压缩、筛选和滑窗三路，并让稀疏从头参与训练：不是推理时外挂，而是原生可训练。 nsa：粗粒度 token 压缩 + 细粒度 token 选择 + 滑动窗口，硬件对齐 kernel；64k 解码最高 11.6× 加速。 sparse attention compression selection 长上下文 架构与稀疏化">
+  <span class="card-top">
+    <span class="date">2025.02</span>
+    <span class="tag">长上下文</span>
+    
+  </span>
+  <h3>Native Sparse Attention</h3>
+  <p class="zh">原生稀疏注意力：硬件对齐且可原生训练的稀疏注意力</p>
+  <p class="one">把注意力拆成压缩、筛选和滑窗三路，并让稀疏从头参与训练：不是推理时外挂，而是原生可训练。</p>
+  <span class="card-bottom">
+    <span class="tag">sparse attention</span><span class="tag">compression</span>
+    <span class="tag" title="阅读难度：4/5">●●●●○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/janus-pro.html"
+  data-slug="janus-pro" data-cats="multimodal" data-diff="3"
+  data-date="2025-01-29" data-short="Janus-Pro" data-search="janus-pro janus-pro: unified multimodal understanding and generation with data and model scaling janus-pro：通过数据与模型规模扩展的统一多模态理解与生成 janus 的规模扩展版：优化训练策略、扩数据、放大模型，提升理解、文生图与稳定性。 janus 的训练与规模升级；显著改善多模态理解与文生图指令跟随。 unified model text-to-image 多模态与视觉">
+  <span class="card-top">
+    <span class="date">2025.01</span>
+    <span class="tag">多模态与视觉</span>
+    
+  </span>
+  <h3>Janus-Pro</h3>
+  <p class="zh">Janus-Pro：通过数据与模型规模扩展的统一多模态理解与生成</p>
+  <p class="one">Janus 的规模扩展版：优化训练策略、扩数据、放大模型，提升理解、文生图与稳定性。</p>
+  <span class="card-bottom">
+    <span class="tag">unified model</span><span class="tag">text-to-image</span>
+    <span class="tag" title="阅读难度：3/5">●●●○○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/deepseek-r1.html"
+  data-slug="deepseek-r1" data-cats="reasoning" data-diff="3"
+  data-date="2025-01-22" data-short="DeepSeek-R1" data-search="deepseek-r1 deepseek-r1: incentivizing reasoning capability in llms via reinforcement learning deepseek-r1：通过强化学习激励大模型的推理能力 不靠人工写推理链：只给答案正确性和格式奖励，rl 让 r1-zero 自己出现反思、验证与更长的推理。 r1-zero 从 v3-base 仅用 rl 训练；r1 加入 cold start、拒绝采样、sft 与第二阶段 rl；把推理蒸馏到小模型。nature 645:633–638 (2025)。 rlvr r1-zero distillation 推理与强化学习">
+  <span class="card-top">
+    <span class="date">2025.01</span>
+    <span class="tag">推理与强化学习</span>
+    
+  </span>
+  <h3>DeepSeek-R1</h3>
+  <p class="zh">DeepSeek-R1：通过强化学习激励大模型的推理能力</p>
+  <p class="one">不靠人工写推理链：只给答案正确性和格式奖励，RL 让 R1-Zero 自己出现反思、验证与更长的推理。</p>
+  <span class="card-bottom">
+    <span class="tag">RLVR</span><span class="tag">R1-Zero</span>
+    <span class="tag" title="阅读难度：3/5">●●●○○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/deepseek-v3.html"
+  data-slug="deepseek-v3" data-cats="architecture foundation" data-diff="4"
+  data-date="2024-12-27" data-short="DeepSeek-V3" data-search="deepseek-v3 deepseek-v3 technical report deepseek-v3 技术报告 671b 总参数、37b 激活：把 mla、moe、mtp、fp8 和系统优化装在一起，用 2.788m h800 gpu 小时训完。 无辅助损失负载均衡、mtp、fp8 混合精度训练；14.8t tokens；671b/37b；完整训练 2.788m h800 gpu 小时。 moe mtp fp8 auxiliary-loss-free 架构与稀疏化 基础与预训练">
+  <span class="card-top">
+    <span class="date">2024.12</span>
+    <span class="tag">架构与稀疏化</span>
+    
+  </span>
+  <h3>DeepSeek-V3</h3>
+  <p class="zh">DeepSeek-V3 技术报告</p>
+  <p class="one">671B 总参数、37B 激活：把 MLA、MoE、MTP、FP8 和系统优化装在一起，用 2.788M H800 GPU 小时训完。</p>
+  <span class="card-bottom">
+    <span class="tag">MoE</span><span class="tag">MTP</span>
+    <span class="tag" title="阅读难度：4/5">●●●●○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/deepseek-vl2.html"
+  data-slug="deepseek-vl2" data-cats="multimodal architecture" data-diff="3"
+  data-date="2024-12-13" data-short="DeepSeek-VL2" data-search="deepseek-vl2 deepseek-vl2: mixture-of-experts vision-language models for advanced multimodal understanding deepseek-vl2：面向高级多模态理解的混合专家视觉语言模型 把 deepseekmoe 与 mla 装进视觉语言模型，配合动态切图处理高分辨率输入。 ve 系列 1.0b/2.8b/4.5b 激活参数；动态 tiling 视觉编码；vqa、ocr、表格、图表与 grounding。 moe mla dynamic tiling 多模态与视觉 架构与稀疏化">
+  <span class="card-top">
+    <span class="date">2024.12</span>
+    <span class="tag">多模态与视觉</span>
+    
+  </span>
+  <h3>DeepSeek-VL2</h3>
+  <p class="zh">DeepSeek-VL2：面向高级多模态理解的混合专家视觉语言模型</p>
+  <p class="one">把 DeepSeekMoE 与 MLA 装进视觉语言模型，配合动态切图处理高分辨率输入。</p>
+  <span class="card-bottom">
+    <span class="tag">MoE</span><span class="tag">MLA</span>
+    <span class="tag" title="阅读难度：3/5">●●●○○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/janus.html"
+  data-slug="janus" data-cats="multimodal" data-diff="3"
+  data-date="2024-10-17" data-short="Janus" data-search="janus janus: decoupling visual encoding for unified multimodal understanding and generation janus：解耦视觉编码的统一多模态理解与生成 理解要语义、生成要细节：janus 解耦两套视觉编码，但共用一个 transformer 做理解与生成。 指出统一多模态模型的视觉编码冲突；用双路径编码 + 单一 transformer 统一理解与生成。 unified model generation understanding 多模态与视觉">
+  <span class="card-top">
+    <span class="date">2024.10</span>
+    <span class="tag">多模态与视觉</span>
+    
+  </span>
+  <h3>Janus</h3>
+  <p class="zh">Janus：解耦视觉编码的统一多模态理解与生成</p>
+  <p class="one">理解要语义、生成要细节：Janus 解耦两套视觉编码，但共用一个 Transformer 做理解与生成。</p>
+  <span class="card-bottom">
+    <span class="tag">unified model</span><span class="tag">generation</span>
+    <span class="tag" title="阅读难度：3/5">●●●○○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/deepseek-prover-v1.5.html"
+  data-slug="deepseek-prover-v1.5" data-cats="math reasoning" data-diff="4"
+  data-date="2024-08-15" data-short="DeepSeek-Prover-V1.5" data-search="deepseek-prover-v1.5 deepseek-prover-v1.5: harnessing proof assistant feedback for reinforcement learning and monte-carlo tree search deepseek-prover-v1.5：利用证明助手反馈做强化学习与树搜索 让证明助手当裁判：用 proof assistant 的反馈做 rl，再用带内在奖励的树搜索找证明。 提出 rlpaf 与 rmaxts；minif2f 63.5%、proofnet 25.3%。 lean 4 rlpaf rmaxts 数学与形式化证明 推理与强化学习">
+  <span class="card-top">
+    <span class="date">2024.08</span>
+    <span class="tag">数学与形式化证明</span>
+    
+  </span>
+  <h3>DeepSeek-Prover-V1.5</h3>
+  <p class="zh">DeepSeek-Prover-V1.5：利用证明助手反馈做强化学习与树搜索</p>
+  <p class="one">让证明助手当裁判：用 proof assistant 的反馈做 RL，再用带内在奖励的树搜索找证明。</p>
+  <span class="card-bottom">
+    <span class="tag">Lean 4</span><span class="tag">RLPAF</span>
+    <span class="tag" title="阅读难度：4/5">●●●●○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/deepseek-coder-v2.html"
+  data-slug="deepseek-coder-v2" data-cats="code architecture" data-diff="3"
+  data-date="2024-06-17" data-short="DeepSeek-Coder-V2" data-search="deepseek-coder-v2 deepseek-coder-v2: breaking the barrier of closed-source models in code intelligence deepseek-coder-v2：打破代码智能领域的闭源壁垒 从 v2 中间 checkpoint 继续预训练 6t token，把代码能力扩展到 338 种语言与 128k 上下文。 继续预训练 v2 得到 moe 代码模型；语言 86→338，上下文 16k→128k；代码与数学能力显著提升。 moe code 128k 代码智能 架构与稀疏化">
+  <span class="card-top">
+    <span class="date">2024.06</span>
+    <span class="tag">代码智能</span>
+    
+  </span>
+  <h3>DeepSeek-Coder-V2</h3>
+  <p class="zh">DeepSeek-Coder-V2：打破代码智能领域的闭源壁垒</p>
+  <p class="one">从 V2 中间 checkpoint 继续预训练 6T token，把代码能力扩展到 338 种语言与 128K 上下文。</p>
+  <span class="card-bottom">
+    <span class="tag">MoE</span><span class="tag">code</span>
+    <span class="tag" title="阅读难度：3/5">●●●○○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/deepseek-prover.html"
+  data-slug="deepseek-prover" data-cats="math" data-diff="3"
+  data-date="2024-05-23" data-short="DeepSeek-Prover" data-search="deepseek-prover deepseek-prover: advancing theorem proving in llms through large-scale synthetic data deepseek-prover：用大规模合成数据推进定理证明 自动合成 800 万条 lean 4 证明数据，微调 deepseekmath 7b 做形式化定理证明。 合成 8m 条 lean 4 陈述/证明；minif2f 累计通过率 52%，fimo 解出 5/148。 lean 4 theorem proving synthetic data 数学与形式化证明">
+  <span class="card-top">
+    <span class="date">2024.05</span>
+    <span class="tag">数学与形式化证明</span>
+    
+  </span>
+  <h3>DeepSeek-Prover</h3>
+  <p class="zh">DeepSeek-Prover：用大规模合成数据推进定理证明</p>
+  <p class="one">自动合成 800 万条 Lean 4 证明数据，微调 DeepSeekMath 7B 做形式化定理证明。</p>
+  <span class="card-bottom">
+    <span class="tag">Lean 4</span><span class="tag">theorem proving</span>
+    <span class="tag" title="阅读难度：3/5">●●●○○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card sample" href="papers/deepseek-v2.html"
+  data-slug="deepseek-v2" data-cats="architecture longcontext" data-diff="3"
+  data-date="2024-05-07" data-short="DeepSeek-V2" data-search="deepseek-v2 deepseek-v2: a strong, economical, and efficient mixture-of-experts language model deepseek-v2：强、省、快的混合专家语言模型 236b 总参数只激活 21b：mla 把 kv cache 压掉 93.3%，deepseekmoe 让训练与推理更省。 提出 mla（多头潜在注意力）与 deepseekmoe 的规模化组合；128k 上下文；相对 deepseek 67b，kv cache −93.3%、吞吐 5.76×、训练成本 −42.5%。 mla deepseekmoe kv cache 128k 架构与稀疏化 长上下文">
+  <span class="card-top">
+    <span class="date">2024.05</span>
+    <span class="tag">架构与稀疏化</span>
+    <span class="sample-badge">完整样板</span>
+  </span>
+  <h3>DeepSeek-V2</h3>
+  <p class="zh">DeepSeek-V2：强、省、快的混合专家语言模型</p>
+  <p class="one">236B 总参数只激活 21B：MLA 把 KV cache 压掉 93.3%，DeepSeekMoE 让训练与推理更省。</p>
+  <span class="card-bottom">
+    <span class="tag">MLA</span><span class="tag">DeepSeekMoE</span>
+    <span class="tag" title="阅读难度：3/5">●●●○○</span>
+    <span class="status-dot">完整样板 · 从这里开始</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/deepseek-vl.html"
+  data-slug="deepseek-vl" data-cats="multimodal" data-diff="2"
+  data-date="2024-03-08" data-short="DeepSeek-VL" data-search="deepseek-vl deepseek-vl: towards real-world vision-language understanding deepseek-vl：面向真实世界的视觉语言理解 面向网页、pdf、ocr、图表等真实场景的开源视觉语言模型，1.3b / 7b 两个规模。 混合视觉编码器；从预训练开始联合语言与视觉，配套真实场景数据与指令数据。 vision-language hybrid encoder 多模态与视觉">
+  <span class="card-top">
+    <span class="date">2024.03</span>
+    <span class="tag">多模态与视觉</span>
+    
+  </span>
+  <h3>DeepSeek-VL</h3>
+  <p class="zh">DeepSeek-VL：面向真实世界的视觉语言理解</p>
+  <p class="one">面向网页、PDF、OCR、图表等真实场景的开源视觉语言模型，1.3B / 7B 两个规模。</p>
+  <span class="card-bottom">
+    <span class="tag">vision-language</span><span class="tag">hybrid encoder</span>
+    <span class="tag" title="阅读难度：2/5">●●○○○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/deepseek-math.html"
+  data-slug="deepseek-math" data-cats="reasoning math" data-diff="3"
+  data-date="2024-02-05" data-short="DeepSeekMath" data-search="deepseekmath deepseekmath: pushing the limits of mathematical reasoning in open language models deepseekmath：突破开源模型数学推理的极限 用 120b 数学 token 继续预训练，并提出 grpo：用组内相对分数作基线，省掉昂贵的 value model。 deepseekmath 7b 在 math 达 51.7%；提出 grpo，成为后来 r1 的 rl 算法基础。 grpo math rl 推理与强化学习 数学与形式化证明">
+  <span class="card-top">
+    <span class="date">2024.02</span>
+    <span class="tag">推理与强化学习</span>
+    
+  </span>
+  <h3>DeepSeekMath</h3>
+  <p class="zh">DeepSeekMath：突破开源模型数学推理的极限</p>
+  <p class="one">用 120B 数学 token 继续预训练，并提出 GRPO：用组内相对分数作基线，省掉昂贵的 value model。</p>
+  <span class="card-bottom">
+    <span class="tag">GRPO</span><span class="tag">math</span>
+    <span class="tag" title="阅读难度：3/5">●●●○○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/deepseek-coder.html"
+  data-slug="deepseek-coder" data-cats="code" data-diff="2"
+  data-date="2024-01-25" data-short="DeepSeek-Coder" data-search="deepseek-coder deepseek-coder: when the large language model meets programming — the rise of code intelligence deepseek-coder：当大语言模型遇见编程 从零训练 1.3b–33b 的代码模型：项目级语料、16k 填空训练，开源代码模型开始追上闭源。 2t token 代码语料；项目级上下文与 fill-in-the-blank 训练；1.3b–33b 全系列开源。 code fim repo-level 代码智能">
+  <span class="card-top">
+    <span class="date">2024.01</span>
+    <span class="tag">代码智能</span>
+    
+  </span>
+  <h3>DeepSeek-Coder</h3>
+  <p class="zh">DeepSeek-Coder：当大语言模型遇见编程</p>
+  <p class="one">从零训练 1.3B–33B 的代码模型：项目级语料、16K 填空训练，开源代码模型开始追上闭源。</p>
+  <span class="card-bottom">
+    <span class="tag">code</span><span class="tag">FIM</span>
+    <span class="tag" title="阅读难度：2/5">●●○○○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/deepseek-moe.html"
+  data-slug="deepseek-moe" data-cats="architecture" data-diff="3"
+  data-date="2024-01-11" data-short="DeepSeekMoE" data-search="deepseekmoe deepseekmoe: towards ultimate expert specialization in mixture-of-experts language models deepseekmoe：迈向混合专家语言模型的极致专家专业化 把专家切得更细、再隔离几个共享专家：让稀疏模型既省算力，又能学到更专精的知识。 提出细粒度专家切分与共享专家隔离，在 2b/16b/145b 规模验证；v2/v3 的 moe 基础。 moe fine-grained experts shared experts 架构与稀疏化">
+  <span class="card-top">
+    <span class="date">2024.01</span>
+    <span class="tag">架构与稀疏化</span>
+    
+  </span>
+  <h3>DeepSeekMoE</h3>
+  <p class="zh">DeepSeekMoE：迈向混合专家语言模型的极致专家专业化</p>
+  <p class="one">把专家切得更细、再隔离几个共享专家：让稀疏模型既省算力，又能学到更专精的知识。</p>
+  <span class="card-bottom">
+    <span class="tag">MoE</span><span class="tag">fine-grained experts</span>
+    <span class="tag" title="阅读难度：3/5">●●●○○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+<a class="paper-card" href="papers/deepseek-llm.html"
+  data-slug="deepseek-llm" data-cats="foundation" data-diff="2"
+  data-date="2024-01-05" data-short="DeepSeek LLM" data-search="deepseek llm deepseek llm: scaling open-source language models with longtermism deepseek llm：以长期主义扩展开源语言模型 用自己拟合的缩放规律，训练 2t token 的 7b/67b 双语稠密模型，并走通 sft → dpo。 重新拟合模型/数据的 scaling law；发布 7b、67b 开源模型，并给出数据、预训练、对齐的完整配方。 scaling law sft dpo 2t tokens 基础与预训练">
+  <span class="card-top">
+    <span class="date">2024.01</span>
+    <span class="tag">基础与预训练</span>
+    
+  </span>
+  <h3>DeepSeek LLM</h3>
+  <p class="zh">DeepSeek LLM：以长期主义扩展开源语言模型</p>
+  <p class="one">用自己拟合的缩放规律，训练 2T token 的 7B/67B 双语稠密模型，并走通 SFT → DPO。</p>
+  <span class="card-bottom">
+    <span class="tag">scaling law</span><span class="tag">SFT</span>
+    <span class="tag" title="阅读难度：2/5">●●○○○</span>
+    <span class="status-dot">元数据已核实 · 解读待建</span>
+  </span>
+</a>
+    </div>
+    <div class="empty-state" id="emptyState">没有匹配的论文。试试更短的关键词，或把筛选条件改为“全部方向”。</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <div class="section-heading">
+      <div><p class="eyebrow">Timeline</p><h2>技术演进时间线</h2></div>
+      <p>按首次公开时间排序。时间线只表示先后；因果关系请看<a href="graph.html">技术图谱</a>里的关系与证据。</p>
+    </div>
+    <ol class="timeline"><li class="timeline-item"><span class="t-date">2024.01</span><span class="t-body"><a href="papers/deepseek-llm.html">DeepSeek LLM</a><span class="t-zh">DeepSeek LLM：以长期主义扩展开源语言模型</span></span></li>
+<li class="timeline-item"><span class="t-date">2024.01</span><span class="t-body"><a href="papers/deepseek-moe.html">DeepSeekMoE</a><span class="t-zh">DeepSeekMoE：迈向混合专家语言模型的极致专家专业化</span></span></li>
+<li class="timeline-item"><span class="t-date">2024.01</span><span class="t-body"><a href="papers/deepseek-coder.html">DeepSeek-Coder</a><span class="t-zh">DeepSeek-Coder：当大语言模型遇见编程</span></span></li>
+<li class="timeline-item"><span class="t-date">2024.02</span><span class="t-body"><a href="papers/deepseek-math.html">DeepSeekMath</a><span class="t-zh">DeepSeekMath：突破开源模型数学推理的极限</span></span></li>
+<li class="timeline-item"><span class="t-date">2024.03</span><span class="t-body"><a href="papers/deepseek-vl.html">DeepSeek-VL</a><span class="t-zh">DeepSeek-VL：面向真实世界的视觉语言理解</span></span></li>
+<li class="timeline-item"><span class="t-date">2024.05</span><span class="t-body"><a href="papers/deepseek-v2.html">DeepSeek-V2</a><span class="t-zh">DeepSeek-V2：强、省、快的混合专家语言模型</span></span></li>
+<li class="timeline-item"><span class="t-date">2024.05</span><span class="t-body"><a href="papers/deepseek-prover.html">DeepSeek-Prover</a><span class="t-zh">DeepSeek-Prover：用大规模合成数据推进定理证明</span></span></li>
+<li class="timeline-item"><span class="t-date">2024.06</span><span class="t-body"><a href="papers/deepseek-coder-v2.html">DeepSeek-Coder-V2</a><span class="t-zh">DeepSeek-Coder-V2：打破代码智能领域的闭源壁垒</span></span></li>
+<li class="timeline-item"><span class="t-date">2024.08</span><span class="t-body"><a href="papers/deepseek-prover-v1.5.html">DeepSeek-Prover-V1.5</a><span class="t-zh">DeepSeek-Prover-V1.5：利用证明助手反馈做强化学习与树搜索</span></span></li>
+<li class="timeline-item"><span class="t-date">2024.10</span><span class="t-body"><a href="papers/janus.html">Janus</a><span class="t-zh">Janus：解耦视觉编码的统一多模态理解与生成</span></span></li>
+<li class="timeline-item"><span class="t-date">2024.12</span><span class="t-body"><a href="papers/deepseek-vl2.html">DeepSeek-VL2</a><span class="t-zh">DeepSeek-VL2：面向高级多模态理解的混合专家视觉语言模型</span></span></li>
+<li class="timeline-item"><span class="t-date">2024.12</span><span class="t-body"><a href="papers/deepseek-v3.html">DeepSeek-V3</a><span class="t-zh">DeepSeek-V3 技术报告</span></span></li>
+<li class="timeline-item"><span class="t-date">2025.01</span><span class="t-body"><a href="papers/deepseek-r1.html">DeepSeek-R1</a><span class="t-zh">DeepSeek-R1：通过强化学习激励大模型的推理能力</span></span></li>
+<li class="timeline-item"><span class="t-date">2025.01</span><span class="t-body"><a href="papers/janus-pro.html">Janus-Pro</a><span class="t-zh">Janus-Pro：通过数据与模型规模扩展的统一多模态理解与生成</span></span></li>
+<li class="timeline-item"><span class="t-date">2025.02</span><span class="t-body"><a href="papers/nsa.html">Native Sparse Attention</a><span class="t-zh">原生稀疏注意力：硬件对齐且可原生训练的稀疏注意力</span></span></li>
+<li class="timeline-item"><span class="t-date">2025.04</span><span class="t-body"><a href="papers/deepseek-prover-v2.html">DeepSeek-Prover-V2</a><span class="t-zh">DeepSeek-Prover-V2：以子目标分解强化学习推进形式化数学推理</span></span></li>
+<li class="timeline-item"><span class="t-date">2025.10</span><span class="t-body"><a href="papers/deepseek-ocr.html">DeepSeek-OCR</a><span class="t-zh">DeepSeek-OCR：上下文的光学压缩</span></span></li>
+<li class="timeline-item"><span class="t-date">2025.11</span><span class="t-body"><a href="papers/deepseek-math-v2.html">DeepSeekMath-V2</a><span class="t-zh">DeepSeekMath-V2：迈向可自我验证的数学推理</span></span></li>
+<li class="timeline-item"><span class="t-date">2025.12</span><span class="t-body"><a href="papers/deepseek-v3.2.html">DeepSeek-V3.2</a><span class="t-zh">DeepSeek-V3.2：推动开源大语言模型的前沿</span></span></li>
+<li class="timeline-item"><span class="t-date">2025.12</span><span class="t-body"><a href="papers/mhc.html">mHC</a><span class="t-zh">mHC：流形约束的超连接</span></span></li>
+<li class="timeline-item"><span class="t-date">2026.01</span><span class="t-body"><a href="papers/engram.html">Engram</a><span class="t-zh">条件记忆：以可扩展查找开辟大语言模型的新稀疏性维度</span></span></li>
+<li class="timeline-item"><span class="t-date">2026.01</span><span class="t-body"><a href="papers/deepseek-ocr2.html">DeepSeek-OCR 2</a><span class="t-zh">DeepSeek-OCR 2：视觉因果流</span></span></li>
+<li class="timeline-item"><span class="t-date">2026.04</span><span class="t-body"><a href="papers/deepseek-v4.html">DeepSeek-V4</a><span class="t-zh">DeepSeek-V4：迈向高效的百万 token 上下文智能</span></span></li>
+<li class="timeline-item"><span class="t-date">2026.09</span><span class="t-body"><a href="papers/deepseek-v4.1-flash.html">DeepSeek-V4.1-Flash</a><span class="t-zh">DeepSeek-V4.1-Flash：逼近 KV cache 压缩的极限</span></span></li>
+<li class="timeline-item"><span class="t-date">2026.09</span><span class="t-body"><a href="papers/dsec.html">DSec</a><span class="t-zh">DeepSeek 弹性计算（DSec）：面向大规模 Agent 训练的沙箱基础设施</span></span></li></ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <div class="section-heading">
+      <div><p class="eyebrow">Workbench</p><h2>工具入口</h2></div>
+      <p>读论文时，遇到术语查词典；想弄清来龙去脉看图谱；想算数字去实验室；读完把收获留在学习中心。</p>
+    </div>
+    <div class="route-cards"><a class="route-card" href="glossary.html"><h3>术语词典</h3><p>39 个 AI 术语：英文全称、类比、定义、数学表达、论文出处。</p><span class="meta">进入 →</span></a>
+<a class="route-card" href="graph.html"><h3>技术图谱</h3><p>25 个节点 / 25 条有证据的关系边：谁继承谁、谁用了谁的方法。</p><span class="meta">进入 →</span></a>
+<a class="route-card" href="lab.html"><h3>交互实验室</h3><p>在浏览器里改层数、序列长度、压缩维度，算 KV cache 与 MLA 缓存。</p><span class="meta">进入 →</span></a>
+<a class="route-card" href="me.html"><h3>我的学习中心</h3><p>阅读进度、收藏段落、笔记、术语掌握与 Markdown 导出 —— 数据只存在本地。</p><span class="meta">进入 →</span></a></div>
+  </div>
+</section>
+
+  </main>
+  <footer class="footer">
+    <div class="shell foot-row">
+      <div><strong>DeepSeek Papers</strong> · 独立学习项目，不是 DeepSeek 官方产品。论文原文版权归原作者；本项目的解读为 AI 辅助生成，引用请以 arXiv 原文为准。</div>
+      <div><a href="about.html">关于本项目</a> · <a href="index.html#papers">论文库</a> · Sprint 1 · 2026-12-20</div>
+    </div>
+  </footer>
+</body>
+</html>

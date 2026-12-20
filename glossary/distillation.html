@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="知识蒸馏：让一个小模型去学强模型的输出、推理链或概率分布。">
+  <meta name="color-scheme" content="light dark">
+  <title>知识蒸馏（Distillation） · DeepSeek Papers 论文研读室</title>
+  <script>try{var s=JSON.parse(localStorage.getItem('deeppapers:v1')||'{}');var t=s.theme||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+  <script defer src="../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script defer src="../assets/data.js"></script>
+  <script defer src="../assets/app.js"></script>
+  
+</head>
+<body data-page="term" data-root="../" data-slug="distillation">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="../index.html" aria-label="DeepSeek Papers 首页"><span class="brand-mark">DS</span>DeepSeek Papers<small>论文研读室</small></a>
+      <nav class="site-nav" aria-label="主导航"><a href="../index.html">首页</a><a href="../index.html#papers">论文库</a><a href="../paths.html">学习路线</a><a href="../graph.html">图谱</a><a href="../glossary.html" class="active">术语</a><a href="../lab.html">实验室</a><a href="../me.html">我的学习</a></nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+
+<div class="shell term-page">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span>/</span><a href="../glossary.html">术语</a><span>/</span><span class="here">知识蒸馏</span></nav>
+  <header class="page-header">
+    <p class="eyebrow">Term · distillation</p>
+    <h1>知识蒸馏</h1>
+    <p class="term-en">Distillation · Knowledge Distillation</p>
+    <p class="lede" style="margin-top:16px">让一个小模型去学强模型的输出、推理链或概率分布。</p>
+    <div class="mastery-row">
+      <button class="mastery-btn" type="button" data-mastery="learning">在学</button>
+      <button class="mastery-btn" type="button" data-mastery="mastered">✓ 已掌握</button>
+      <button class="mastery-btn" type="button" data-mastery="review">↻ 要复习</button>
+    </div>
+    <div class="paper-actions">
+      <button class="btn quiet" type="button" data-back>← 返回刚才的阅读</button>
+      <a class="btn quiet" href="../glossary.html">全部术语</a>
+    </div>
+  </header>
+  <div class="term-detail-grid">
+    <div class="prose" data-term-scope>
+      <div class="term-field"><h2>一句话解释</h2><p>让一个小模型去学强模型的输出、推理链或概率分布。</p></div>
+      <div class="term-field"><h2>通俗类比</h2><p class="analogy">学霸把解题过程写清楚，学弟学妹不只背答案，还学思路。</p></div>
+      <div class="term-field"><h2>专业定义</h2><p>用 teacher 的输出作为 target 训练 student；R1 中用 R1 生成的高质量答案/推理链 SFT 小模型。</p></div>
+      <div class="term-field"><h2>工作原理</h2><p>可蒸馏 logits、token 概率，也可只蒸馏 sampled reasoning；前者需同词表，后者更简单。</p></div>
+      <div class="term-field"><h2>数学表达</h2><div class="math">$\min_\theta \mathrm{KL}(p_{teacher}\,\|\,p_\theta)$ 或对 teacher 生成序列做交叉熵。</div></div>
+      <div class="term-field"><h2>工程示例</h2><p>R1 的 32B 蒸馏模型比同规模 base 直接做大规模 RL 的模型表现更好（论文 Table 16）。</p></div>
+      <div class="term-field"><h2>相关概念</h2><div class="related-links"><a class="tag green" href="sft.html">监督微调</a><a class="tag green" href="rlvr.html">可验证奖励的强化学习</a><a class="tag green" href="grpo.html">组相对策略优化</a></div></div>
+      <div class="term-field"><h2>出现在这些论文</h2><div class="related-links"><a class="tag" href="../papers/deepseek-r1.html">DeepSeek-R1</a> <a class="tag" href="../papers/deepseek-v3.2.html">DeepSeek-V3.2</a></div></div>
+    </div>
+    <aside class="paper-side">
+      <div class="side-card"><h3>怎么往前走</h3><p>先把“一句话解释”和“类比”讲给一个没读过论文的人听；再尝试从专业定义里指出一个边界条件。</p></div>
+      <div class="side-card"><h3>术语的边界</h3><p>类比只是脚手架，不是定义。比如 KV cache 不是“永久记忆”，MoE 也不是“多模型投票”。</p></div>
+    </aside>
+  </div>
+</div>
+
+  </main>
+  <footer class="footer">
+    <div class="shell foot-row">
+      <div><strong>DeepSeek Papers</strong> · 独立学习项目，不是 DeepSeek 官方产品。论文原文版权归原作者；本项目的解读为 AI 辅助生成，引用请以 arXiv 原文为准。</div>
+      <div><a href="../about.html">关于本项目</a> · <a href="../index.html#papers">论文库</a> · Sprint 1 · 2026-12-20</div>
+    </div>
+  </footer>
+</body>
+</html>

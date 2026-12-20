@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DeepSeek-V2（DeepSeek-V2：强、省、快的混合专家语言模型）— 236B 总参数只激活 21B：MLA 把 KV cache 压掉 93.3%，DeepSeekMoE 让训练与推理更省。">
+  <meta name="color-scheme" content="light dark">
+  <title>DeepSeek-V2 · DeepSeek Papers 论文研读室</title>
+  <script>try{var s=JSON.parse(localStorage.getItem('deeppapers:v1')||'{}');var t=s.theme||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+  <script defer src="../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script defer src="../assets/data.js"></script>
+  <script defer src="../assets/app.js"></script>
+  
+</head>
+<body data-page="paper" data-root="../" data-slug="deepseek-v2">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="../index.html" aria-label="DeepSeek Papers 首页"><span class="brand-mark">DS</span>DeepSeek Papers<small>论文研读室</small></a>
+      <nav class="site-nav" aria-label="主导航"><a href="../index.html">首页</a><a href="../index.html#papers" class="active">论文库</a><a href="../paths.html">学习路线</a><a href="../graph.html">图谱</a><a href="../glossary.html">术语</a><a href="../lab.html">实验室</a><a href="../me.html">我的学习</a></nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+
+<div class="shell">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span>/</span><a href="../index.html#papers">论文库</a><span>/</span><span class="here">DeepSeek-V2</span></nav>
+</div>
+<header class="paper-hero">
+  <div class="shell">
+    <div class="paper-overline">
+      <span class="tag">2024.05</span>
+      <span class="tag">架构与稀疏化 · 长上下文</span>
+      <span class="tag">难度 ●●●○○ 进阶</span>
+      <span class="tag">约 90 分钟 · 通读</span>
+    </div>
+    <h1>DeepSeek-V2</h1>
+    <p class="title-en">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</p>
+    <p class="one-large">236B 总参数只激活 21B：MLA 把 KV cache 压掉 93.3%，DeepSeekMoE 让训练与推理更省。</p>
+    <div class="paper-actions">
+      <a class="btn primary" href="../read/deepseek-v2.html?view=l1">开始精读 →</a>
+      <a class="btn quiet" href="https://arxiv.org/pdf/2405.04434" target="_blank" rel="noopener noreferrer">官方 PDF ↗</a>
+      
+      <a class="btn quiet" href="https://arxiv.org/abs/2405.04434" target="_blank" rel="noopener noreferrer">arXiv 摘要页 ↗</a>
+    </div>
+    <div class="paper-meta-grid">
+      <div class="paper-meta"><span class="meta-label">中文名称</span><span class="meta-value">DeepSeek-V2：强、省、快的混合专家语言模型</span></div>
+      <div class="paper-meta"><span class="meta-label">作者</span><span class="meta-value">DeepSeek-AI</span></div>
+      <div class="paper-meta"><span class="meta-label">arXiv</span><span class="meta-value"><a href="https://arxiv.org/abs/2405.04434" target="_blank" rel="noopener noreferrer">2405.04434 ↗</a></span></div>
+      <div class="paper-meta"><span class="meta-label">阅读难度</span><span class="meta-value">●●●○○ 进阶</span></div>
+      <div class="paper-meta"><span class="meta-label">技术分类</span><span class="meta-value">架构与稀疏化 · 长上下文</span></div>
+      <div class="paper-meta"><span class="meta-label">预计阅读</span><span class="meta-value">约 90 分钟（通读）</span></div>
+      <div class="paper-meta"><span class="meta-label">官方代码</span><span class="meta-value"><a href="https://github.com/deepseek-ai/DeepSeek-V2" target="_blank" rel="noopener noreferrer">打开官方代码仓库 ↗</a></span></div>
+      <div class="paper-meta"><span class="meta-label">版本</span><span class="meta-value">arXiv:2405.04434v5 · 2024-06-19</span></div>
+    </div>
+  </div>
+</header>
+<div class="shell paper-layout">
+  <div>
+    <div class="status-banner status-complete"><strong>完整样板</strong>：L1–L4 解读、22 段双语对照、5 个公式解读、自测与阅读进度均已打通。 <a href="../read/deepseek-v2.html">进入精读工作台 →</a></div>
+    <div class="prose" data-term-scope>
+      <h2>这篇论文在讲什么</h2>
+      <p>236B 总参数只激活 21B：MLA 把 KV cache 压掉 93.3%，DeepSeekMoE 让训练与推理更省。</p>
+      <h2>核心贡献</h2>
+      <p>提出 MLA（多头潜在注意力）与 DeepSeekMoE 的规模化组合；128K 上下文；相对 DeepSeek 67B，KV cache −93.3%、吞吐 5.76×、训练成本 −42.5%。</p>
+      <h2>关键词</h2>
+      <p><span class="tag">MLA</span> <span class="tag">DeepSeekMoE</span> <span class="tag">KV cache</span> <span class="tag">128K</span></p>
+      <h2>原文与版本</h2>
+      <p>官方原文：<a href="https://arxiv.org/abs/2405.04434" target="_blank" rel="noopener noreferrer">arXiv:2405.04434 ↗</a>；PDF：<a href="https://arxiv.org/pdf/2405.04434" target="_blank" rel="noopener noreferrer">arxiv.org/pdf/2405.04434 ↗</a>。</p>
+      <p class="small muted">版本：arXiv:2405.04434v5 · 2024-06-19。元数据核对日期：2026-12-20。</p>
+      <h2>怎么进入原文</h2>
+      <p>先读摘要和引言，再抓 1–2 张关键图；第一遍不要从 Related Work 读到附录。读的时候只问四个问题：<strong>瓶颈是什么 → 新机制是什么 → 证据是什么 → 代价是什么</strong>。</p>
+      <p class="small muted">本文的「一句话」与「核心贡献」是 AI 辅助的阅读摘要，不是原文。引用请以 arXiv 版为准。</p>
+    </div>
+  </div>
+  <aside class="paper-side">
+    
+<div class="side-card read-box">
+  <h3>四层阅读</h3>
+  <p>从 5 分钟到工程复现，按你现在需要的时间选。</p>
+  <div class="layer-list">
+    <a class="layer-link" href="../read/deepseek-v2.html?view=l1"><span class="l-level">L1</span><span><b>5 分钟速读</b><small>不碰公式，先知道它在解决什么</small></span></a>
+    <a class="layer-link" href="../read/deepseek-v2.html?view=l2"><span class="l-level">L2</span><span><b>30 分钟理解</b><small>背景、架构、实验与局限</small></span></a>
+    <a class="layer-link" href="../read/deepseek-v2.html?view=l3"><span class="l-level">L3</span><span><b>逐节精读</b><small>跟原文段落一一对应</small></span></a>
+    <a class="layer-link" href="../read/deepseek-v2.html?view=l4"><span class="l-level">L4</span><span><b>工程复现</b><small>KV cache 估算与 MLA 形状实验</small></span></a>
+    <a class="layer-link" href="../read/deepseek-v2.html?view=bilingual"><span class="l-level">原文</span><span><b>中英双语对照</b><small>22 段原文 + 译文 + 旁批</small></span></a>
+    <a class="layer-link" href="../read/deepseek-v2.html?view=quiz"><span class="l-level">自测</span><span><b>6 题小测</b><small>合上论文，看看能不能讲出来</small></span></a>
+    <a class="layer-link" href="../formulas.html"><span class="l-level">公式</span><span><b>5 个公式解读</b><small>符号、维度、代入例、Python</small></span></a>
+  </div>
+</div>
+    <div class="side-card"><h3>前置知识</h3><ul><li><a href="../glossary/attention.html">注意力</a></li><li><a href="../glossary/kv-cache.html">键值缓存</a></li><li><a href="../glossary/moe.html">混合专家模型</a></li></ul></div>
+    <div class="side-card"><h3>前置论文</h3><ul><li><a href="../papers/deepseek-moe.html">DeepSeekMoE</a></li><li><a href="../papers/deepseek-llm.html">DeepSeek LLM</a></li></ul></div>
+    <div class="side-card"><h3>后续论文</h3><ul><li><a href="../papers/deepseek-v3.html">DeepSeek-V3</a></li><li><a href="../papers/deepseek-coder-v2.html">DeepSeek-Coder-V2</a></li><li><a href="../papers/deepseek-vl2.html">DeepSeek-VL2</a></li></ul></div>
+    <div class="side-card"><h3>官方入口</h3><p><a href="https://arxiv.org/abs/2405.04434" target="_blank" rel="noopener noreferrer">arXiv 摘要</a> · <a href="https://arxiv.org/pdf/2405.04434" target="_blank" rel="noopener noreferrer">PDF</a></p><p><a href="https://github.com/deepseek-ai/DeepSeek-V2" target="_blank" rel="noopener noreferrer">打开官方代码仓库 ↗</a></p></div>
+  </aside>
+</div>
+
+  </main>
+  <footer class="footer">
+    <div class="shell foot-row">
+      <div><strong>DeepSeek Papers</strong> · 独立学习项目，不是 DeepSeek 官方产品。论文原文版权归原作者；本项目的解读为 AI 辅助生成，引用请以 arXiv 原文为准。</div>
+      <div><a href="../about.html">关于本项目</a> · <a href="../index.html#papers">论文库</a> · Sprint 1 · 2026-12-20</div>
+    </div>
+  </footer>
+</body>
+</html>

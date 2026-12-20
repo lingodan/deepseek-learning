@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="三条 DeepSeek 论文学习路线：快速理解核心原理、系统掌握技术演进、从软件工程师视角看底层实现。">
+  <meta name="color-scheme" content="light dark">
+  <title>学习路线 · DeepSeek Papers 论文研读室</title>
+  <script>try{var s=JSON.parse(localStorage.getItem('deeppapers:v1')||'{}');var t=s.theme||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <script defer src="assets/vendor/katex/katex.min.js"></script>
+  <script defer src="assets/vendor/katex/auto-render.min.js"></script>
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/app.js"></script>
+  
+</head>
+<body data-page="paths" data-root="" >
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="index.html" aria-label="DeepSeek Papers 首页"><span class="brand-mark">DS</span>DeepSeek Papers<small>论文研读室</small></a>
+      <nav class="site-nav" aria-label="主导航"><a href="index.html">首页</a><a href="index.html#papers">论文库</a><a href="paths.html" class="active">学习路线</a><a href="graph.html">图谱</a><a href="glossary.html">术语</a><a href="lab.html">实验室</a><a href="me.html">我的学习</a></nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+
+<header class="page-header">
+  <div class="shell">
+    <p class="eyebrow">Learning Paths · 学习路线</p>
+    <h1>三条路线，三个目标</h1>
+    <p class="lede">不要从“最新论文”开始，而是从你的目标开始。路线 A 建立直觉，路线 B 理解演进，路线 C 面向工程实现。勾选清单会保存在此浏览器。</p>
+  </div>
+</header>
+<div class="shell"><div class="path-list">
+<section class="path-section" id="route-a">
+  <div class="path-top"><span class="path-letter">A</span><h2>快速理解大模型核心原理</h2><span class="duration">约 8–10 小时</span></div>
+  <p class="path-goal"><strong>目标：</strong>用最少论文串起：预训练 → 稀疏架构 → RL → 长上下文 → 下一代架构。<br><span class="muted small">适合：想先建立完整直觉的人 · 预计 约 8–10 小时</span><br><span class="muted small"><strong>前置：</strong>读得懂矩阵形状、softmax 和梯度下降的大意即可；不要求先学完机器学习课程。建议先看首页的 10 分钟地图。</span></p>
+  <ol class="path-items"><li class="path-item"><span class="n">01</span>
+  <span><a href="papers/deepseek-llm.html">DeepSeek LLM</a><span class="focus">什么是预训练、scaling law、SFT/DPO</span></span>
+  <span class="hrs">30 分钟</span></li><li class="path-item"><span class="n">02</span>
+  <span><a href="papers/deepseek-moe.html">DeepSeekMoE</a><span class="focus">条件计算与 MoE</span></span>
+  <span class="hrs">30 分钟</span></li><li class="path-item"><span class="n">03</span>
+  <span><a href="papers/deepseek-math.html">DeepSeekMath</a><span class="focus">GRPO：为什么能省掉 value model</span></span>
+  <span class="hrs">30 分钟</span></li><li class="path-item"><span class="n">04</span>
+  <span><a href="papers/deepseek-v2.html">DeepSeek-V2</a><span class="focus">MLA 与 KV cache（首篇完整精读）</span></span>
+  <span class="hrs">2–3 小时</span></li><li class="path-item"><span class="n">05</span>
+  <span><a href="papers/deepseek-v3.html">DeepSeek-V3</a><span class="focus">负载均衡、MTP、FP8 与训练系统</span></span>
+  <span class="hrs">1.5 小时</span></li><li class="path-item"><span class="n">06</span>
+  <span><a href="papers/deepseek-r1.html">DeepSeek-R1</a><span class="focus">RLVR：推理能力从哪里来</span></span>
+  <span class="hrs">1.5 小时</span></li><li class="path-item"><span class="n">07</span>
+  <span><a href="papers/deepseek-v3.2.html">DeepSeek-V3.2</a><span class="focus">DSA 与可扩展 RL</span></span>
+  <span class="hrs">1 小时</span></li><li class="path-item"><span class="n">08</span>
+  <span><a href="papers/deepseek-v4.html">DeepSeek-V4</a><span class="focus">CSA/HCA、mHC 与 1M 上下文</span></span>
+  <span class="hrs">1.5 小时</span></li></ol>
+  <h3 style="margin:17px 0 0;font-size:18px">掌握程度检查</h3>
+  <ul class="path-checks"><li><label style="cursor:pointer"><input type="checkbox" data-route-check="route-a-0" style="margin-right:7px;accent-color:var(--accent)"> 能用自己的话解释 KV cache 为什么是推理瓶颈</label></li><li><label style="cursor:pointer"><input type="checkbox" data-route-check="route-a-1" style="margin-right:7px;accent-color:var(--accent)"> 能说出 GRPO 省掉了什么，以及何时组内优势会变成 0</label></li><li><label style="cursor:pointer"><input type="checkbox" data-route-check="route-a-2" style="margin-right:7px;accent-color:var(--accent)"> 能区分 MoE 稀疏与注意力稀疏</label></li><li><label style="cursor:pointer"><input type="checkbox" data-route-check="route-a-3" style="margin-right:7px;accent-color:var(--accent)"> 能解释 R1-Zero 的奖励从哪来</label></li></ul>
+</section>
+<section class="path-section" id="route-b">
+  <div class="path-top"><span class="path-letter">B</span><h2>系统掌握 DeepSeek 技术演进</h2><span class="duration">约 18–24 小时</span></div>
+  <p class="path-goal"><strong>目标：</strong>沿着 2024→2026 的主线，理解每个阶段在解决什么问题。<br><span class="muted small">适合：愿意按时间线读、建立全景的人 · 预计 约 18–24 小时</span><br><span class="muted small"><strong>前置：</strong>同上。跟到 V3 时需要了解 attention、MoE、RL 的基本词，遇到再查术语词典即可。</span></p>
+  <ol class="path-items"><li class="path-item"><span class="n">01</span>
+  <span><a href="papers/deepseek-llm.html">DeepSeek LLM</a><span class="focus">起点：缩放与预训练</span></span>
+  <span class="hrs">30 分钟</span></li><li class="path-item"><span class="n">02</span>
+  <span><a href="papers/deepseek-moe.html">DeepSeekMoE</a><span class="focus">MoE 原语</span></span>
+  <span class="hrs">30 分钟</span></li><li class="path-item"><span class="n">03</span>
+  <span><a href="papers/deepseek-coder.html">DeepSeek-Coder</a><span class="focus">代码线起点</span></span>
+  <span class="hrs">20 分钟</span></li><li class="path-item"><span class="n">04</span>
+  <span><a href="papers/deepseek-math.html">DeepSeekMath</a><span class="focus">GRPO 原语</span></span>
+  <span class="hrs">40 分钟</span></li><li class="path-item"><span class="n">05</span>
+  <span><a href="papers/deepseek-v2.html">DeepSeek-V2</a><span class="focus">MLA + MoE 规模化</span></span>
+  <span class="hrs">2–3 小时</span></li><li class="path-item"><span class="n">06</span>
+  <span><a href="papers/deepseek-v3.html">DeepSeek-V3</a><span class="focus">V3 全栈配方</span></span>
+  <span class="hrs">2 小时</span></li><li class="path-item"><span class="n">07</span>
+  <span><a href="papers/deepseek-r1.html">DeepSeek-R1</a><span class="focus">推理 RL 范式</span></span>
+  <span class="hrs">1.5 小时</span></li><li class="path-item"><span class="n">08</span>
+  <span><a href="papers/nsa.html">Native Sparse Attention</a><span class="focus">稀疏注意力研究线</span></span>
+  <span class="hrs">40 分钟</span></li><li class="path-item"><span class="n">09</span>
+  <span><a href="papers/deepseek-v3.2.html">DeepSeek-V3.2</a><span class="focus">DSA、scaled RL、agent</span></span>
+  <span class="hrs">1 小时</span></li><li class="path-item"><span class="n">10</span>
+  <span><a href="papers/mhc.html">mHC</a><span class="focus">残差拓扑新思路</span></span>
+  <span class="hrs">40 分钟</span></li><li class="path-item"><span class="n">11</span>
+  <span><a href="papers/engram.html">Engram</a><span class="focus">条件记忆新稀疏轴</span></span>
+  <span class="hrs">40 分钟</span></li><li class="path-item"><span class="n">12</span>
+  <span><a href="papers/deepseek-v4.html">DeepSeek-V4</a><span class="focus">V4 代际跃迁</span></span>
+  <span class="hrs">2 小时</span></li><li class="path-item"><span class="n">13</span>
+  <span><a href="papers/deepseek-v4.1-flash.html">DeepSeek-V4.1-Flash</a><span class="focus">KV cache 压缩的极限</span></span>
+  <span class="hrs">40 分钟</span></li></ol>
+  <h3 style="margin:17px 0 0;font-size:18px">掌握程度检查</h3>
+  <ul class="path-checks"><li><label style="cursor:pointer"><input type="checkbox" data-route-check="route-b-0" style="margin-right:7px;accent-color:var(--accent)"> 能画出 DeepSeekMoE → V2 → V3 → V4 的架构继承线</label></li><li><label style="cursor:pointer"><input type="checkbox" data-route-check="route-b-1" style="margin-right:7px;accent-color:var(--accent)"> 能区分 GRPO 的出处和 R1 的贡献</label></li><li><label style="cursor:pointer"><input type="checkbox" data-route-check="route-b-2" style="margin-right:7px;accent-color:var(--accent)"> 能指出 mHC 被哪代模型采用、Engram 被哪代采用</label></li><li><label style="cursor:pointer"><input type="checkbox" data-route-check="route-b-3" style="margin-right:7px;accent-color:var(--accent)"> 能说出 V4 为什么不是 R2</label></li></ul>
+</section>
+<section class="path-section" id="route-c">
+  <div class="path-top"><span class="path-letter">C</span><h2>从软件工程师视角理解底层实现</h2><span class="duration">约 6–8 小时</span></div>
+  <p class="path-goal"><strong>目标：</strong>从代码和数字出发：KV cache、TLB 级联、并行、内存、推理成本。<br><span class="muted small">适合：想看懂实现、算显存、做实验的人 · 预计 约 6–8 小时</span><br><span class="muted small"><strong>前置：</strong>能读 Python，知道 attention 与矩阵乘法；不懂也可以先补前两周。</span></p>
+  <ol class="path-items"><li class="path-item"><span class="n">01</span>
+  <span><a href="papers/deepseek-v2.html">DeepSeek-V2</a><span class="focus">MLA 的 KV cache 形状、RoPE 解耦、KV cache 计算</span></span>
+  <span class="hrs">1.5–2 小时</span></li><li class="path-item"><span class="n">02</span>
+  <span><a href="papers/deepseek-v3.html">DeepSeek-V3</a><span class="focus">aux-loss-free、MTP、FP8、DualPipe（先懂设计动机）</span></span>
+  <span class="hrs">1.5 小时</span></li><li class="path-item"><span class="n">03</span>
+  <span><a href="papers/nsa.html">Native Sparse Attention</a><span class="focus">稀疏注意力的选择与 kernel 思路</span></span>
+  <span class="hrs">40 分钟</span></li><li class="path-item"><span class="n">04</span>
+  <span><a href="papers/deepseek-v3.2.html">DeepSeek-V3.2</a><span class="focus">DSA 的 lightning indexer 与 top-k</span></span>
+  <span class="hrs">45 分钟</span></li><li class="path-item"><span class="n">05</span>
+  <span><a href="papers/deepseek-v4.1-flash.html">DeepSeek-V4.1-Flash</a><span class="focus">CED、CSA2、FP4 KV cache 的工程取舍</span></span>
+  <span class="hrs">40 分钟</span></li><li class="path-item"><span class="n">06</span>
+  <span><a href="papers/dsec.html">DSec</a><span class="focus">agentic RL 的沙箱与大系统</span></span>
+  <span class="hrs">30 分钟</span></li></ol>
+  <h3 style="margin:17px 0 0;font-size:18px">掌握程度检查</h3>
+  <ul class="path-checks"><li><label style="cursor:pointer"><input type="checkbox" data-route-check="route-c-0" style="margin-right:7px;accent-color:var(--accent)"> 能计算一份 KV cache 大约占多少 GB</label></li><li><label style="cursor:pointer"><input type="checkbox" data-route-check="route-c-1" style="margin-right:7px;accent-color:var(--accent)"> 能解释 MLA 为什么能少缓存、少多少</label></li><li><label style="cursor:pointer"><input type="checkbox" data-route-check="route-c-2" style="margin-right:7px;accent-color:var(--accent)"> 能解释 FP8 为什么不能“全模型都用”</label></li><li><label style="cursor:pointer"><input type="checkbox" data-route-check="route-c-3" style="margin-right:7px;accent-color:var(--accent)"> 能画出一次 decode 中 KV cache 的使用流程</label></li></ul>
+</section></div></div>
+
+  </main>
+  <footer class="footer">
+    <div class="shell foot-row">
+      <div><strong>DeepSeek Papers</strong> · 独立学习项目，不是 DeepSeek 官方产品。论文原文版权归原作者；本项目的解读为 AI 辅助生成，引用请以 arXiv 原文为准。</div>
+      <div><a href="about.html">关于本项目</a> · <a href="index.html#papers">论文库</a> · Sprint 1 · 2026-12-20</div>
+    </div>
+  </footer>
+</body>
+</html>

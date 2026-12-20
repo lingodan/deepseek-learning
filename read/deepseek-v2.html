@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DeepSeek-V2 的 L1 速读、L2 理解、L3 逐节精读、L4 工程复现、中英双语对照、自测与阅读进度。">
+  <meta name="color-scheme" content="light dark">
+  <title>DeepSeek-V2 精读工作台 · DeepSeek Papers 论文研读室</title>
+  <script>try{var s=JSON.parse(localStorage.getItem('deeppapers:v1')||'{}');var t=s.theme||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+  <script defer src="../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script defer src="../assets/data.js"></script>
+  <script defer src="../assets/app.js"></script>
+  <script defer src="../assets/reader.js"></script>
+</head>
+<body data-page="reader" data-root="../" data-slug="deepseek-v2">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="../index.html" aria-label="DeepSeek Papers 首页"><span class="brand-mark">DS</span>DeepSeek Papers<small>论文研读室</small></a>
+      <nav class="site-nav" aria-label="主导航"><a href="../index.html">首页</a><a href="../index.html#papers" class="active">论文库</a><a href="../paths.html">学习路线</a><a href="../graph.html">图谱</a><a href="../glossary.html">术语</a><a href="../lab.html">实验室</a><a href="../me.html">我的学习</a></nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+
+<div class="shell reader-hero">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span>/</span><a href="../index.html#papers">论文库</a><span>/</span><a href="../papers/deepseek-v2.html">DeepSeek-V2</a><span>/</span><span class="here">精读工作台</span></nav>
+  <h1>DeepSeek-V2 精读工作台</h1>
+  <p class="subtitle">强、省、快的混合专家语言模型 · 从 5 分钟到工程复现</p>
+  <div class="reader-meta">
+    <span class="tag">arXiv:2405.04434v5</span>
+    <span class="tag">DeepSeek-AI · 2024-05</span>
+    <span class="tag green">完整样板</span>
+    <a class="tag" href="../video/deepseek-v2-mla-75s.mp4" target="_blank" rel="noopener">▶ 75 秒视频 ↗</a>
+    <a class="tag" href="../papers/deepseek-v2.html">论文元数据 →</a>
+  </div>
+  <div class="reader-progress-wrap">
+    <div class="reader-progress-top"><span><strong id="readerProgressText">已读 0 / 18 节</strong></span><span class="muted small">进度只保存在此浏览器</span></div>
+    <div class="reader-progress-bar"><i id="readerProgressBar"></i></div>
+  </div>
+</div>
+<div class="shell">
+  <div class="reader-controls">
+    <div class="mode-tabs" role="tablist" aria-label="阅读模式">
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-view="l1">L1 · 5 分钟</button>
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-view="l2">L2 · 30 分钟</button>
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-view="l3">L3 · 逐节精读</button>
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-view="l4">L4 · 工程复现</button>
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-view="bilingual">中英双语</button>
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-view="quiz">自测</button>
+    </div>
+    <div class="reader-tools">
+      <span>字号</span>
+      <span class="tool-group"><button class="tool-btn" type="button" data-font-step="-1" aria-label="减小字号">A−</button><span id="fontValue">18</span><button class="tool-btn" type="button" data-font-step="1" aria-label="增大字号">A+</button></span>
+      <span>宽度</span>
+      <span class="tool-group">
+        <button class="tool-btn" type="button" data-width="narrow" aria-pressed="false">窄</button>
+        <button class="tool-btn" type="button" data-width="medium" aria-pressed="false">中</button>
+        <button class="tool-btn" type="button" data-width="wide" aria-pressed="false">宽</button>
+      </span>
+      <a class="small text-link" href="../formulas.html">公式解读</a>
+      <a class="small text-link" href="../me.html">我的笔记</a>
+    </div>
+  </div>
+</div>
+<div class="shell reader-layout">
+  <aside class="reader-side" aria-label="章节目录">
+    <p class="side-title">双语原文目录</p>
+    <ol class="toc"><li><a href="#v2-abstract" data-toc-link="v2-abstract">摘要<span class="read-mark" data-toc-mark="v2-abstract"></span></a></li>
+<li><a href="#v2-s1" data-toc-link="v2-s1">1 引言<span class="read-mark" data-toc-mark="v2-s1"></span></a></li>
+<li><a href="#v2-s2" data-toc-link="v2-s2">2 架构<span class="read-mark" data-toc-mark="v2-s2"></span></a></li>
+<li><a href="#v2-s2-ss1" data-toc-link="v2-s2-ss1">2.1 多头潜在注意力：提升推理效率<span class="read-mark" data-toc-mark="v2-s2-ss1"></span></a></li>
+<li><a href="#v2-s2-ss1-sss1" data-toc-link="v2-s2-ss1-sss1">2.1.1 预备知识：标准多头注意力<span class="read-mark" data-toc-mark="v2-s2-ss1-sss1"></span></a></li>
+<li><a href="#v2-s2-ss1-sss2" data-toc-link="v2-s2-ss1-sss2">2.1.2 键值联合低秩压缩<span class="read-mark" data-toc-mark="v2-s2-ss1-sss2"></span></a></li>
+<li><a href="#v2-s2-ss1-sss3" data-toc-link="v2-s2-ss1-sss3">2.1.3 解耦旋转位置嵌入<span class="read-mark" data-toc-mark="v2-s2-ss1-sss3"></span></a></li>
+<li><a href="#v2-s2-ss1-sss4" data-toc-link="v2-s2-ss1-sss4">2.1.4 键值缓存比较<span class="read-mark" data-toc-mark="v2-s2-ss1-sss4"></span></a></li>
+<li><a href="#v2-s2-ss2-sss1" data-toc-link="v2-s2-ss2-sss1">2.2.1 基本架构<span class="read-mark" data-toc-mark="v2-s2-ss2-sss1"></span></a></li>
+<li><a href="#v2-s2-ss2-sss3" data-toc-link="v2-s2-ss2-sss3">2.2.3 负载均衡的辅助损失<span class="read-mark" data-toc-mark="v2-s2-ss2-sss3"></span></a></li>
+<li><a href="#v2-s2-ss2-sss4" data-toc-link="v2-s2-ss2-sss4">2.2.4 Token 丢弃策略<span class="read-mark" data-toc-mark="v2-s2-ss2-sss4"></span></a></li>
+<li><a href="#v2-s3-ss1-sss1" data-toc-link="v2-s3-ss1-sss1">3.1.1 数据构造<span class="read-mark" data-toc-mark="v2-s3-ss1-sss1"></span></a></li>
+<li><a href="#v2-s3-ss1-sss4" data-toc-link="v2-s3-ss1-sss4">3.1.4 长上下文扩展<span class="read-mark" data-toc-mark="v2-s3-ss1-sss4"></span></a></li>
+<li><a href="#v2-s3-ss2-sss3-px1" data-toc-link="v2-s3-ss2-sss3-px1">3.2.3 训练成本<span class="read-mark" data-toc-mark="v2-s3-ss2-sss3-px1"></span></a></li>
+<li><a href="#v2-s3-ss2-sss3-px2" data-toc-link="v2-s3-ss2-sss3-px2">3.2.3 推理效率<span class="read-mark" data-toc-mark="v2-s3-ss2-sss3-px2"></span></a></li>
+<li><a href="#v2-s4-ss1" data-toc-link="v2-s4-ss1">4.1 监督微调<span class="read-mark" data-toc-mark="v2-s4-ss1"></span></a></li>
+<li><a href="#v2-s4-ss2-sss0-px1" data-toc-link="v2-s4-ss2-sss0-px1">4.2 强化学习算法<span class="read-mark" data-toc-mark="v2-s4-ss2-sss0-px1"></span></a></li>
+<li><a href="#v2-s5" data-toc-link="v2-s5">5 结论、局限与未来工作<span class="read-mark" data-toc-mark="v2-s5"></span></a></li></ol>
+    <p class="side-title">快捷入口</p>
+    <p class="small"><a href="../formulas.html">5 个公式解读 →</a></p>
+    <p class="small"><a href="../lab.html">KV cache 实验室 →</a></p>
+  </aside>
+  <div class="reader-main">
+    <section class="view" id="l1" data-ai-note data-term-scope aria-label="AI 阅读解读 · 非论文原文">
+      <div class="view-head"><span class="tag green">L1 · 5 分钟速读</span><span class="kicker">约 5 分钟</span></div>
+      <h2>一句话记住</h2>
+<p>DeepSeek-V2 想同时做到<strong>更强、更省、读得更长</strong>：用 <strong>MLA</strong> 把长对话里最占显存的 KV cache 压小，再用 <strong>DeepSeekMoE</strong> 让 236B 参数的模型每个 token 只真正计算 21B。</p>
+<h2>它要解决什么问题</h2>
+<p>把大模型想成一个每写一个字都要回看前文的学生：</p>
+<ul>
+<li><strong>参数多</strong>，能力通常更强，但训练和推理都贵。</li>
+<li>生成每个新 token 时，模型都要读取过去每个 token 的 <strong>Key/Value</strong>，这份“草稿纸”就是 <strong>KV cache</strong>。对话越长，草稿纸越占显存，而且每生成一步都要读它。</li>
+<li>以前省 KV cache 的办法是让多个注意力头共用 KV，比如 GQA、MQA，但常常会牺牲一点效果。</li>
+<li>另一方面，<strong>MoE</strong> 让每个 token 只调用少数“专家”而不是整个模型；但专家怎么切、负载怎么均衡，还有优化空间。</li>
+</ul>
+<h2>作者提出了什么</h2>
+<p><strong>1. MLA：把 K/V 压成一张小摘要卡。</strong></p>
+<p>它不再保存每个注意力头的完整 Key/Value，而是先存一个低维的潜在向量 $c^{KV}$，需要时再通过学到的矩阵还原。位置信息用一条单独的 RoPE 支路保存。结果是：<strong>缓存小了，论文报告的性能还强于普通 MHA。</strong></p>
+<p><strong>2. DeepSeekMoE：专家更细，再加几个“公共专家”。</strong></p>
+<p>把 FFN 换成很多个小专家（V2 每层 160 个路由专家，每个 token 选 6 个），再留 2 个共享专家让所有 token 都经过。这样既让专家更专业，又避免所有专家重复学习公共知识。</p>
+<h2>最重要的结果</h2>
+<ul>
+<li>236B 总参数，每 token 激活 21B；用 8.1T tokens 预训练；支持 128K 上下文。</li>
+<li>相对 DeepSeek 67B：<strong>训练成本 −42.5%、KV cache −93.3%、最大生成吞吐 5.76 倍</strong>。</li>
+</ul>
+<h2>不要误会的两点</h2>
+<ol>
+<li>93.3% 等数字是<strong>相对 DeepSeek 67B 在论文自己的设置下</strong>测的，不是任何模型的通用常数。</li>
+<li><strong>236B 是总参数，不是每个 token 的计算量</strong>；每个 token 只激活 21B。</li>
+</ol>
+<blockquote>
+<p>接下来如果只看一个点：记住 <strong>MLA 用“低秩压缩”换 KV cache，DeepSeekMoE 用“条件计算”换激活参数</strong>。</p>
+</blockquote>
+    </section>
+    <section class="view" id="l2" data-ai-note data-term-scope aria-label="AI 阅读解读 · 非论文原文">
+      <div class="view-head"><span class="tag green">L2 · 30 分钟理解</span><span class="kicker">约 30 分钟</span></div>
+      <h2>1. 先把问题摆正：DeepSeek-V2 在省哪两笔钱？</h2>
+<p>大模型的成本有两种：</p>
+<ul>
+<li><strong>训练成本</strong>：为了达到某个能力，需要多大的模型、多少 token、多少 GPU。</li>
+<li><strong>推理成本</strong>：模型上线后，每生成一个字要读多少参数、多少内存。</li>
+</ul>
+<p>DeepSeek 在 2024 年初的 <a href="https://arxiv.org/abs/2401.02954">DeepSeek LLM</a> 用 67B 的<strong>稠密（dense）</strong>模型做基线：每个 token 都要经过全部 67B 参数，生成时还要缓存每一层的 Key/Value。到了 DeepSeek-V2，他们用两条主线同时压这两个成本：</p>
+<ul>
+<li><strong>DeepSeekMoE</strong>：总参数做大，但每个 token 只走一小部分专家 → 省训练/推理的<strong>计算</strong>。</li>
+<li><strong>MLA（Multi-head Latent Attention）</strong>：把生成时要存的 <strong>KV cache</strong> 压得很小 → 省显存和内存带宽。</li>
+</ul>
+<p>最终：<strong>236B 总参数，21B 激活</strong>，8.1T 预训练 tokens，128K 上下文。</p>
+<h2>2. 瓶颈是什么：KV cache 到底是什么</h2>
+<p>自回归生成是一步一步写字的。每写一个 token，注意力都要回看前面的所有 token。对第 $t$ 个 token：</p>
+<ul>
+<li>它产生一个 query；</li>
+<li>前面每个 token 各有一对 Key/Value，它们就像“索引”和“内容”；</li>
+<li>query 与前缀的 Key 做相似度 → softmax 权重 → 对 Value 加权求和。</li>
+</ul>
+<p>为了避免每一步都重新算历史，推理框架会把历史 K/V 存下来，这就是 <strong>KV cache</strong>。它的问题很朴素：<strong>上下文越长、层数越多、KV 头越多，缓存越大；而且每生成一个 token 都要读它。</strong> 在长上下文场景里，模型常常不是“算不动”，而是被这份缓存的<strong>容量和带宽</strong>卡住。</p>
+<p>MHA 每 token 的 KV cache 约为：</p>
+<p>$$2 \times n_h \times d_h \times l$$</p>
+<p>其中 $n_h$ 是注意力头数，$d_h$ 是每头维度，$l$ 是层数。DeepSeek-V2 的配置是 $n_h=128$、$d_h=128$、$l=60$。你可以马上算一下：每 token 每层就是 $2\times128\times128=32768$ 个数——这还没乘层数。</p>
+<h2>3. 老办法哪里不够</h2>
+<ul>
+<li><strong>MHA（多头注意力）</strong>：每个头都有自己的 K/V，效果强，缓存最大。</li>
+<li><strong>GQA（分组查询注意力）</strong>：若干 query 头共享一组 K/V，缓存变小，但效果可能打折。</li>
+<li><strong>MQA（多查询注意力）</strong>：所有头共享一组 K/V，缓存最小，效果通常更弱。</li>
+<li><strong>MoE</strong>：用条件计算减少激活参数，省算力；但直接做大会遇到专家冗余、专家负载不均、通信瓶颈。</li>
+</ul>
+<p>DeepSeek 想同时要“小缓存”和“强性能”，而不仅仅是二选一。</p>
+<h2>4. MLA：不存完整 K/V，存一张低秩“摘要卡”</h2>
+<h3>4.1 做法：先把 K/V 联合压小</h3>
+<p>对第 $t$ 个 token 的隐藏向量 $\mathbf{h}_t$，先做一次<strong>下投影</strong>，得到低维潜在向量：</p>
+<p>$$\mathbf{c}_t^{KV}=W^{DKV}\mathbf{h}_t$$</p>
+<p>然后，需要 K/V 时再用<strong>上投影</strong>：</p>
+<p>$$\mathbf{k}_t^C=W^{UK}\mathbf{c}_t^{KV},\qquad \mathbf{v}_t^C=W^{UV}\mathbf{c}_t^{KV}$$</p>
+<p>推理时 <strong>只缓存 $\mathbf{c}_t^{KV}$</strong>，而不是每个头的完整 K/V。这就是名字里的 <strong>low-rank joint compression（低秩联合压缩）</strong>：K 和 V 共享同一个潜在向量，且维度 $d_c$ 远小于 $n_h d_h$。</p>
+<p>DeepSeek-V2 取 $d_c=512$。另外，查询也做一次低秩压缩以降<strong>训练时的激活显存</strong>；注意：这一条<strong>不减少 KV cache</strong>（因为查询不需要被缓存）。</p>
+<h3>4.2 更妙的一点：矩阵“吸收”</h3>
+<p>推理时不必真的先把完整 Key/Value 算出来。因为 $W^{UK}$ 可以和前端的 $W^Q$ 合并，$W^{UV}$ 可以和后端的 $W^O$ 合并，所以可以在压缩空间里直接完成注意力的线性变换。这样既省缓存，也避免额外的“展开”开销。</p>
+<blockquote>
+<p>简化理解：不是每一步都把摘要卡展开成完整档案，而是直接拿摘要卡去参加计算。</p>
+</blockquote>
+<h3>4.3 为什么还要 decoupled RoPE</h3>
+<p>RoPE（旋转位置编码）会把位置信息通过旋转塞进 Q 和 K。问题是：<strong>RoPE 与低秩投影不兼容</strong>——位置相关的旋转矩阵和投影矩阵不能互换；如果直接把 RoPE 加在压缩向量上，就无法使用上面的“吸收”技巧，或要重新展开所有历史 Key。</p>
+<p>DeepSeek 的办法是<strong>解耦</strong>：主路继续用上面的压缩向量（不带 RoPE），另外加一条小的位置支路：</p>
+<ul>
+<li>额外的 query $\mathbf{q}^{R}$（每头 $d_h^R$ 维）；</li>
+<li>一个所有头共享的 key $\mathbf{k}^{R}$（$d_h^R$ 维，也要缓存）。</li>
+</ul>
+<p>V2 取 $d_h^R=64$。所以 MLA 每层每 token 的缓存约为：</p>
+<p>$$(d_c+d_h^R)\times l = (512+64)\times60 = 34560$$</p>
+<p>相比同配置标准 MHA 的 1,966,080 个数，约为 1/57；论文比较表中的“相当于只有 2.25 组的 GQA”也是同一算法：$2\times2.25\times128=576$，正好等于 $512+64$。</p>
+<h3>4.4 论文的数字怎么看</h3>
+<ul>
+<li>论文 Table 1 给出各种注意力的每 token 缓存：MHA 是 $2n_hd_hl$，GQA 是 $2n_gd_hl$，MQA 是 $2d_hl$，MLA 约 $\frac92 d_hl$。</li>
+<li>相对 <strong>DeepSeek 67B</strong>，DeepSeek-V2 报告 <strong>KV cache −93.3%、最大生成吞吐 5.76×、训练成本 −42.5%</strong>。</li>
+<li>这些是<strong>在论文的模型和评测设置下</strong>自报的数字，不是通用的常数；不同基线、不同 batch/长度，比例都会变。</li>
+</ul>
+<h2>5. DeepSeekMoE：每个 token 只叫醒部分专家</h2>
+<p>传统 Transformer 的 FFN 是每个 token 都过同一个大 MLP。MoE 把 FFN 换成许多“专家”，用 router 为每个 token 选少数几个。</p>
+<p>DeepSeek-V2 用了 <a href="https://arxiv.org/abs/2401.06066">DeepSeekMoE</a> 的两个关键设计：</p>
+<ol>
+<li><strong>细粒度专家切分</strong>：把专家切得更小、数量更多；每个 token 激活更多个小专家。组合更灵活，专家更容易专门化。</li>
+<li><strong>共享专家隔离</strong>：留 $N_s$ 个共享专家，<strong>每个 token 都经过</strong>。它们负责公共知识，减少路由专家重复学习。</li>
+</ol>
+<p>V2 的具体配置是：每层 2 个共享专家、160 个路由专家，每个 token 激活 6 个路由专家；专家中间维度 1536。除第一层外，FFN 都换成 MoE。</p>
+<p>MoE 带来的工程难题是<strong>负载</strong>：</p>
+<ul>
+<li>如果 router 总选同几个专家，它们过载、其他专家浪费——叫“路由坍塌”。</li>
+<li>用专家并行时，专家分布在不同 GPU，负载不均会带来通信拥堵。</li>
+</ul>
+<p>V2 用了几种办法：<strong>device-limited routing</strong>（每个 token 最多去 $M$ 个设备上的专家）、<strong>expert/device/communication 三种辅助均衡损失</strong>、以及带 capacity factor 的 <strong>token dropping</strong>（训练时把超出容量的 token 的专家计算丢掉）。这些机制有代价：辅助损失可能和语言建模主目标竞争；token 丢弃也可能损失信息。</p>
+<h2>6. 预训练、长上下文与结果</h2>
+<ul>
+<li>数据：<strong>8.1T tokens</strong> 的中英多源语料；沿用 DeepSeek 67B 的 100K 词表 tokenizer。</li>
+<li>模型：60 层，隐藏维度 5120；MLA 头数 128；标准 MHA 配置下每头部 128 维。</li>
+<li>长上下文：先按 4K 训练，再用 <strong>YaRN</strong> 外推到 <strong>128K</strong>；只额外训 1000 步、长度 32K。</li>
+<li>结果：只激活 21B 参数，进入开源模型第一梯队；相对 DeepSeek 67B 在多数 benchmark 明显更强。训练成本与推理效率的对照见 Figure 1。</li>
+<li>后训练：1.5M 条 SFT 数据（1.2M 有用性 + 0.3M 安全），之后用 <strong>GRPO</strong> 做 RL。论文还讨论了 reasoning 数据、online RL，以及 RL 可能带来的“alignment tax”（某些基准上变差）。</li>
+</ul>
+<h2>7. 读这篇论文时要保留的三个疑问</h2>
+<ol>
+<li><strong>“MLA 比 MHA 更强”</strong> 是论文在自身评测框架里的结果；架构更复杂，独立复现和第三方评测仍然重要。</li>
+<li><strong>KV cache 的收益依赖实现</strong>：低秩吸收、kernel 融合、RoPE 解耦支路都要工程配合，不是改几行矩阵就算完。</li>
+<li><strong>成本比例要读清基线</strong>：−93.3% 是相对 DeepSeek 67B，不是相对任意 MHA，也不是跨硬件的通用保证。</li>
+</ol>
+<h2>8. 用三句话记住</h2>
+<ul>
+<li><strong>MLA 把每层每 token 的 KV cache 从“完整 K/V”变成“低秩 latent + 小段位置 key”。</strong></li>
+<li><strong>DeepSeekMoE 把 FFN 变成很多小专家，只激活其中一部分；共享专家负责公共知识。</strong></li>
+<li><strong>V2 的贡献不是某一个技巧，而是把“省缓存 + 省激活 + 负载均衡”一起推到可训练、可服务的规模。</strong></li>
+</ul>
+    </section>
+    <section class="view" id="l3" data-ai-note data-term-scope aria-label="AI 阅读解读 · 非论文原文">
+      <div class="view-head"><span class="tag green">L3 · 逐节精读</span><span class="kicker">配合双语对照</span></div>
+      <h2>读之前：这篇论文适合用“瓶颈 → 设计 → 代价”来读</h2>
+<p>每一节的页码和原文都能在<a href="#bilingual">双语对照</a>里找到对应段。这里不重复翻译，而是按论文章节给出：<strong>这一节要解决什么、作者为什么这样设计、哪里最容易误解。</strong></p>
+<h2>§1 Introduction：先明确“两笔账”</h2>
+<p><strong>这一节做了什么。</strong> 把问题压缩成一句话：LLM 的能力随参数变大，但训练算力和推理吞吐吃不消。V2 的目标是同时成为“强、省、快”的模型：236B 总参数、只激活 21B、128K 上下文。</p>
+<p><strong>为什么重要。</strong> 它明确了两个瓶颈不一样：</p>
+<ul>
+<li>注意力部分的瓶颈是 <strong>KV cache</strong>（存得多、读得多）；</li>
+<li>FFN 部分的瓶颈是 <strong>每个 token 都要算全部参数</strong>。</li>
+</ul>
+<p><strong>容易误解。</strong> “236B 参数”不是“每 token 计算 236B”。前者是容量，后者是 21B 激活。</p>
+<h2>§2.1.1：标准 MHA 的缓存为什么大</h2>
+<p><strong>这一节做了什么。</strong> 先用标准公式建立基线：$Q,K,V$ 由输入线性变换得到；注意力把 query 和所有 key 的相似度转成权重，再对 value 加权。</p>
+<p><strong>为什么先讲这个。</strong> 后面 MLA 的每一处改动，都是针对“标准 MHA 要保存每个头的完整 K/V”这件事。先把 MHA 的账算明白，才知道 MLA 省在哪。</p>
+<p><strong>容易误解。</strong> attention 的“计算”与 KV cache 的“存储/带宽”是相关的两个成本：训练时还有 $L^2$ 的分数矩阵；decode 时更常受 KV cache 的线性增长和显存带宽限制。</p>
+<h2>§2.1.2：MLA 的低秩联合压缩</h2>
+<p><strong>这一节做了什么。</strong> 对每个 token 的 $h_t$，先压成 $c_t^{KV}=W^{DKV}h_t$。推理时<strong>缓存这个潜在向量</strong>；K、V 分别通过上投影得到。因为上投影可与 Q/O 投影“吸收”合并，不必每步显式展开完整 K/V。</p>
+<p><strong>为什么有效。</strong> 让 K 和 V 共享同一份低秩信息；每条 token 只缓存 $d_c$ 维，远小于 $n_hd_h$。V2 取 $d_c=512$。</p>
+<p><strong>容易误解。</strong> 文中对 query 也做了低秩压缩，但那是为了减少<strong>训练时的激活显存</strong>，它并不能减少 KV cache。两个压缩不要混在一起。</p>
+<h2>§2.1.3：解耦 RoPE —— 为什么位置编码要单独走一条路</h2>
+<p><strong>这一节做了什么。</strong> RoPE 通过按位置旋转 Q/K 注入相对位置。因为位置相关的旋转和低秩投影矩阵不可交换，把 RoPE 直接塞进压缩向量会和“吸收”技巧冲突。</p>
+<p><strong>作者的解法。</strong> 加一条小的 RoPE 支路：额外的多头 query $q^R$ 和一个共享 key $k^R$；主路保留不带 RoPE 的压缩向量。</p>
+<p><strong>工程权衡。</strong> 需要多存一个 $d_h^R$ 维的共享 key，并额外做一小部分注意力计算；换来的是能与低秩压缩共存。V2 取 $d_h^R=64$。</p>
+<h2>§2.1.4：把账摊开比较</h2>
+<p>Table 1 把每 token 的 KV cache 直接列出来：MHA $2n_hd_hl$、GQA $2n_gd_hl$、MQA $2d_hl$、MLA $(d_c+d_h^R)l$。V2 的 MLA 每层每 token 为 576 个数，约等于“2.25 组的 GQA”，但论文报告能力更强。</p>
+<p><strong>注意。</strong> 这些数字是“元素个数”，不含精度、框架额外开销；<strong>93.3% 是相对 DeepSeek 67B</strong> 的结果，不是 MLA 相对任何 MHA 的普适倍率。</p>
+<h2>§2.2：DeepSeekMoE 的四个设计</h2>
+<ul>
+<li><strong>2.2.1 基本架构</strong>：细粒度专家 + 共享专家；V2 每层 2 个共享专家、160 个路由专家，每 token 激活 6 个路由专家。</li>
+<li><strong>2.2.2 设备受限路由</strong>：每个 token 的目标专家最多落在 $M$ 个设备上，限制专家并行的通信量。</li>
+<li><strong>2.2.3 辅助损失</strong>：expert-level、device-level、communication 三类，分别管专家负载、设备负载、设备通信平衡。问题：辅助损失可能和主语言模型目标竞争。</li>
+<li><strong>2.2.4 Token dropping</strong>：给每个专家设容量；超出容量时丢弃部分 token 的专家计算，保证训练吞吐。代价是可能丢信息。</li>
+</ul>
+<p><strong>易误解。</strong> MoE 省的是“每 token 激活的计算”；总参数、显存容量、专家并行通信并不会自动消失。负载均衡也是另一种成本，不是免费午餐。</p>
+<h2>§3：预训练与长上下文</h2>
+<ul>
+<li>8.1T tokens；与 DeepSeek 67B 相同的数据处理阶段和 tokenizer（100K 词表）。</li>
+<li>60 层、hidden 5120、MLA 128 头；每头 128 维；$d_c=512$，$d_h^R=64$。</li>
+<li>用 YaRN 把 4K 扩到 128K；额外只训 1000 步、长度 32K。</li>
+<li>结果表是论文内部评测框架，比较了 Qwen1.5 72B、LLaMA3 70B、Mixtral 8x22B 等；<strong>不要只看名次</strong>，看评测设置与参数量是否可比。</li>
+</ul>
+<h2>§4：后训练 —— SFT 与 RL 也是 V2 的一部分</h2>
+<ul>
+<li>1.5M 条 SFT 数据（1.2M helpful、0.3M safety）。</li>
+<li>RL 用 <strong>GRPO</strong>，取代 PPO 的 value model；对推理（数学/代码）与通用数据采用不同奖励策略；还讨论了 online RL 与 alignment tax。</li>
+<li><strong>注意。</strong> V2 的 RL 已经用了 GRPO；GRPO 的原始论文是 <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath</a>，R1 是让它出圈的那一篇。</li>
+</ul>
+<h2>§5：结论、局限与下一步</h2>
+<p>作者承认的局限包括：预训练之后不能持续更新知识；可能生成不实信息/幻觉；语料以中英为主，其他语言能力有限；当时仅支持文本模态。这里的“局限”是作者自述，不是第三方审计。</p>
+<h2>一张“读后检查表”</h2>
+<ul>
+<li>我能画出一张 MLA 数据流图并标出缓存了什么吗？</li>
+<li>我能说出 MLA 与 GQA/MQA 的差别不是“都是共享头”吗？</li>
+<li>我能解释 $c_t^{KV}$ 与 query compression 的用途区别吗？</li>
+<li>我能说清 DeepSeekMoE 的 3 个 loss 与 device-limited routing 在限制什么吗？</li>
+<li>我能把“93.3% / 5.76× / 42.5%”各自的比较对象说出来吗？</li>
+</ul>
+<p>如果其中两题答不上来，回到<a href="#bilingual">双语对照</a>看对应段落，再看一遍本节。</p>
+    </section>
+    <section class="view" id="l4" data-ai-note data-term-scope aria-label="AI 阅读解读 · 非论文原文">
+      <div class="view-head"><span class="tag green">L4 · 工程复现</span><span class="kicker">可在普通笔记本上跑</span></div>
+      <h2>目标：不训练大模型，也能把关键机制跑明白</h2>
+<p>这篇论文的完整训练需要巨大集群，但它的核心账本可以在任何笔记本上<strong>算出来、模拟出来</strong>。这里有三个由浅入深的小实验：</p>
+<ol>
+<li>算出 KV cache 到底多大；</li>
+<li>模拟 MLA 的缓存形状；</li>
+<li>用一个小矩阵验证“上投影可以吸收”的想法。</li>
+</ol>
+<blockquote>
+<p>教学简化：下面的代码只计算理论元素数，不考虑内存对齐、框架 allocator、激活值、并行通信。真实 serving 还要看 kernel 和调度。</p>
+</blockquote>
+<h2>实验 1：一份 KV cache 要多大</h2>
+<p>推导非常朴素：</p>
+<ol>
+<li>每个 token、每个注意力头、每层，需要缓存 <strong>K 和 V 两个</strong>向量；</li>
+<li>每个向量是 $d_h$ 维；</li>
+<li>所以每层每 token：$2n_hd_h$ 个数；</li>
+<li>再乘层数 $l$、序列长度 $L$、batch 数 $B$、每个元素字节数。</li>
+</ol>
+<p>$$ \text{KV bytes} \approx 2 \times n_h \times d_h \times l \times L \times B \times \text{bytes per element} $$</p>
+<p>DeepSeek-V2 的配置：$l=60$、$n_h=128$、$d_h=128$。按论文 Table 1，四种方案每层每 token 的缓存元素数分别是：</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th style="text-align: right;">每层每 token 缓存</th>
+<th>缓存什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MHA</td>
+<td style="text-align: right;">$2n_hd_h = 32768$</td>
+<td>每个头完整的 K/V</td>
+</tr>
+<tr>
+<td>GQA（8 组）</td>
+<td style="text-align: right;">$2n_gd_h = 2048$</td>
+<td>每组共享的 K/V</td>
+</tr>
+<tr>
+<td>MQA</td>
+<td style="text-align: right;">$2d_h = 256$</td>
+<td>所有头共享一份 K/V</td>
+</tr>
+<tr>
+<td>MLA</td>
+<td style="text-align: right;">$d_c+d_h^R = 576$</td>
+<td>压缩 latent + 解耦 RoPE key</td>
+</tr>
+</tbody>
+</table>
+<p>用随项目附带的脚本跑一下：</p>
+<pre><code class="language-bash">python3 scripts/lab_kv_cache.py
+</code></pre>
+<p>它会输出（128K 上下文、batch=1、BF16 的理论值）：</p>
+<ul>
+<li>MHA：约 <strong>515 GB</strong></li>
+<li>GQA（8 组）：约 <strong>32.2 GB</strong></li>
+<li>MQA：约 <strong>4.0 GB</strong></li>
+<li>MLA：约 <strong>9.1 GB</strong></li>
+</ul>
+<p>这些不是论文中“93.3%”的直接来源——<strong>那 93.3% 是相对 DeepSeek 67B 的</strong>。这里只是用 V2 的同配置做量级练习，让你看到 cache 如何随 $L$ 线性放大。</p>
+<h2>实验 2：MLA 的“压缩 + 解耦”怎么变成形状</h2>
+<p>把 MLA 的一次前向想成下面几步（省略 batch 与层数）：</p>
+<pre><code class="language-python"># h:        [T, d]              当前层、每个 token 的输入
+# W_DKV:    [d_c, d]            下投影
+# c_KV = h @ W_DKV.T            [T, d_c]  ← 只需缓存这个
+# W_UK:     [n_h*d_h, d_c]      K 的上投影
+# W_UV:     [n_h*d_h, d_c]      V 的上投影
+# k = c_KV @ W_UK.T             [T, n_h*d_h]
+# v = c_KV @ W_UV.T             [T, n_h*d_h]
+</code></pre>
+<p>V2 的 MLA 还有一条小的 RoPE 支路：</p>
+<ul>
+<li>额外 query $q^R$：每个位置、每个头各 $d_h^R=64$ 维；</li>
+<li>共享 key $k^R$：所有 query 头共享，每个位置 $d_h^R=64$ 维（它也要缓存）。</li>
+</ul>
+<p>所以每层每 token 的缓存是 $d_c+d_h^R=512+64=576$ 个元素，而不是 MHA 的 32768 个。论文的等价说法是“GQA 只有 2.25 组”：$2\times2.25\times128=576$。</p>
+<p><strong>最容易踩的坑：</strong></p>
+<ul>
+<li>查询也有低秩压缩（$d_c'=1536$），但它减少的是<strong>训练时激活显存</strong>，不是推理 KV cache；</li>
+<li>MLA 是“压缩缓存”，不是“无损压缩”，机制成立依赖学出来的投影矩阵和配套 kernel；</li>
+<li>decoupled RoPE 还额外占一小块缓存，不能把 MLA 说成只存 $d_c$。</li>
+</ul>
+<h2>实验 3：为什么上投影可以“吸收”</h2>
+<p>只看一个头，忽略 RoPE 支路。设当前 token 查询为 $\mathbf{q}=\mathbf{h}W^Q$，历史 token 的压缩向量是 $\mathbf{c}=\mathbf{h}_{hist}W^{DKV}$。直接算法是：</p>
+<p>$$\text{score}=\mathbf{q}\cdot\left(W^{UK}\mathbf{c}\right)$$</p>
+<p>把括号换一下：</p>
+<p>$$\text{score}=( \mathbf{q}W^{UK})\cdot \mathbf{c}$$</p>
+<p>$W^{UK}$ 被“吸收”进了 query 的投影。这里 LHS 的 $W^{UK}$ 以列向量形式作用，具体矩阵转置约定要看代码，但思想就是：<strong>线性变换可以在做点积前换到另一边；无需显式展开所有历史的 k</strong>。V2 里 $W^{UK}$ 吸收进 $W^Q$，$W^{UV}$ 吸收进 $W^O$。</p>
+<p>你可以用 NumPy 做一个小小的验证：随机生成 <code>h</code>、<code>W_Q</code>、<code>W_DKV</code>、<code>W_UK</code>，分别计算“先展开 K 再做点积”和“先把 W_UK 吸收进 query 再做点积”，看结果在浮点误差内是否相等。记得对齐转置与 reshape 的约定。</p>
+<h2>复杂度与工程含义</h2>
+<ul>
+<li>朴素的注意力分数矩阵大小是 $O(L^2)$，这是<strong>训练/长序列</strong>时常见的瓶颈；FlashAttention 一类方法避免把 $L\times L$ 矩阵完整放进 HBM，但计算量仍是 $O(L^2)$。</li>
+<li>decode 时主要读 <strong>KV cache</strong>，它随 $L$ 线性增长；缓存越大，显存容量和带宽越吃紧。</li>
+<li>MLA 的收益不是免费的：需要实现低秩吸收、RoPE 解耦支路与高效 kernel；论文也做了 FP8 参数转换与 KV cache 量化来进一步服务化。</li>
+<li>工程上真正决定吞吐的还有 batch、并行策略、Paged KV 管理、kernel 融合等——这些不是论文的核心公式能单独解决的。</li>
+</ul>
+<h2>给你自己的复现作业</h2>
+<ol>
+<li>把 <code>lab_kv_cache.py</code> 的 <code>seq_len</code> 从 4K 改到 128K，观察元素数怎样变。</li>
+<li>把 <code>d_c</code> 从 512 改成 256/1024，看看 MLA 缓存如何变；再想想“压缩更小”可能会付出什么。</li>
+<li>用随机矩阵验证实验 3 的等式；如果写不出，就画一张形状表，逐个标出每个张量的维度。</li>
+<li>用 100 字回答：<strong>为什么说 MLA 省的是 KV cache，而 query 压缩省的是训练激活？</strong></li>
+</ol>
+<p>下一站：打开<a href="../lab.html">交互式 KV cache 实验室</a>拖动序列长度和压缩维度。</p>
+    </section>
+    
+<section class="view" id="bilingual" data-term-scope>
+  <div class="view-head"><span class="tag green">双语对照</span><span class="kicker">精选主文段落 · 22 段</span></div>
+  <div class="bilingual-note">本页是 DeepSeek-V2 主文的精选双语段落（22 段，覆盖 Abstract 到 Conclusion 的论证链），不是全文翻译。全文请看官方 PDF；每段的「旁批」是 AI 解读，不是原文。 <a href="https://arxiv.org/pdf/2405.04434" target="_blank" rel="noopener noreferrer">官方全文 PDF ↗</a></div>
+  <p class="small muted" style="margin-bottom:22px">英文段落左侧、中文译文与 AI 旁批右侧同段对齐；点 <code>#段落ID</code> 可复制定位，点 ☆ 可收藏段落。译文为 AI 辅助翻译，若有歧义以原文为准。</p>
+  <section class="bilingual-section" data-section="v2-abstract">
+  <h2 id="v2-abstract">摘要<span class="en">Abstract</span></h2>
+  <div class="section-mark"><button type="button" data-section-mark="v2-abstract" aria-pressed="false">标记本节已读</button></div>
+  <div class="pair" id="v2-abstract-p1" data-pair="v2-abstract-p1">
+  <div class="pair-col pair-en"><span class="para-label">EN · 论文原文</span><p lang="en">We present DeepSeek-V2, a strong Mixture-of-Experts (MoE) language model characterized by economical training and efficient inference. It comprises 236B total parameters, of which 21B are activated for each token, and supports a context length of 128K tokens. DeepSeek-V2 adopts innovative architectures including Multi-head Latent Attention (MLA) and DeepSeekMoE. MLA guarantees efficient inference through significantly compressing the Key-Value (KV) cache into a latent vector, while DeepSeekMoE enables training strong models at an economical cost through sparse computation. Compared with DeepSeek 67B, DeepSeek-V2 achieves significantly stronger performance, and meanwhile saves 42.5% of training costs, reduces the KV cache by 93.3%, and boosts the maximum generation throughput to 5.76 times. We pretrain DeepSeek-V2 on a high-quality and multi-source corpus consisting of 8.1T tokens, and further perform Supervised Fine-Tuning (SFT) and Reinforcement Learning (RL) to fully unlock its potential. Evaluation results show that, even with only 21B activated parameters, DeepSeek-V2 and its chat versions still achieve top-tier performance among open-source models. The model checkpoints are available at https://github.com/deepseek-ai/DeepSeek-V2.</p></div>
+  <div class="pair-col pair-zh"><span class="para-label">ZH · AI 译文</span><p>我们提出 DeepSeek-V2，一个强大的 Mixture-of-Experts (MoE，混合专家) 语言模型，兼具较低的训练成本与高效的推理。它共有 236B 个参数，每个 token 激活其中 21B 个，并支持 128K tokens 的上下文长度。DeepSeek-V2 采用 Multi-head Latent Attention (MLA，多头潜在注意力) 和 DeepSeekMoE 等创新架构。MLA 通过将 Key-Value (KV) cache（键值缓存）大幅压缩为潜在向量来确保高效推理，而 DeepSeekMoE 则通过稀疏计算，使我们能够以较低的成本训练强大的模型。与 DeepSeek 67B 相比，DeepSeek-V2 的性能显著提升，同时节省 42.5% 的训练成本、将 KV cache 减少 93.3%，并将最大生成吞吐量提升至 5.76 倍。我们在一个包含 8.1T tokens 的高质量、多来源语料库上预训练 DeepSeek-V2，并进一步进行 Supervised Fine-Tuning (SFT，监督微调) 和 Reinforcement Learning (RL，强化学习)，以充分释放其潜力。评估结果表明，即便只有 21B 个激活参数，DeepSeek-V2 及其聊天版本在开源模型中仍能达到顶尖性能。模型检查点可在 https://github.com/deepseek-ai/DeepSeek-V2 获取。</p>
+    <p class="pair-note"><strong>解读旁批</strong>先抓住 4 个数字：236B / 21B、8.1T、128K、−93.3% / −42.5% / 5.76×。</p>
+  </div>
+  <div class="pair-tools"><a class="pair-anchor" href="#v2-abstract-p1" aria-label="定位这一段">#v2-abstract-p1</a><button class="fav-btn" type="button" data-fav-toggle="v2-abstract-p1" aria-pressed="false">☆ 收藏</button></div>
+</div>
+</section><section class="bilingual-section" data-section="v2-s1">
+  <h2 id="v2-s1">1 引言<span class="en">1 Introduction</span></h2>
+  <div class="section-mark"><button type="button" data-section-mark="v2-s1" aria-pressed="false">标记本节已读</button></div>
+  <div class="pair" id="v2-s1-p1" data-pair="v2-s1-p1">
+  <div class="pair-col pair-en"><span class="para-label">EN · 论文原文</span><p lang="en">In the past few years, Large Language Models (LLMs) (OpenAI, 2022; OpenAI, 2023; Anthropic, 2023; Google, 2023) have undergone rapid development, offering a glimpse into the dawn of Artificial General Intelligence (AGI). In general, the intelligence of an LLM tends to improve as the number of parameters increases, allowing it to exhibit emergent capabilities across various tasks (Wei et al., 2022). However, the improvement comes at the cost of larger computing resources for training and a potential decrease in inference throughput. These constraints present significant challenges that impede the widespread adoption and utilization of LLMs. In order to tackle this problem, we introduce DeepSeek-V2, a strong open-source Mixture-of-Experts (MoE) language model, characterized by economical training and efficient inference through an innovative Transformer architecture. It is equipped with a total of 236B parameters, of which 21B are activated for each token, and supports a context length of 128K tokens.</p></div>
+  <div class="pair-col pair-zh"><span class="para-label">ZH · AI 译文</span><p>过去几年，Large Language Models (LLMs，大语言模型) (OpenAI, 2022; OpenAI, 2023; Anthropic, 2023; Google, 2023) 经历了快速发展，让人得以一窥 Artificial General Intelligence (AGI，通用人工智能) 的曙光。一般而言，LLM 的智能水平往往随参数数量的增加而提升，使其能够在各类任务中展现出涌现能力 (Wei et al., 2022)。然而，这种提升的代价是训练需要更多的计算资源，并且推理吞吐量可能下降。这些制约带来了重大挑战，阻碍了 LLM 的广泛采用与使用。为解决这一问题，我们提出 DeepSeek-V2，一个强大的开源 Mixture-of-Experts (MoE，混合专家) 语言模型。它采用创新的 Transformer 架构，训练成本低、推理高效，共有 236B 个参数，每个 token 激活其中 21B 个，并支持 128K tokens 的上下文长度。</p>
+    <p class="pair-note"><strong>解读旁批</strong>问题定义：能力随参数变大，但训练和推理成本挡住了普及。</p>
+  </div>
+  <div class="pair-tools"><a class="pair-anchor" href="#v2-s1-p1" aria-label="定位这一段">#v2-s1-p1</a><button class="fav-btn" type="button" data-fav-toggle="v2-s1-p1" aria-pressed="false">☆ 收藏</button></div>
+</div><div class="pair" id="v2-s1-p2" data-pair="v2-s1-p2">
+  <div class="pair-col pair-en"><span class="para-label">EN · 论文原文</span><p lang="en">We optimize the attention modules and Feed-Forward Networks (FFNs) within the Transformer framework (Vaswani et al., 2017) with our proposed Multi-head Latent Attention (MLA) and DeepSeekMoE. (1) In the context of attention mechanisms, the Key-Value (KV) cache of the Multi-Head Attention (MHA) (Vaswani et al., 2017) poses a significant obstacle to the inference efficiency of LLMs. Various approaches have been explored to address this issue, including Grouped-Query Attention (GQA) (Ainslie et al., 2023) and Multi-Query Attention (MQA) (Shazeer, 2019). However, these methods often compromise performance in their attempt to reduce the KV cache. In order to achieve the best of both worlds, we introduce MLA, an attention mechanism equipped with low-rank key-value joint compression. Empirically, MLA achieves superior performance compared with MHA, and meanwhile significantly reduces the KV cache during inference, thus boosting the inference efficiency. (2) For Feed-Forward Networks (FFNs), we follow the DeepSeekMoE architecture (Dai et al., 2024), which adopts fine-grained expert segmentation and shared expert isolation for higher potential in expert specialization. The DeepSeekMoE architecture demonstrates great advantages compared with conventional MoE architectures like GShard (Lepikhin et al., 2021), enabling us to train strong models at an economical cost. As we employ expert parallelism during training, we also devise supplementary mechanisms to control communication overheads and ensure load balance. By combining these two techniques, DeepSeek-V2 features strong performance (Figure 1), economical training costs, and efficient inference throughput (Figure 1), simultaneously.</p></div>
+  <div class="pair-col pair-zh"><span class="para-label">ZH · AI 译文</span><p>我们利用提出的 Multi-head Latent Attention (MLA，多头潜在注意力) 和 DeepSeekMoE，优化了 Transformer 框架 (Vaswani et al., 2017) 内的注意力模块和 Feed-Forward Networks (FFNs，前馈网络)。（1）在注意力机制方面，Multi-Head Attention (MHA，多头注意力) (Vaswani et al., 2017) 的 Key-Value (KV) cache（键值缓存）对 LLM 的推理效率构成重大障碍。为应对这一问题，研究者已探索了多种方法，包括 Grouped-Query Attention (GQA，分组查询注意力) (Ainslie et al., 2023) 和 Multi-Query Attention (MQA，多查询注意力) (Shazeer, 2019)。然而，这些方法在试图减少 KV cache 时往往会牺牲性能。为兼得二者之长，我们提出 MLA，一种采用 low-rank key-value joint compression（低秩键值联合压缩）的注意力机制。实验表明，MLA 的性能优于 MHA，同时显著减少了推理过程中的 KV cache，从而提升了推理效率。（2）对于前馈网络，我们沿用 DeepSeekMoE 架构 (Dai et al., 2024)。该架构采用 fine-grained expert segmentation（细粒度专家切分）和 shared expert isolation（共享专家隔离），以更好地发挥专家专业化的潜力。与 GShard (Lepikhin et al., 2021) 等传统 MoE 架构相比，DeepSeekMoE 架构展现出显著优势，使我们能够以较低的成本训练强大的模型。由于训练中采用了专家并行，我们还设计了补充机制来控制通信开销并保证负载均衡。通过结合这两项技术，DeepSeek-V2 同时具备强大的性能（图 1）、较低的训练成本与高效的推理吞吐量（图 1）。</p>
+    <p class="pair-note"><strong>解读旁批</strong>两个改进各打一个瓶颈：MLA 省 KV cache，DeepSeekMoE 省激活计算。</p>
+  </div>
+  <div class="pair-tools"><a class="pair-anchor" href="#v2-s1-p2" aria-label="定位这一段">#v2-s1-p2</a><button class="fav-btn" type="button" data-fav-toggle="v2-s1-p2" aria-pressed="false">☆ 收藏</button></div>
+</div>
+</section><section class="bilingual-section" data-section="v2-s2">
+  <h2 id="v2-s2">2 架构<span class="en">2 Architecture</span></h2>
+  <div class="section-mark"><button type="button" data-section-mark="v2-s2" aria-pressed="false">标记本节已读</button></div>
+  <div class="pair" id="v2-s2-p1" data-pair="v2-s2-p1">
+  <div class="pair-col pair-en"><span class="para-label">EN · 论文原文</span><p lang="en">By and large, DeepSeek-V2 is still in the Transformer architecture (Vaswani et al., 2017), where each Transformer block consists of an attention module and a Feed-Forward Network (FFN). However, for both the attention module and the FFN, we design and employ innovative architectures. For attention, we design MLA, which utilizes low-rank key-value joint compression to eliminate the bottleneck of inference-time key-value cache, thus supporting efficient inference. For FFNs, we adopt the DeepSeekMoE architecture (Dai et al., 2024), a high-performance MoE architecture that enables training strong models at an economical cost. An illustration of the architecture of DeepSeek-V2 is presented in Figure 2, and we will introduce the details of MLA and DeepSeekMoE in this section. For other tiny details (e.g., layer normalization and the activation function in FFNs), unless specifically stated, DeepSeek-V2 follows the settings of DeepSeek 67B (DeepSeek-AI, 2024).</p></div>
+  <div class="pair-col pair-zh"><span class="para-label">ZH · AI 译文</span><p>总体而言，DeepSeek-V2 仍基于 Transformer 架构 (Vaswani et al., 2017)，其中每个 Transformer 块由一个注意力模块和一个 Feed-Forward Network (FFN，前馈网络) 组成。不过，对于注意力模块和 FFN，我们均设计并采用了创新架构。在注意力方面，我们设计了 MLA，它利用 low-rank key-value joint compression（低秩键值联合压缩）消除推理时键值缓存的瓶颈，从而支持高效推理。对于 FFNs，我们采用 DeepSeekMoE 架构 (Dai et al., 2024)。这是一种高性能的 MoE 架构，能够以较低的成本训练强大的模型。图 2 展示了 DeepSeek-V2 的架构，本节将介绍 MLA 和 DeepSeekMoE 的细节。至于其他细节（例如层归一化以及 FFN 中的激活函数），除非特别说明，DeepSeek-V2 沿用 DeepSeek 67B (DeepSeek-AI, 2024) 的设置。</p>
+    <p class="pair-note"><strong>解读旁批</strong>V2 仍是 Transformer；只是把 attention 与 FFN 两个模块换掉。</p>
+  </div>
+  <div class="pair-tools"><a class="pair-anchor" href="#v2-s2-p1" aria-label="定位这一段">#v2-s2-p1</a><button class="fav-btn" type="button" data-fav-toggle="v2-s2-p1" aria-pressed="false">☆ 收藏</button></div>
+</div>
+</section><section class="bilingual-section" data-section="v2-s2-ss1">
+  <h2 id="v2-s2-ss1">2.1 多头潜在注意力：提升推理效率<span class="en">2.1 Multi-Head Latent Attention: Boosting Inference Efficiency</span></h2>
+  <div class="section-mark"><button type="button" data-section-mark="v2-s2-ss1" aria-pressed="false">标记本节已读</button></div>
+  <div class="pair" id="v2-s2-ss1-p1" data-pair="v2-s2-ss1-p1">
+  <div class="pair-col pair-en"><span class="para-label">EN · 论文原文</span><p lang="en">Conventional Transformer models usually adopts Multi-Head Attention (MHA) (Vaswani et al., 2017), but during generation, its heavy Key-Value (KV) cache will become the bottleneck that limit the inference efficiency. In order to reduce the KV cache, Multi-Query Attention (MQA) (Shazeer, 2019) and Grouped-Query Attention (GQA) (Ainslie et al., 2023) are proposed. They require a smaller magnitude of KV cache, but their performance does not match MHA (we provide the ablation of MHA, GQA and MQA in Appendix D.1).</p></div>
+  <div class="pair-col pair-zh"><span class="para-label">ZH · AI 译文</span><p>传统 Transformer 模型通常采用 Multi-Head Attention (MHA，多头注意力) (Vaswani et al., 2017)，但在生成过程中，其庞大的 Key-Value (KV) cache（键值缓存）会成为限制推理效率的瓶颈。为减少 KV cache，研究者提出了 Multi-Query Attention (MQA，多查询注意力) (Shazeer, 2019) 和 Grouped-Query Attention (GQA，分组查询注意力) (Ainslie et al., 2023)。它们所需的 KV cache 更少，但性能不及 MHA（我们在附录 D.1 中给出 MHA、GQA 与 MQA 的消融实验）。</p>
+    <p class="pair-note"><strong>解读旁批</strong>旧 MHA 的 KV cache 是推理效率的瓶颈。</p>
+  </div>
+  <div class="pair-tools"><a class="pair-anchor" href="#v2-s2-ss1-p1" aria-label="定位这一段">#v2-s2-ss1-p1</a><button class="fav-btn" type="button" data-fav-toggle="v2-s2-ss1-p1" aria-pressed="false">☆ 收藏</button></div>
+</div><div class="pair" id="v2-s2-ss1-p2" data-pair="v2-s2-ss1-p2">
+  <div class="pair-col pair-en"><span class="para-label">EN · 论文原文</span><p lang="en">For DeepSeek-V2, we design an innovative attention mechanism called Multi-head Latent Attention (MLA). Equipped with low-rank key-value joint compression, MLA achieves better performance than MHA, but requires a significantly smaller amount of KV cache. We introduce its architecture in the following, and also provide a comparison between MLA and MHA in Appendix D.2.</p></div>
+  <div class="pair-col pair-zh"><span class="para-label">ZH · AI 译文</span><p>针对 DeepSeek-V2，我们设计了一种创新的注意力机制，名为 Multi-head Latent Attention (MLA，多头潜在注意力)。MLA 采用 low-rank key-value joint compression（低秩键值联合压缩），性能优于 MHA，但所需的 KV cache 显著更少。下文将介绍其架构，并在附录 D.2 中给出 MLA 与 MHA 的对比。</p>
+    <p class="pair-note"><strong>解读旁批</strong>MLA 的承诺：缓存比 MHA 小得多，性能还更强。</p>
+  </div>
+  <div class="pair-tools"><a class="pair-anchor" href="#v2-s2-ss1-p2" aria-label="定位这一段">#v2-s2-ss1-p2</a><button class="fav-btn" type="button" data-fav-toggle="v2-s2-ss1-p2" aria-pressed="false">☆ 收藏</button></div>
+</div>
+</section><section class="bilingual-section" data-section="v2-s2-ss1-sss1">
+  <h2 id="v2-s2-ss1-sss1">2.1.1 预备知识：标准多头注意力<span class="en">2.1.1 Preliminaries: Standard Multi-Head Attention</span></h2>
+  <div class="section-mark"><button type="button" data-section-mark="v2-s2-ss1-sss1" aria-pressed="false">标记本节已读</button></div>
+  <div class="pair" id="v2-s2-ss1-sss1-p1" data-pair="v2-s2-ss1-sss1-p1">
+  <div class="pair-col pair-en"><span class="para-label">EN · 论文原文</span><p lang="en">We first introduce the standard MHA mechanism as background. Let $d$ be the embedding dimension, $n_{h}$ be the number of attention heads, $d_{h}$ be the dimension per head, and $\mathbf{h}_{t}\in\mathbb{R}^{d}$ be the attention input of the $t$ -th token at an attention layer. Standard MHA first produces $\mathbf{q}_{t},\mathbf{k}_{t},\mathbf{v}_{t}\in\mathbb{R}^{d_{h}n_{h}}$ through three matrices $W^{Q},W^{K},W^{V}\in\mathbb{R}^{d_{h}n_{h}\times d}$, respectively: $\mathbf{q}_{t}$ $=W^{Q}\mathbf{h}_{t},$ (1) $\mathbf{k}_{t}$ $=W^{K}\mathbf{h}_{t},$ (2) $\mathbf{v}_{t}$ $=W^{V}\mathbf{h}_{t},$ (3) Then, $\mathbf{q}_{t},\mathbf{k}_{t},\mathbf{v}_{t}$ will be sliced into $n_{h}$ heads for the multi-head attention computation: $[\mathbf{q}_{t,1};$ $\mathbf{q}_{t,2};...;\mathbf{q}_{t,n_{h}}]=\mathbf{q}_{t},$ (4) $[\mathbf{k}_{t,1};$ $\mathbf{k}_{t,2};...;\mathbf{k}_{t,n_{h}}]=\mathbf{k}_{t},$ (5) $[\mathbf{v}_{t,1};$ $\mathbf{v}_{t,2};...;\mathbf{v}_{t,n_{h}}]=\mathbf{v}_{t},$ (6) $\mathbf{o}_{t,i}$ $=\sum_{j=1}^{t}\operatorname{Softmax}_{j}(\frac{\mathbf{q}_{t,i}^{T}\mathbf{k}_{j,i}}{\sqrt{d_{h}}})\mathbf{v}_{j,i},$ (7) $\mathbf{u}_{t}$ $=W^{O}[\mathbf{o}_{t,1};\mathbf{o}_{t,2};...;\mathbf{o}_{t,n_{h}}],$ (8) where $\mathbf{q}_{t,i},\mathbf{k}_{t,i},\mathbf{v}_{t,i}\in\mathbb{R}^{d_{h}}$ denote the query, key, and value of the $i$ -th attention head, respectively; $W^{O}\in\mathbb{R}^{d\times d_{h}n_{h}}$ denotes the output projection matrix. During inference, all keys and values need to be cached to accelerate inference, so MHA needs to cache $2n_{h}d_{h}l$ elements for each token. In model deployment, this heavy KV cache is a large bottleneck that limits the maximum batch size and sequence length.</p></div>
+  <div class="pair-col pair-zh"><span class="para-label">ZH · AI 译文</span><p>我们首先介绍作为背景的标准 MHA 机制。令 $d$ 为嵌入维度，$n_{h}$ 为注意力头数，$d_{h}$ 为每个头的维度，$\mathbf{h}_{t}\in\mathbb{R}^{d}$ 为第 $t$ 个 token 在某一注意力层的注意力输入。标准 MHA 首先生成 $\mathbf{q}_{t},\mathbf{k}_{t},\mathbf{v}_{t}\in\mathbb{R}^{d_{h}n_{h}}$；这三个向量分别通过三个矩阵 $W^{Q},W^{K},W^{V}\in\mathbb{R}^{d_{h}n_{h}\times d}$ 计算得到：$\mathbf{q}_{t}$ $=W^{Q}\mathbf{h}_{t},$ (1) $\mathbf{k}_{t}$ $=W^{K}\mathbf{h}_{t},$ (2) $\mathbf{v}_{t}$ $=W^{V}\mathbf{h}_{t},$ (3) 随后，$\mathbf{q}_{t},\mathbf{k}_{t},\mathbf{v}_{t}$ 会被切分为 $n_{h}$ 个头，以进行多头注意力计算：$[\mathbf{q}_{t,1};$ $\mathbf{q}_{t,2};...;\mathbf{q}_{t,n_{h}}]=\mathbf{q}_{t},$ (4) $[\mathbf{k}_{t,1};$ $\mathbf{k}_{t,2};...;\mathbf{k}_{t,n_{h}}]=\mathbf{k}_{t},$ (5) $[\mathbf{v}_{t,1};$ $\mathbf{v}_{t,2};...;\mathbf{v}_{t,n_{h}}]=\mathbf{v}_{t},$ (6) $\mathbf{o}_{t,i}$ $=\sum_{j=1}^{t}\operatorname{Softmax}_{j}(\frac{\mathbf{q}_{t,i}^{T}\mathbf{k}_{j,i}}{\sqrt{d_{h}}})\mathbf{v}_{j,i},$ (7) $\mathbf{u}_{t}$ $=W^{O}[\mathbf{o}_{t,1};\mathbf{o}_{t,2};...;\mathbf{o}_{t,n_{h}}],$ (8) 其中，$\mathbf{q}_{t,i},\mathbf{k}_{t,i},\mathbf{v}_{t,i}\in\mathbb{R}^{d_{h}}$ 分别表示第 $i$ 个注意力头的查询、键和值；$W^{O}\in\mathbb{R}^{d\times d_{h}n_{h}}$ 表示输出投影矩阵。推理时，需要缓存所有键和值以加速推理，因此 MHA 需要为每个 token 缓存 $2n_{h}d_{h}l$ 个元素。模型部署中，这一庞大的 KV cache 是限制最大批大小和序列长度的重大瓶颈。</p>
+    <p class="pair-note"><strong>解读旁批</strong>标准 MHA 的公式和记号——后面 MLA 每一步都拿它作对照。</p>
+  </div>
+  <div class="pair-tools"><a class="pair-anchor" href="#v2-s2-ss1-sss1-p1" aria-label="定位这一段">#v2-s2-ss1-sss1-p1</a><button class="fav-btn" type="button" data-fav-toggle="v2-s2-ss1-sss1-p1" aria-pressed="false">☆ 收藏</button></div>
+</div>
+</section><section class="bilingual-section" data-section="v2-s2-ss1-sss2">
+  <h2 id="v2-s2-ss1-sss2">2.1.2 键值联合低秩压缩<span class="en">2.1.2 Low-Rank Key-Value Joint Compression</span></h2>
+  <div class="section-mark"><button type="button" data-section-mark="v2-s2-ss1-sss2" aria-pressed="false">标记本节已读</button></div>
+  <div class="pair" id="v2-s2-ss1-sss2-p1" data-pair="v2-s2-ss1-sss2-p1">
+  <div class="pair-col pair-en"><span class="para-label">EN · 论文原文</span><p lang="en">The core of MLA is the low-rank joint compression for keys and values to reduce KV cache: $\mathbf{c}_{t}^{KV}$ $=W^{DKV}\mathbf{h}_{t},$ (9) $\mathbf{k}_{t}^{C}$ $=W^{UK}\mathbf{c}_{t}^{KV},$ (10) $\mathbf{v}_{t}^{C}$ $=W^{UV}\mathbf{c}_{t}^{KV},$ (11) where $\mathbf{c}_{t}^{KV}\in\mathbb{R}^{d_{c}}$ is the compressed latent vector for keys and values; $d_{c}(\ll d_{h}n_{h})$ denotes the KV compression dimension; $W^{DKV}\in\mathbb{R}^{d_{c}\times d}$ is the down-projection matrix; and $W^{UK},W^{UV}\in\mathbb{R}^{d_{h}n_{h}\times d_{c}}$ are the up-projection matrices for keys and values, respectively. During inference, MLA only needs to cache $\mathbf{c}_{t}^{KV}$, so its KV cache has only $d_{c}l$ elements, where $l$ denotes the number of layers. In addition, during inference, since $W^{UK}$ can be absorbed into $W^{Q}$, and $W^{UV}$ can be absorbed into $W^{O}$, we even do not need to compute keys and values out for attention. Figure 3 intuitively illustrates how the KV joint compression in MLA reduces the KV cache.</p></div>
+  <div class="pair-col pair-zh"><span class="para-label">ZH · AI 译文</span><p>MLA 的核心是通过对键和值进行低秩联合压缩来减少 KV cache：$\mathbf{c}_{t}^{KV}$ $=W^{DKV}\mathbf{h}_{t},$ (9) $\mathbf{k}_{t}^{C}$ $=W^{UK}\mathbf{c}_{t}^{KV},$ (10) $\mathbf{v}_{t}^{C}$ $=W^{UV}\mathbf{c}_{t}^{KV},$ (11) 其中，$\mathbf{c}_{t}^{KV}\in\mathbb{R}^{d_{c}}$ 是键和值的压缩潜在向量；$d_{c}(\ll d_{h}n_{h})$ 表示 KV 压缩维度；$W^{DKV}\in\mathbb{R}^{d_{c}\times d}$ 是下投影矩阵；$W^{UK},W^{UV}\in\mathbb{R}^{d_{h}n_{h}\times d_{c}}$ 分别是用于键和值的上投影矩阵。推理时，MLA 只需缓存 $\mathbf{c}_{t}^{KV}$，因此其 KV cache 只有 $d_{c}l$ 个元素，其中 $l$ 表示层数。此外，推理过程中，由于 $W^{UK}$ 可以吸收到 $W^{Q}$ 中，且 $W^{UV}$ 可以吸收到 $W^{O}$ 中，我们甚至无需为注意力计算键和值。图 3 直观展示了 MLA 中的 KV 联合压缩如何减少 KV cache。</p>
+    <p class="pair-note"><strong>解读旁批</strong>MLA 核心三式：下投影 → 缓存 c_KV → 上投影出 K/V；上投影还可吸收进 Q/O。</p>
+  </div>
+  <div class="pair-tools"><a class="pair-anchor" href="#v2-s2-ss1-sss2-p1" aria-label="定位这一段">#v2-s2-ss1-sss2-p1</a><button class="fav-btn" type="button" data-fav-toggle="v2-s2-ss1-sss2-p1" aria-pressed="false">☆ 收藏</button></div>
+</div>
+</section><section class="bilingual-section" data-section="v2-s2-ss1-sss3">
+  <h2 id="v2-s2-ss1-sss3">2.1.3 解耦旋转位置嵌入<span class="en">2.1.3 Decoupled Rotary Position Embedding</span></h2>
+  <div class="section-mark"><button type="button" data-section-mark="v2-s2-ss1-sss3" aria-pressed="false">标记本节已读</button></div>
+  <div class="pair" id="v2-s2-ss1-sss3-p1" data-pair="v2-s2-ss1-sss3-p1">
+  <div class="pair-col pair-en"><span class="para-label">EN · 论文原文</span><p lang="en">Following DeepSeek 67B (DeepSeek-AI, 2024), we intend to use the Rotary Position Embedding (RoPE) (Su et al., 2024) for DeepSeek-V2. However, RoPE is incompatible with low-rank KV compression. To be specific, RoPE is position-sensitive for both keys and queries. If we apply RoPE for the keys $\mathbf{k}_{t}^{C}$, $W^{UK}$ in Equation 10 will be coupled with a position-sensitive RoPE matrix. In this way, $W^{UK}$ cannot be absorbed into $W^{Q}$ any more during inference, since a RoPE matrix related to the currently generating token will lie between $W^{Q}$ and $W^{UK}$ and matrix multiplication does not obey a commutative law. As a result, we must recompute the keys for all the prefix tokens during inference, which will significantly hinder the inference efficiency.</p></div>
+  <div class="pair-col pair-zh"><span class="para-label">ZH · AI 译文</span><p>沿用 DeepSeek 67B (DeepSeek-AI, 2024) 的做法，我们计划为 DeepSeek-V2 使用 Rotary Position Embedding (RoPE，旋转位置编码) (Su et al., 2024)。然而，RoPE 与低秩 KV 压缩不兼容。具体而言，RoPE 对键和查询都具有位置敏感性。若对键 $\mathbf{k}_{t}^{C}$ 应用 RoPE，式 10 中的 $W^{UK}$ 将与一个位置敏感的 RoPE 矩阵耦合。这样一来，推理时 $W^{UK}$ 便无法再吸收到 $W^{Q}$ 中，因为一个与当前正在生成的 token 相关的 RoPE 矩阵会位于 $W^{Q}$ 与 $W^{UK}$ 之间，而矩阵乘法不满足交换律。因此，推理时必须为所有前缀 token 重新计算键，这将显著降低推理效率。</p>
+    <p class="pair-note"><strong>解读旁批</strong>RoPE 与低秩压缩不兼容：位置旋转和投影矩阵不能随便交换。</p>
+  </div>
+  <div class="pair-tools"><a class="pair-anchor" href="#v2-s2-ss1-sss3-p1" aria-label="定位这一段">#v2-s2-ss1-sss3-p1</a><button class="fav-btn" type="button" data-fav-toggle="v2-s2-ss1-sss3-p1" aria-pressed="false">☆ 收藏</button></div>
+</div><div class="pair" id="v2-s2-ss1-sss3-p2" data-pair="v2-s2-ss1-sss3-p2">
+  <div class="pair-col pair-en"><span class="para-label">EN · 论文原文</span><p lang="en">As a solution, we propose the decoupled RoPE strategy that uses additional multi-head queries $\mathbf{q}_{t,i}^{R}\in\mathbb{R}^{d_{h}^{R}}$ and a shared key $\mathbf{k}_{t}^{R}\in\mathbb{R}^{d_{h}^{R}}$ to carry RoPE, where $d_{h}^{R}$ denotes the per-head dimension of the decoupled queries and key. Equipped with the decoupled RoPE strategy, MLA performs the following computation: $[\mathbf{q}_{t,1}^{R};\mathbf{q}_{t,2}^{R};...;\mathbf{q}_{t,n_{h}}^{R}]=\mathbf{q}_{t}^{R}$ $=\operatorname{RoPE}({W^{QR}}\mathbf{c}_{t}^{Q}),$ (14) $\mathbf{k}_{t}^{R}$ $=\operatorname{RoPE}({W^{KR}}\mathbf{h}_{t}),$ (15) $\mathbf{q}_{t,i}$ $=[\mathbf{q}_{t,i}^{C};\mathbf{q}_{t,i}^{R}],$ (16) $\mathbf{k}_{t,i}$ $=[\mathbf{k}_{t,i}^{C};\mathbf{k}_{t}^{R}],$ (17) $\mathbf{o}_{t,i}$ $=\sum_{j=1}^{t}\operatorname{Softmax}_{j}(\frac{\mathbf{q}_{t,i}^{T}\mathbf{k}_{j,i}}{\sqrt{d_{h}+d_{h}^{R}}})\mathbf{v}_{j,i}^{C},$ (18) $\mathbf{u}_{t}$ $=W^{O}[\mathbf{o}_{t,1};\mathbf{o}_{t,2};...;\mathbf{o}_{t,n_{h}}],$ (19) where $W^{QR}\in\mathbb{R}^{d_{h}^{R}n_{h}\times d_{c}^{\prime}}$ and $W^{KR}\in\mathbb{R}^{d_{h}^{R}\times d}$ are matrices to produce the decouples queries and key, respectively; $\operatorname{RoPE}(\cdot)$ denotes the operation that applies RoPE matrices; and $[\cdot;\cdot]$ denotes the concatenation operation. During inference, the decoupled key should also be cached. Therefore, DeepSeek-V2 requires a total KV cache containing $(d_{c}+d_{h}^{R})l$ elements.</p></div>
+  <div class="pair-col pair-zh"><span class="para-label">ZH · AI 译文</span><p>为此，我们提出 decoupled RoPE（解耦旋转位置编码）策略：使用额外的多头查询 $\mathbf{q}_{t,i}^{R}\in\mathbb{R}^{d_{h}^{R}}$ 和一个共享键 $\mathbf{k}_{t}^{R}\in\mathbb{R}^{d_{h}^{R}}$ 来承载 RoPE，其中 $d_{h}^{R}$ 表示解耦查询和键的每头维度。采用解耦 RoPE 策略后，MLA 执行如下计算：$[\mathbf{q}_{t,1}^{R};\mathbf{q}_{t,2}^{R};...;\mathbf{q}_{t,n_{h}}^{R}]=\mathbf{q}_{t}^{R}$ $=\operatorname{RoPE}({W^{QR}}\mathbf{c}_{t}^{Q}),$ (14) $\mathbf{k}_{t}^{R}$ $=\operatorname{RoPE}({W^{KR}}\mathbf{h}_{t}),$ (15) $\mathbf{q}_{t,i}$ $=[\mathbf{q}_{t,i}^{C};\mathbf{q}_{t,i}^{R}],$ (16) $\mathbf{k}_{t,i}$ $=[\mathbf{k}_{t,i}^{C};\mathbf{k}_{t}^{R}],$ (17) $\mathbf{o}_{t,i}$ $=\sum_{j=1}^{t}\operatorname{Softmax}_{j}(\frac{\mathbf{q}_{t,i}^{T}\mathbf{k}_{j,i}}{\sqrt{d_{h}+d_{h}^{R}}})\mathbf{v}_{j,i}^{C},$ (18) $\mathbf{u}_{t}$ $=W^{O}[\mathbf{o}_{t,1};\mathbf{o}_{t,2};...;\mathbf{o}_{t,n_{h}}],$ (19) 其中，$W^{QR}\in\mathbb{R}^{d_{h}^{R}n_{h}\times d_{c}^{\prime}}$ 与 $W^{KR}\in\mathbb{R}^{d_{h}^{R}\times d}$ 分别是生成解耦查询和键的矩阵；$\operatorname{RoPE}(\cdot)$ 表示施加 RoPE 矩阵的操作；$[\cdot;\cdot]$ 表示拼接操作。推理时，解耦键也需要缓存。因此，DeepSeek-V2 所需的 KV cache 总共包含 $(d_{c}+d_{h}^{R})l$ 个元素。</p>
+    <p class="pair-note"><strong>解读旁批</strong>解法：主路存压缩向量，另加 q^R 与共享 k^R 的小支路承载 RoPE。</p>
+  </div>
+  <div class="pair-tools"><a class="pair-anchor" href="#v2-s2-ss1-sss3-p2" aria-label="定位这一段">#v2-s2-ss1-sss3-p2</a><button class="fav-btn" type="button" data-fav-toggle="v2-s2-ss1-sss3-p2" aria-pressed="false">☆ 收藏</button></div>
+</div>
+</section><section class="bilingual-section" data-section="v2-s2-ss1-sss4">
+  <h2 id="v2-s2-ss1-sss4">2.1.4 键值缓存比较<span class="en">2.1.4 Comparison of Key-Value Cache</span></h2>
+  <div class="section-mark"><button type="button" data-section-mark="v2-s2-ss1-sss4" aria-pressed="false">标记本节已读</button></div>
+  <div class="pair" id="v2-s2-ss1-sss4-p1" data-pair="v2-s2-ss1-sss4-p1">
+  <div class="pair-col pair-en"><span class="para-label">EN · 论文原文</span><p lang="en">We demonstrate a comparison of the KV cache per token among different attention mechanisms in Table 1. MLA requires only a small amount of KV cache, equal to GQA with only 2.25 groups, but can achieve stronger performance than MHA.</p></div>
+  <div class="pair-col pair-zh"><span class="para-label">ZH · AI 译文</span><p>表 1 对比了不同注意力机制下每个 token 所需的 KV cache。MLA 所需的 KV cache 很少，仅相当于分组数为 2.25 的 GQA，却能取得比 MHA 更强的性能。</p>
+    <p class="pair-note"><strong>解读旁批</strong>缓存相当于 GQA 2.25 组，但论文报告效果更强。</p>
+  </div>
+  <div class="pair-tools"><a class="pair-anchor" href="#v2-s2-ss1-sss4-p1" aria-label="定位这一段">#v2-s2-ss1-sss4-p1</a><button class="fav-btn" type="button" data-fav-toggle="v2-s2-ss1-sss4-p1" aria-pressed="false">☆ 收藏</button></div>
+</div>
+</section><section class="bilingual-section" data-section="v2-s2-ss2-sss1">
+  <h2 id="v2-s2-ss2-sss1">2.2.1 基本架构<span class="en">2.2.1 Basic Architecture</span></h2>
+  <div class="section-mark"><button type="button" data-section-mark="v2-s2-ss2-sss1" aria-pressed="false">标记本节已读</button></div>
+  <div class="pair" id="v2-s2-ss2-sss1-p1" data-pair="v2-s2-ss2-sss1-p1">
+  <div class="pair-col pair-en"><span class="para-label">EN · 论文原文</span><p lang="en">For FFNs, we employ the DeepSeekMoE architecture (Dai et al., 2024). DeepSeekMoE has two key ideas: segmenting experts into finer granularity for higher expert specialization and more accurate knowledge acquisition, and isolating some shared experts for mitigating knowledge redundancy among routed experts. With the same number of activated and total expert parameters, DeepSeekMoE can outperform conventional MoE architectures like GShard (Lepikhin et al., 2021) by a large margin.</p></div>
+  <div class="pair-col pair-zh"><span class="para-label">ZH · AI 译文</span><p>对于 FFNs，我们采用 DeepSeekMoE 架构 (Dai et al., 2024)。DeepSeekMoE 有两个关键思想：将专家切分为更细的粒度，以实现更高的专家专业化程度和更准确的知识获取；隔离部分共享专家，以缓解路由专家之间的知识冗余。在激活的专家参数数量和专家参数总量均相同的情况下，DeepSeekMoE 的性能可以大幅超越 GShard (Lepikhin et al., 2021) 等传统 MoE 架构。</p>
+    <p class="pair-note"><strong>解读旁批</strong>DeepSeekMoE 的两条原则：细粒度专家切分 + 共享专家隔离。</p>
+  </div>
+  <div class="pair-tools"><a class="pair-anchor" href="#v2-s2-ss2-sss1-p1" aria-label="定位这一段">#v2-s2-ss2-sss1-p1</a><button class="fav-btn" type="button" data-fav-toggle="v2-s2-ss2-sss1-p1" aria-pressed="false">☆ 收藏</button></div>
+</div><div class="pair" id="v2-s2-ss2-sss1-p2" data-pair="v2-s2-ss2-sss1-p2">
+  <div class="pair-col pair-en"><span class="para-label">EN · 论文原文</span><p lang="en">Let $\mathbf{u}_{t}$ be the FFN input of the $t$ -th token, we compute the FFN output $\mathbf{h}_{t}^{\prime}$ as follows: $\mathbf{h}_{t}^{\prime}$ $=\mathbf{u}_{t}+\sum_{i=1}^{N_{s}}{\operatorname{FFN}^{(s)}_{i}\left(\mathbf{u}_{t}\right)}+\sum_{i=1}^{N_{r}}{g_{i,t}\operatorname{FFN}^{(r)}_{i}\left(\mathbf{u}_{t}\right)},$ (20) $g_{i,t}$ $=\begin{cases}s_{i,t},&amp;s_{i,t}\in\operatorname{Topk}(\{s_{j,t}|1\leqslant j\leqslant N_{r}\},K_{r}),\\ 0,&amp;\text{otherwise},\end{cases}$ (21) $s_{i,t}$ $=\operatorname{Softmax}_{i}\left({\mathbf{u}_{t}}^{T}\mathbf{e}_{i}\right),$ (22) where $N_{s}$ and $N_{r}$ denote the numbers of shared experts and routed experts, respectively; $\operatorname{FFN}^{(s)}_{i}(\cdot)$ and $\operatorname{FFN}^{(r)}_{i}(\cdot)$ denote the $i$ -th shared expert and the $i$ -th routed expert, respectively; $K_{r}$ denotes the number of activated routed experts; $g_{i,t}$ is the gate value for the $i$ -th expert; $s_{i,t}$ is the token-to-expert affinity; $\mathbf{e}_{i}$ is the centroid of the $i$ -th routed expert in this layer; and $\operatorname{Topk}(\cdot,K)$ denotes the set comprising $K$ highest scores among the affinity scores calculated for the $t$ -th token and all routed experts.</p></div>
+  <div class="pair-col pair-zh"><span class="para-label">ZH · AI 译文</span><p>令 $\mathbf{u}_{t}$ 为第 $t$ 个 token 的 FFN 输入，我们按如下方式计算 FFN 输出 $\mathbf{h}_{t}^{\prime}$：$\mathbf{h}_{t}^{\prime}$ $=\mathbf{u}_{t}+\sum_{i=1}^{N_{s}}{\operatorname{FFN}^{(s)}_{i}\left(\mathbf{u}_{t}\right)}+\sum_{i=1}^{N_{r}}{g_{i,t}\operatorname{FFN}^{(r)}_{i}\left(\mathbf{u}_{t}\right)},$ (20) $g_{i,t}$ $=\begin{cases}s_{i,t},&amp;s_{i,t}\in\operatorname{Topk}(\{s_{j,t}|1\leqslant j\leqslant N_{r}\},K_{r}),\\ 0,&amp;\text{otherwise},\end{cases}$ (21) $s_{i,t}$ $=\operatorname{Softmax}_{i}\left({\mathbf{u}_{t}}^{T}\mathbf{e}_{i}\right),$ (22) 其中，$N_{s}$ 与 $N_{r}$ 分别表示共享专家和路由专家的数量；$\operatorname{FFN}^{(s)}_{i}(\cdot)$ 与 $\operatorname{FFN}^{(r)}_{i}(\cdot)$ 分别表示第 $i$ 个共享专家与第 $i$ 个路由专家；$K_{r}$ 表示被激活的路由专家数量；$g_{i,t}$ 为第 $i$ 个专家的门控值；$s_{i,t}$ 为 token 到专家的亲和度；$\mathbf{e}_{i}$ 为该层第 $i$ 个路由专家的质心；$\operatorname{Topk}(\cdot,K)$ 表示由 $K$ 个最高分构成的集合，这些分数取自为第 $t$ 个 token 与所有路由专家计算的亲和度分数。</p>
+    <p class="pair-note"><strong>解读旁批</strong>前向公式：共享专家永远激活，路由专家 top-k 加权。</p>
+  </div>
+  <div class="pair-tools"><a class="pair-anchor" href="#v2-s2-ss2-sss1-p2" aria-label="定位这一段">#v2-s2-ss2-sss1-p2</a><button class="fav-btn" type="button" data-fav-toggle="v2-s2-ss2-sss1-p2" aria-pressed="false">☆ 收藏</button></div>
+</div>
+</section><section class="bilingual-section" data-section="v2-s2-ss2-sss3">
+  <h2 id="v2-s2-ss2-sss3">2.2.3 负载均衡的辅助损失<span class="en">2.2.3 Auxiliary Loss for Load Balance</span></h2>
+  <div class="section-mark"><button type="button" data-section-mark="v2-s2-ss2-sss3" aria-pressed="false">标记本节已读</button></div>
+  <div class="pair" id="v2-s2-ss2-sss3-p1" data-pair="v2-s2-ss2-sss3-p1">
+  <div class="pair-col pair-en"><span class="para-label">EN · 论文原文</span><p lang="en">We take the load balance into consideration for automatically learned routing strategies. Firstly, unbalanced load will raise the risk of routing collapse (Shazeer et al., 2017), preventing some experts being fully trained and utilized. Secondly, when expert parallelism is employed, unbalanced load will diminish computation efficiency. During the training of DeepSeek-V2, we design three kinds of auxiliary losses, for controlling expert-level load balance ( $\mathcal{L}_{\mathrm{ExpBal}}$ ), device-level load balance ( $\mathcal{L}_{\mathrm{DevBal}}$ ), and communication balance ( $\mathcal{L}_{\mathrm{CommBal}}$ ), respectively.</p></div>
+  <div class="pair-col pair-zh"><span class="para-label">ZH · AI 译文</span><p>对于自动学习的路由策略，我们考虑了负载均衡问题。首先，负载不均衡会增加路由坍塌 (Shazeer et al., 2017) 的风险，导致部分专家无法得到充分的训练和利用。其次，当采用专家并行时，负载不均衡会降低计算效率。在 DeepSeek-V2 的训练中，我们设计了三种辅助损失，分别用于控制专家级负载均衡（$\mathcal{L}_{\mathrm{ExpBal}}$）、设备级负载均衡（$\mathcal{L}_{\mathrm{DevBal}}$）和通信均衡（$\mathcal{L}_{\mathrm{CommBal}}$）。</p>
+    <p class="pair-note"><strong>解读旁批</strong>为什么要均衡：防止少数专家过载（路由坍塌）和设备负载倾斜。</p>
+  </div>
+  <div class="pair-tools"><a class="pair-anchor" href="#v2-s2-ss2-sss3-p1" aria-label="定位这一段">#v2-s2-ss2-sss3-p1</a><button class="fav-btn" type="button" data-fav-toggle="v2-s2-ss2-sss3-p1" aria-pressed="false">☆ 收藏</button></div>
+</div>
+</section><section class="bilingual-section" data-section="v2-s2-ss2-sss4">
+  <h2 id="v2-s2-ss2-sss4">2.2.4 Token 丢弃策略<span class="en">2.2.4 Token-Dropping Strategy</span></h2>
+  <div class="section-mark"><button type="button" data-section-mark="v2-s2-ss2-sss4" aria-pressed="false">标记本节已读</button></div>
+  <div class="pair" id="v2-s2-ss2-sss4-p1" data-pair="v2-s2-ss2-sss4-p1">
+  <div class="pair-col pair-en"><span class="para-label">EN · 论文原文</span><p lang="en">While balance losses aim to encourage a balanced load, it is important to acknowledge that they cannot guarantee a strict load balance. In order to further mitigate the computation wastage caused by unbalanced load, we introduce a device-level token-dropping strategy during training. This approach first computes the average computational budget for each device, which means that the capacity factor for each device is equivalent to 1.0. Then, inspired by Riquelme et al. (2021), we drop tokens with the lowest affinity scores on each device until reaching the computational budget. In addition, we ensure that the tokens belonging to approximately 10% of the training sequences will never be dropped. In this way, we can flexibly decide whether to drop tokens during inference according to the efficiency requirements, and always ensure consistency between training and inference.</p></div>
+  <div class="pair-col pair-zh"><span class="para-label">ZH · AI 译文</span><p>尽管均衡损失旨在鼓励负载均衡，但必须承认，它们无法保证严格的负载均衡。为进一步减少负载不均衡造成的计算浪费，我们在训练中引入了设备级 token 丢弃策略。该方法首先计算每个设备的平均计算预算，即每个设备的容量因子等于 1.0。随后，受 Riquelme et al. (2021) 的启发，我们在每个设备上丢弃亲和度分数最低的 token，直至达到计算预算。此外，我们确保属于约 10% 训练序列的 token 永不会被丢弃。通过这种方式，我们可以根据效率需求在推理时灵活决定是否丢弃 token，并始终保证训练与推理的一致性。</p>
+    <p class="pair-note"><strong>解读旁批</strong>Token dropping：给专家设容量，超了丢；省吞吐，但可能丢信息。</p>
+  </div>
+  <div class="pair-tools"><a class="pair-anchor" href="#v2-s2-ss2-sss4-p1" aria-label="定位这一段">#v2-s2-ss2-sss4-p1</a><button class="fav-btn" type="button" data-fav-toggle="v2-s2-ss2-sss4-p1" aria-pressed="false">☆ 收藏</button></div>
+</div>
+</section><section class="bilingual-section" data-section="v2-s3-ss1-sss1">
+  <h2 id="v2-s3-ss1-sss1">3.1.1 数据构造<span class="en">3.1.1 Data Construction</span></h2>
+  <div class="section-mark"><button type="button" data-section-mark="v2-s3-ss1-sss1" aria-pressed="false">标记本节已读</button></div>
+  <div class="pair" id="v2-s3-ss1-sss1-p1" data-pair="v2-s3-ss1-sss1-p1">
+  <div class="pair-col pair-en"><span class="para-label">EN · 论文原文</span><p lang="en">While maintaining the same data processing stages as for DeepSeek 67B (DeepSeek-AI, 2024), we extend the amount of data and elevate the data quality. In order to enlarge our pre-training corpus, we explore the potential of the internet data and optimize our cleaning processes, thus recovering a large amount of mistakenly deleted data. Moreover, we incorporate more Chinese data, aiming to better leverage the corpus available on the Chinese internet. In addition to the amount of data, we also focus on the data quality. We enrich our pre-training corpus with high-quality data from various sources, and meanwhile improve the quality-based filtering algorithm. The improved algorithm ensures that a large amount of non-beneficial data will be removed, while the valuable data will be mostly retained. In addition, we filter out the contentious content from our pre-training corpus to mitigate the data bias introduced from specific regional cultures. A detailed discussion about the influence of this filtering strategy is presented in Appendix E.</p></div>
+  <div class="pair-col pair-zh"><span class="para-label">ZH · AI 译文</span><p>在保持与 DeepSeek 67B (DeepSeek-AI, 2024) 相同的数据处理阶段的同时，我们扩大了数据规模并提升了数据质量。为扩充预训练语料库，我们挖掘互联网数据的潜力，并优化清洗流程，从而恢复大量被误删的数据。此外，我们纳入了更多中文数据，以更好地利用中文互联网上可用的语料。除数据规模外，我们也关注数据质量：我们从多种来源收集高质量数据以丰富预训练语料库，同时改进基于质量的过滤算法。改进后的算法确保大量无益数据被剔除，而有价值的数据大多得以保留。另外，我们过滤掉预训练语料库中的争议性内容，以减轻由特定地区文化引入的数据偏见。附录 E 详细讨论了这一过滤策略的影响。</p>
+    <p class="pair-note"><strong>解读旁批</strong>8.1T token 语料，沿用 DeepSeek 67B 的 tokenizer 与处理流程。</p>
+  </div>
+  <div class="pair-tools"><a class="pair-anchor" href="#v2-s3-ss1-sss1-p1" aria-label="定位这一段">#v2-s3-ss1-sss1-p1</a><button class="fav-btn" type="button" data-fav-toggle="v2-s3-ss1-sss1-p1" aria-pressed="false">☆ 收藏</button></div>
+</div>
+</section><section class="bilingual-section" data-section="v2-s3-ss1-sss4">
+  <h2 id="v2-s3-ss1-sss4">3.1.4 长上下文扩展<span class="en">3.1.4 Long Context Extension</span></h2>
+  <div class="section-mark"><button type="button" data-section-mark="v2-s3-ss1-sss4" aria-pressed="false">标记本节已读</button></div>
+  <div class="pair" id="v2-s3-ss1-sss4-p1" data-pair="v2-s3-ss1-sss4-p1">
+  <div class="pair-col pair-en"><span class="para-label">EN · 论文原文</span><p lang="en">After the initial pre-training of DeepSeek-V2, we employ YaRN (Peng et al., 2023) to extend the default context window length from 4K to 128K. YaRN was specifically applied to the decoupled shared key $\mathbf{k}^{R}_{t}$ as it is responsible for carrying RoPE (Su et al., 2024). For YaRN, we set the scale $s$ to 40, $\alpha$ to 1, $\beta$ to 32, and the target maximum context length to 160K. Under these settings, we can expect the model to respond well for a context length of 128K. Slightly diverging from original YaRN, due to our distinct attention mechanism, we adjust the length scaling factor to modulate the attention entropy. The factor $\sqrt{t}$ is computed as $\sqrt{t}=0.0707\ln{s}+1$, aiming at minimizing the perplexity.</p></div>
+  <div class="pair-col pair-zh"><span class="para-label">ZH · AI 译文</span><p>在 DeepSeek-V2 完成初步预训练后，我们采用 YaRN (Peng et al., 2023) 将默认上下文窗口长度从 4K 扩展至 128K。YaRN 专门应用于解耦的共享键 $\mathbf{k}^{R}_{t}$，因为它负责承载 RoPE (Su et al., 2024)。对于 YaRN，我们将缩放因子 $s$ 设为 40，$\alpha$ 设为 1，$\beta$ 设为 32，并将目标最大上下文长度设为 160K。在这些设置下，我们可以预期模型在 128K 的上下文长度下表现良好。与原版 YaRN 略有不同，由于我们采用了独特的注意力机制，我们调整了长度缩放因子以调节注意力熵。因子 $\sqrt{t}$ 按 $\sqrt{t}=0.0707\ln{s}+1$ 计算，旨在最小化困惑度。</p>
+    <p class="pair-note"><strong>解读旁批</strong>YaRN 把 4K 上下文扩到 128K，只额外训练 1000 步。</p>
+  </div>
+  <div class="pair-tools"><a class="pair-anchor" href="#v2-s3-ss1-sss4-p1" aria-label="定位这一段">#v2-s3-ss1-sss4-p1</a><button class="fav-btn" type="button" data-fav-toggle="v2-s3-ss1-sss4-p1" aria-pressed="false">☆ 收藏</button></div>
+</div>
+</section><section class="bilingual-section" data-section="v2-s3-ss2-sss3-px1">
+  <h2 id="v2-s3-ss2-sss3-px1">3.2.3 训练成本<span class="en">Training Costs.</span></h2>
+  <div class="section-mark"><button type="button" data-section-mark="v2-s3-ss2-sss3-px1" aria-pressed="false">标记本节已读</button></div>
+  <div class="pair" id="v2-s3-ss2-sss3-px1-p1" data-pair="v2-s3-ss2-sss3-px1-p1">
+  <div class="pair-col pair-en"><span class="para-label">EN · 论文原文</span><p lang="en">Since DeepSeek-V2 activates fewer parameters for each token and requires fewer FLOPs than DeepSeek 67B, training DeepSeek-V2 will be more economical than training DeepSeek 67B theoretically. Although training an MoE model will introduce additional communication overheads, through our operator and communication optimizations, the training for DeepSeek-V2 can attain a relatively high Model FLOPs Utilization (MFU). During our practical training on the H800 cluster, for training on each trillion tokens, DeepSeek 67B requires 300.6K GPU hours, while DeepSeek-V2 needs only 172.8K GPU hours, i.e., sparse DeepSeek-V2 can save 42.5% training costs compared with dense DeepSeek 67B.</p></div>
+  <div class="pair-col pair-zh"><span class="para-label">ZH · AI 译文</span><p>由于 DeepSeek-V2 每个 token 激活的参数更少，而且所需的 FLOPs（浮点运算次数）也少于 DeepSeek 67B，因此理论上训练 DeepSeek-V2 比训练 DeepSeek 67B 更经济。虽然训练 MoE 模型会引入额外的通信开销，但通过我们的算子与通信优化，DeepSeek-V2 的训练能够达到较高的 Model FLOPs Utilization (MFU，模型浮点运算利用率)。在我们于 H800 GPU（图形处理器）集群上的实际训练中，每训练 1 万亿个 token，DeepSeek 67B 需要 300.6K GPU 小时，而 DeepSeek-V2 仅需 172.8K GPU 小时；也就是说，稀疏的 DeepSeek-V2 相比稠密的 DeepSeek 67B 可节省 42.5% 的训练成本。</p>
+    <p class="pair-note"><strong>解读旁批</strong>训练成本：MoE 省 FLOPs 不一定自动变快，还要看利用率与并行。</p>
+  </div>
+  <div class="pair-tools"><a class="pair-anchor" href="#v2-s3-ss2-sss3-px1-p1" aria-label="定位这一段">#v2-s3-ss2-sss3-px1-p1</a><button class="fav-btn" type="button" data-fav-toggle="v2-s3-ss2-sss3-px1-p1" aria-pressed="false">☆ 收藏</button></div>
+</div>
+</section><section class="bilingual-section" data-section="v2-s3-ss2-sss3-px2">
+  <h2 id="v2-s3-ss2-sss3-px2">3.2.3 推理效率<span class="en">Inference Efficiency.</span></h2>
+  <div class="section-mark"><button type="button" data-section-mark="v2-s3-ss2-sss3-px2" aria-pressed="false">标记本节已读</button></div>
+  <div class="pair" id="v2-s3-ss2-sss3-px2-p1" data-pair="v2-s3-ss2-sss3-px2-p1">
+  <div class="pair-col pair-en"><span class="para-label">EN · 论文原文</span><p lang="en">In order to efficiently deploy DeepSeek-V2 for service, we first convert its parameters into the precision of FP8. In addition, we also perform KV cache quantization (Hooper et al., 2024; Zhao et al., 2023) for DeepSeek-V2 to further compress each element in its KV cache into 6 bits on average. Benefiting from MLA and these optimizations, actually deployed DeepSeek-V2 requires significantly less KV cache than DeepSeek 67B, and thus can serve a much larger batch size. We evaluate the generation throughput of DeepSeek-V2 based on the prompt and generation length distribution from the actually deployed DeepSeek 67B service. On a single node with 8 H800 GPUs, DeepSeek-V2 achieves a generation throughput exceeding 50K tokens per second, which is 5.76 times the maximum generation throughput of DeepSeek 67B. In addition, the prompt input throughput of DeepSeek-V2 exceeds 100K tokens per second.</p></div>
+  <div class="pair-col pair-zh"><span class="para-label">ZH · AI 译文</span><p>为了高效部署 DeepSeek-V2 以提供服务，我们首先将其参数转换为 FP8（8 位浮点数）精度。此外，我们还对 DeepSeek-V2 进行 KV cache 量化 (Hooper et al., 2024; Zhao et al., 2023)，进一步将其 KV cache 中每个元素平均压缩至 6 比特。得益于 MLA 和这些优化，实际部署的 DeepSeek-V2 所需的 KV cache 显著少于 DeepSeek 67B，因此可以服务大得多的批大小。我们基于实际部署的 DeepSeek 67B 服务中的提示长度与生成长度分布，评估 DeepSeek-V2 的生成吞吐量。在配备 8 块 H800 GPU 的单节点上，DeepSeek-V2 的生成吞吐量超过每秒 50K tokens，达到 DeepSeek 67B 最大生成吞吐量的 5.76 倍。此外，DeepSeek-V2 的提示输入吞吐量超过每秒 100K tokens。</p>
+    <p class="pair-note"><strong>解读旁批</strong>推理效率：FP8 参数、KV cache 量化等工程优化才是上线后的收益来源。</p>
+  </div>
+  <div class="pair-tools"><a class="pair-anchor" href="#v2-s3-ss2-sss3-px2-p1" aria-label="定位这一段">#v2-s3-ss2-sss3-px2-p1</a><button class="fav-btn" type="button" data-fav-toggle="v2-s3-ss2-sss3-px2-p1" aria-pressed="false">☆ 收藏</button></div>
+</div>
+</section><section class="bilingual-section" data-section="v2-s4-ss1">
+  <h2 id="v2-s4-ss1">4.1 监督微调<span class="en">4.1 Supervised Fine-Tuning</span></h2>
+  <div class="section-mark"><button type="button" data-section-mark="v2-s4-ss1" aria-pressed="false">标记本节已读</button></div>
+  <div class="pair" id="v2-s4-ss1-p1" data-pair="v2-s4-ss1-p1">
+  <div class="pair-col pair-en"><span class="para-label">EN · 论文原文</span><p lang="en">Building upon our prior research (DeepSeek-AI, 2024), we curate our instruction tuning datasets to include 1.5M instances, comprising 1.2M instances for helpfulness and 0.3M instances for safety. In comparison to the initial version, we improve the data quality to mitigate hallucinatory responses and enhance writing proficiency. We fine-tune DeepSeek-V2 with 2 epochs, and the learning rate is set to $5\times 10^{-6}$. For the evaluation of DeepSeek-V2 Chat (SFT), we mainly include generation-based benchmarks, except for several representative multiple-choice tasks (MMLU and ARC). We also conduct an instruction-following evaluation (IFEval) (Zhou et al., 2023) for DeepSeek-V2 Chat (SFT), using prompt-level loose accuracy as the metric. Moreover, we employ LiveCodeBench (Jain et al., 2024) questions from September 1st, 2023 to April 1st, 2024 to evaluate chat models. In addition to the standard benchmarks, we further evaluate our model on open-ended conversation benchmarks including MT-Bench (Zheng et al., 2023), AlpacaEval 2.0 (Dubois et al., 2024), and AlignBench (Liu et al., 2023). For comparison, we also evaluate Qwen1.5 72B Chat, LLaMA-3-70B Instruct, and Mistral-8x22B Instruct in our evaluation framework and settings. As for DeepSeek 67B Chat, we directly refer to the evaluation results reported in our previous release.</p></div>
+  <div class="pair-col pair-zh"><span class="para-label">ZH · AI 译文</span><p>在我们先前的研究 (DeepSeek-AI, 2024) 基础上，我们整理了包含 1.5M 条样本的指令微调数据集，其中 1.2M 条用于有用性，0.3M 条用于安全性。与初始版本相比，我们提高了数据质量，以减轻幻觉性回答并增强写作能力。我们对 DeepSeek-V2 进行了 2 个 epoch 的微调，学习率设为 $5\times 10^{-6}$。评估 DeepSeek-V2 Chat (SFT) 时，我们主要采用生成式基准，不过若干具有代表性的多项选择题任务（MMLU 和 ARC）是例外。我们还对 DeepSeek-V2 Chat (SFT) 进行了指令遵循评估（IFEval）(Zhou et al., 2023)，采用提示级宽松准确率作为指标。此外，我们使用 2023 年 9 月 1 日至 2024 年 4 月 1 日期间的 LiveCodeBench (Jain et al., 2024) 题目来评估聊天模型。除标准基准外，我们还在开放式对话基准上进一步评估模型，包括 MT-Bench (Zheng et al., 2023)、AlpacaEval 2.0 (Dubois et al., 2024) 和 AlignBench (Liu et al., 2023)。为便于比较，我们还在自己的评估框架和设置下评估了 Qwen1.5 72B Chat、LLaMA-3-70B Instruct 和 Mistral-8x22B Instruct。对于 DeepSeek 67B Chat，我们直接参考此前发布的版本中报告的评估结果。</p>
+    <p class="pair-note"><strong>解读旁批</strong>SFT 数据：1.5M 条（1.2M helpful + 0.3M safety）。</p>
+  </div>
+  <div class="pair-tools"><a class="pair-anchor" href="#v2-s4-ss1-p1" aria-label="定位这一段">#v2-s4-ss1-p1</a><button class="fav-btn" type="button" data-fav-toggle="v2-s4-ss1-p1" aria-pressed="false">☆ 收藏</button></div>
+</div>
+</section><section class="bilingual-section" data-section="v2-s4-ss2-sss0-px1">
+  <h2 id="v2-s4-ss2-sss0-px1">4.2 强化学习算法<span class="en">Reinforcement Learning Algorithm.</span></h2>
+  <div class="section-mark"><button type="button" data-section-mark="v2-s4-ss2-sss0-px1" aria-pressed="false">标记本节已读</button></div>
+  <div class="pair" id="v2-s4-ss2-sss0-px1-p1" data-pair="v2-s4-ss2-sss0-px1-p1">
+  <div class="pair-col pair-en"><span class="para-label">EN · 论文原文</span><p lang="en">In order to save the training costs of RL, we adopt Group Relative Policy Optimization (GRPO) (Shao et al., 2024), which foregoes the critic model that is typically with the same size as the policy model, and estimates the baseline from group scores instead. Specifically, for each question $q$, GRPO samples a group of outputs $\{o_{1},o_{2},\cdots,o_{G}\}$ from the old policy $\pi_{\theta_{old}}$ and then optimizes the policy model $\pi_{\theta}$ by maximizing the following objective: $\begin{split}\mathcal{J}_{GRPO}(\theta)&amp;=\mathbb{E}{[q\sim P(Q),\{o_{i}\}_{i=1}^{G}\sim\pi_{\theta_{old}}(O|q)]}\\ &amp;\frac{1}{G}\sum_{i=1}^{G}\left(\min\left(\frac{\pi_{\theta}(o_{i}|q)}{\pi_{\theta_{old}}(o_{i}|q)}A_{i},\text{clip}\left(\frac{\pi_{\theta}(o_{i}|q)}{\pi_{\theta_{old}}(o_{i}|q)},1-\varepsilon,1+\varepsilon\right)A_{i}\right)-\beta\mathbb{D}_{KL}\left(\pi_{\theta}||\pi_{ref}\right)\right),\end{split}$ (32) $\mathbb{D}_{KL}\left(\pi_{\theta}||\pi_{ref}\right)=\frac{\pi_{ref}(o_{i}|q)}{\pi_{\theta}(o_{i}|q)}-\log\frac{\pi_{ref}(o_{i}|q)}{\pi_{\theta}(o_{i}|q)}-1,$ (33) where $\varepsilon$ and $\beta$ are hyper-parameters; and $A_{i}$ is the advantage, computed using a group of rewards $\{r_{1},r_{2},\ldots,r_{G}\}$ corresponding to the outputs within each group: $A_{i}=\frac{r_{i}-{\mathrm{m}ean(\{r_{1},r_{2},\cdots,r_{G}\})}}{{\mathrm{s}td(\{r_{1},r_{2},\cdots,r_{G}\})}}.$ (34)</p></div>
+  <div class="pair-col pair-zh"><span class="para-label">ZH · AI 译文</span><p>为节省 RL 的训练成本，我们采用 Group Relative Policy Optimization (GRPO，组相对策略优化) (Shao et al., 2024)，该方法摒弃了通常与策略模型规模相同的 critic model（评论家模型），转而根据组内得分估计基线。具体而言，对于每个问题 $q$，GRPO 采样一组输出 $\{o_{1},o_{2},\cdots,o_{G}\}$，这些输出来自旧策略 $\pi_{\theta_{old}}$；随后，GRPO 通过最大化以下目标来优化策略模型 $\pi_{\theta}$：$\begin{split}\mathcal{J}_{GRPO}(\theta)&amp;=\mathbb{E}{[q\sim P(Q),\{o_{i}\}_{i=1}^{G}\sim\pi_{\theta_{old}}(O|q)]}\\ &amp;\frac{1}{G}\sum_{i=1}^{G}\left(\min\left(\frac{\pi_{\theta}(o_{i}|q)}{\pi_{\theta_{old}}(o_{i}|q)}A_{i},\text{clip}\left(\frac{\pi_{\theta}(o_{i}|q)}{\pi_{\theta_{old}}(o_{i}|q)},1-\varepsilon,1+\varepsilon\right)A_{i}\right)-\beta\mathbb{D}_{KL}\left(\pi_{\theta}||\pi_{ref}\right)\right),\end{split}$ (32) $\mathbb{D}_{KL}\left(\pi_{\theta}||\pi_{ref}\right)=\frac{\pi_{ref}(o_{i}|q)}{\pi_{\theta}(o_{i}|q)}-\log\frac{\pi_{ref}(o_{i}|q)}{\pi_{\theta}(o_{i}|q)}-1,$ (33) 其中，$\varepsilon$ 和 $\beta$ 为超参数；$A_{i}$ 是优势值（advantage），由与组内各输出相对应的一组奖励 $\{r_{1},r_{2},\ldots,r_{G}\}$ 计算得到：$A_{i}=\frac{r_{i}-{\mathrm{m}ean(\{r_{1},r_{2},\cdots,r_{G}\})}}{{\mathrm{s}td(\{r_{1},r_{2},\cdots,r_{G}\})}}.$ (34)</p>
+    <p class="pair-note"><strong>解读旁批</strong>V2 的 RL 已经用了 GRPO——GRPO 不是 R1 才发明的。</p>
+  </div>
+  <div class="pair-tools"><a class="pair-anchor" href="#v2-s4-ss2-sss0-px1-p1" aria-label="定位这一段">#v2-s4-ss2-sss0-px1-p1</a><button class="fav-btn" type="button" data-fav-toggle="v2-s4-ss2-sss0-px1-p1" aria-pressed="false">☆ 收藏</button></div>
+</div>
+</section><section class="bilingual-section" data-section="v2-s5">
+  <h2 id="v2-s5">5 结论、局限与未来工作<span class="en">5 Conclusion, Limitation, and Future Work</span></h2>
+  <div class="section-mark"><button type="button" data-section-mark="v2-s5" aria-pressed="false">标记本节已读</button></div>
+  <div class="pair" id="v2-s5-p1" data-pair="v2-s5-p1">
+  <div class="pair-col pair-en"><span class="para-label">EN · 论文原文</span><p lang="en">In this paper, we introduce DeepSeek-V2, a large MoE language model that supports 128K context length. In addition to strong performance, it is also characterized by economical training and efficient inference, benefiting from its innovative architecture including MLA and DeepSeekMoE. In practice, compared with DeepSeek 67B, DeepSeek-V2 achieves significantly stronger performance, and meanwhile saves 42.5% of training costs, reduces the KV cache by 93.3%, and boosts the maximum generation throughput to 5.76 times. Evaluation results further demonstrate that with only 21B activated parameters, DeepSeek-V2 achieves top-tier performance among open-source models and becomes the strongest open-source MoE model.</p></div>
+  <div class="pair-col pair-zh"><span class="para-label">ZH · AI 译文</span><p>本文提出 DeepSeek-V2，一个支持 128K 上下文长度的大型 MoE 语言模型。除性能强劲外，它还凭借包括 MLA 和 DeepSeekMoE 在内的创新架构，实现了较低的训练成本与高效的推理。在实践中，与 DeepSeek 67B 相比，DeepSeek-V2 的性能显著提升，同时节省 42.5% 的训练成本、将 KV cache 减少 93.3%，并将最大生成吞吐量提升至 5.76 倍。评估结果进一步表明，仅激活 21B 参数，DeepSeek-V2 便在开源模型中达到顶尖水平，成为最强的开源 MoE 模型。</p>
+    <p class="pair-note"><strong>解读旁批</strong>总结：−42.5% 训练成本、−93.3% KV cache、5.76× 吞吐。</p>
+  </div>
+  <div class="pair-tools"><a class="pair-anchor" href="#v2-s5-p1" aria-label="定位这一段">#v2-s5-p1</a><button class="fav-btn" type="button" data-fav-toggle="v2-s5-p1" aria-pressed="false">☆ 收藏</button></div>
+</div>
+</section>
+</section>
+    
+<section class="view" id="quiz" data-term-scope>
+  <div class="view-head"><span class="tag green">自测</span><span class="kicker">约 10 分钟 · 先合上论文再答</span></div>
+  <p class="view-desc">6 道自测题：答对不是目的，能指出“我为什么这样答”才算。每题下面可以展开参考答案。</p>
+  <ol class="quiz-list"><li class="quiz-item"><span class="qnum">Q01</span>KV cache 里到底存了什么？为什么上下文越长，它越贵？
+  <details><summary>查看参考答案</summary><p>每层、每个 KV 头、每个历史位置都缓存一份 Key 和 Value（MLA 则缓存压缩后的 latent 与解耦 RoPE key）。长度 L 变大，缓存随 L 线性增长，而且每次 decode 都要读取它。</p></details></li><li class="quiz-item"><span class="qnum">Q02</span>MLA 缓存的是哪两类量？为什么只有 d_c 还不够？
+  <details><summary>查看参考答案</summary><p>缓存 c_t^{KV}（每层 512 维，K/V 共用）和解耦 RoPE 的共享 key k^R（每头 64 维）。主路压缩不能直接做 RoPE，所以需要单独的小支路保存位置信息；论文 Table 1 因此用 (d_c + d_h^R) l。</p></details></li><li class="quiz-item"><span class="qnum">Q03</span>MLA 对 query 也做了低秩压缩。这一条能减少 KV cache 吗？
+  <details><summary>查看参考答案</summary><p>不能。query 不需要被缓存；query 压缩的目的主要是降低训练时的激活显存。两个“压缩”的用途不同。</p></details></li><li class="quiz-item"><span class="qnum">Q04</span>GQA、MQA、MLA 都在省 KV cache，省法有什么本质区别？
+  <details><summary>查看参考答案</summary><p>GQA/MQA 让多个 query 头共享少数组 KV 头；MLA 则是把每个 token 的 KV 联合压到低秩潜在向量中间表示，再用上投影恢复，相当于“把完整 K/V 存成摘要卡”。V2 的 MLA 缓存约等于 2.25 组 GQA，但论文报告性能更强于 MHA。</p></details></li><li class="quiz-item"><span class="qnum">Q05</span>“KV cache 减少 93.3%、吞吐 5.76 倍、训练成本减少 42.5%”是在和谁比？能不能说 MLA 对所有模型都省 93.3%？
+  <details><summary>查看参考答案</summary><p>这些是相对 DeepSeek 67B 的论文报告结果，且依赖具体硬件、序列长度、batch 与实现。不能当成跨模型、跨设置的通用常数。</p></details></li><li class="quiz-item"><span class="qnum">Q06</span>DeepSeekMoE 的细粒度专家切分和共享专家，分别解决什么问题？
+  <details><summary>查看参考答案</summary><p>细粒度切分把专家做小、做多并激活更多小专家，让组合更灵活、专家更专业化；共享专家对所有 token 都激活，承载公共知识、减少路由专家的重复学习。</p></details></li></ol>
+  <label class="quiz-done"><input type="checkbox" id="quizDone"> 我已完成这组自测</label>
+</section>
+    <div class="reader-end">
+      <div class="note-box">
+        <label for="paperNote">我的阅读笔记（保存在此浏览器）</label>
+        <textarea id="paperNote" placeholder="用三句话写：它解决什么？最关键的机制？我还不确定什么？"></textarea>
+        <p class="save-hint" id="noteSaved">还没有输入。写完后自动保存。</p>
+      </div>
+      <p class="small muted" style="margin-top:18px">本页的 L1–L4、旁批与测验是 AI 阅读解读，不是论文原文；英文原文与中文译文为精选段落，非全文。完整原文请看 <a href="https://arxiv.org/abs/2405.04434" target="_blank" rel="noopener noreferrer">arXiv:2405.04434 ↗</a>。</p>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <footer class="footer">
+    <div class="shell foot-row">
+      <div><strong>DeepSeek Papers</strong> · 独立学习项目，不是 DeepSeek 官方产品。论文原文版权归原作者；本项目的解读为 AI 辅助生成，引用请以 arXiv 原文为准。</div>
+      <div><a href="../about.html">关于本项目</a> · <a href="../index.html#papers">论文库</a> · Sprint 1 · 2026-12-20</div>
+    </div>
+  </footer>
+</body>
+</html>

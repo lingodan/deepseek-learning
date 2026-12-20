@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="混合专家模型：把 FFN 换成很多个专家，每个 token 只让其中少数几个专家计算。">
+  <meta name="color-scheme" content="light dark">
+  <title>混合专家模型（MoE） · DeepSeek Papers 论文研读室</title>
+  <script>try{var s=JSON.parse(localStorage.getItem('deeppapers:v1')||'{}');var t=s.theme||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+  <script defer src="../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script defer src="../assets/data.js"></script>
+  <script defer src="../assets/app.js"></script>
+  
+</head>
+<body data-page="term" data-root="../" data-slug="moe">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="../index.html" aria-label="DeepSeek Papers 首页"><span class="brand-mark">DS</span>DeepSeek Papers<small>论文研读室</small></a>
+      <nav class="site-nav" aria-label="主导航"><a href="../index.html">首页</a><a href="../index.html#papers">论文库</a><a href="../paths.html">学习路线</a><a href="../graph.html">图谱</a><a href="../glossary.html" class="active">术语</a><a href="../lab.html">实验室</a><a href="../me.html">我的学习</a></nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+
+<div class="shell term-page">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a><span>/</span><a href="../glossary.html">术语</a><span>/</span><span class="here">混合专家模型</span></nav>
+  <header class="page-header">
+    <p class="eyebrow">Term · moe</p>
+    <h1>混合专家模型</h1>
+    <p class="term-en">MoE · Mixture of Experts</p>
+    <p class="lede" style="margin-top:16px">把 FFN 换成很多个专家，每个 token 只让其中少数几个专家计算。</p>
+    <div class="mastery-row">
+      <button class="mastery-btn" type="button" data-mastery="learning">在学</button>
+      <button class="mastery-btn" type="button" data-mastery="mastered">✓ 已掌握</button>
+      <button class="mastery-btn" type="button" data-mastery="review">↻ 要复习</button>
+    </div>
+    <div class="paper-actions">
+      <button class="btn quiet" type="button" data-back>← 返回刚才的阅读</button>
+      <a class="btn quiet" href="../glossary.html">全部术语</a>
+    </div>
+  </header>
+  <div class="term-detail-grid">
+    <div class="prose" data-term-scope>
+      <div class="term-field"><h2>一句话解释</h2><p>把 FFN 换成很多个专家，每个 token 只让其中少数几个专家计算。</p></div>
+      <div class="term-field"><h2>通俗类比</h2><p class="analogy">大医院有很多专科医生，但病人只挂相关的几个科；挂号台就是 router。</p></div>
+      <div class="term-field"><h2>专业定义</h2><p>对每个 token，router 给专家打分并选 top-k；总参数很高，但每 token 的激活计算只走少数专家。</p></div>
+      <div class="term-field"><h2>工作原理</h2><p>输出是共享专家与被选中的 routed experts 的加权和；负载均衡与通信是工程重点。</p></div>
+      <div class="term-field"><h2>数学表达</h2><div class="math">$\mathbf{h}&#x27; = \mathbf{u}+\sum_i \mathrm{FFN}^{shared}_i(\mathbf{u})+\sum_{i\in\top k} g_i\mathrm{FFN}^{routed}_i(\mathbf{u})$。</div></div>
+      <div class="term-field"><h2>工程示例</h2><p>DeepSeek-V2 每层 2 个共享专家 + 160 个路由专家，每个 token 激活 6 个路由专家。</p></div>
+      <div class="term-field"><h2>相关概念</h2><div class="related-links"><a class="tag green" href="routing.html">路由 / 门控</a><a class="tag green" href="load-balancing.html">负载均衡</a><a class="tag green" href="mla.html">多头潜在注意力</a><a class="tag green" href="engram.html">Engram / 条件记忆</a></div></div>
+      <div class="term-field"><h2>出现在这些论文</h2><div class="related-links"><a class="tag" href="../papers/deepseek-moe.html">DeepSeekMoE</a> <a class="tag" href="../papers/deepseek-v2.html">DeepSeek-V2</a> <a class="tag" href="../papers/deepseek-v3.html">DeepSeek-V3</a> <a class="tag" href="../papers/deepseek-v4.html">DeepSeek-V4</a></div></div>
+    </div>
+    <aside class="paper-side">
+      <div class="side-card"><h3>怎么往前走</h3><p>先把“一句话解释”和“类比”讲给一个没读过论文的人听；再尝试从专业定义里指出一个边界条件。</p></div>
+      <div class="side-card"><h3>术语的边界</h3><p>类比只是脚手架，不是定义。比如 KV cache 不是“永久记忆”，MoE 也不是“多模型投票”。</p></div>
+    </aside>
+  </div>
+</div>
+
+  </main>
+  <footer class="footer">
+    <div class="shell foot-row">
+      <div><strong>DeepSeek Papers</strong> · 独立学习项目，不是 DeepSeek 官方产品。论文原文版权归原作者；本项目的解读为 AI 辅助生成，引用请以 arXiv 原文为准。</div>
+      <div><a href="../about.html">关于本项目</a> · <a href="../index.html#papers">论文库</a> · Sprint 1 · 2026-12-20</div>
+    </div>
+  </footer>
+</body>
+</html>

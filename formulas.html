@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DeepSeek-V2 的 Attention、KV cache、MLA 压缩、解耦 RoPE 与 MoE 均衡损失公式解读。">
+  <meta name="color-scheme" content="light dark">
+  <title>公式解读 · DeepSeek Papers 论文研读室</title>
+  <script>try{var s=JSON.parse(localStorage.getItem('deeppapers:v1')||'{}');var t=s.theme||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <script defer src="assets/vendor/katex/katex.min.js"></script>
+  <script defer src="assets/vendor/katex/auto-render.min.js"></script>
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/app.js"></script>
+  
+</head>
+<body data-page="formulas" data-root="" >
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="index.html" aria-label="DeepSeek Papers 首页"><span class="brand-mark">DS</span>DeepSeek Papers<small>论文研读室</small></a>
+      <nav class="site-nav" aria-label="主导航"><a href="index.html">首页</a><a href="index.html#papers" class="active">论文库</a><a href="paths.html">学习路线</a><a href="graph.html">图谱</a><a href="glossary.html">术语</a><a href="lab.html">实验室</a><a href="me.html">我的学习</a></nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题">深色</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+
+<header class="page-header shell">
+  <p class="eyebrow">Formula Decoder · 公式解读</p>
+  <h1>把公式翻译成直觉</h1>
+  <p class="lede">不是把公式再抄一遍：每个公式都给出目的、符号、维度、分步推导、数字代入、Python 示例和“哪里容易误解”。这些公式都来自 <a href="papers/deepseek-v2.html">DeepSeek-V2</a> 及其前置知识。</p>
+  <div class="hero-actions">
+    <a class="btn quiet" href="read/deepseek-v2.html?view=l4">在 L4 工程复现里做实验 →</a>
+    <a class="btn quiet" href="lab.html">打开 KV cache 实验室 →</a>
+  </div>
+</header>
+<div class="shell shell-narrow" style="padding-bottom:64px" data-term-scope>
+
+<article class="formula-card" id="attention-score">
+  <div class="eyebrow-row"><span class="tag green">Attention</span><span class="kicker">§2.1.1 (1)–(6)</span></div>
+  <h2>缩放点积注意力：权重从哪里来</h2>
+  <div class="formula-tex">$$\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$$</div>
+  <h3>这个公式在做什么</h3><p>让每个 query 按“相关性”从所有 key 对应的 value 里取信息。它是 Transformer 与 MLA 的共同基础。</p>
+  <h3>符号与维度</h3>
+  <table class="symbol-table"><thead><tr><th>符号</th><th>含义</th><th>形状 / 取值</th></tr></thead><tbody><tr><td><span class="mono nowrap">Q</span></td><td>query 矩阵，每行一个 query；形状 $[L_q, d_k]$</td><td>$[L_q,d_k]$</td></tr><tr><td><span class="mono nowrap">K</span></td><td>key 矩阵；形状 $[L_k,d_k]$；与 Q 做点积</td><td>$[L_k,d_k]$</td></tr><tr><td><span class="mono nowrap">V</span></td><td>value 矩阵；形状 $[L_k,d_v]$</td><td>$[L_k,d_v]$</td></tr><tr><td><span class="mono nowrap">d_k</span></td><td>每个 query/key 的维度；缩放因子是 $1/\sqrt{d_k}$</td><td>标量</td></tr><tr><td><span class="mono nowrap">softmax</span></td><td>沿最后一维把分数变成权重（非负、和为 1）</td><td>$[L_q,L_k]$</td></tr></tbody></table>
+  <h3>需要先知道</h3><ul><li>矩阵乘法：$QK^\top$ 的形状是 $[L_q,L_k]$</li><li>softmax：$\operatorname{softmax}(z)_i=e^{z_i}/\sum_j e^{z_j}$</li></ul>
+  <h3>一步一步来</h3><ol><li>第 1 步：对齐维度。$Q$ 的每一行与 $K$ 的每一列做点积，得到 $L_q\times L_k$ 的相似度矩阵。</li><li>第 2 步：除以 $\sqrt{d_k}$。维度越大，点积的量级通常越大；不缩放时 softmax 会非常尖锐，梯度容易变差。</li><li>第 3 步：按行做 softmax。每一行的 $L_k$ 个数现在是一组权重，且行和为 1。</li><li>第 4 步：用权重对 $V$ 加权。输出每个 query 得到 $d_v$ 维向量。</li></ol>
+  <h3>数字代入</h3><p>取一个玩具例子：$q=[1,0]$，两条 key 为 $k_1=[1,0]$、$k_2=[0,1]$，$d_k=1$。点积是 [1,0]；softmax 后约为 [0.731, 0.269]。若 $v_1=[1,0]$、$v_2=[0,2]$，输出就是 $0.731[1,0]+0.269[0,2]=[0.731,0.538]$。</p>
+  <h3>Python 小例子</h3>
+  <pre><code>import numpy as np
+
+def softmax(x):
+    x = x - x.max(axis=-1, keepdims=True)
+    e = np.exp(x)
+    return e / e.sum(axis=-1, keepdims=True)
+
+q = np.array([1., 0.]); K = np.array([[1., 0.], [0., 1.]])
+V = np.array([[1., 0.], [0., 2.]])
+w = softmax((q @ K.T) / np.sqrt(len(q)))
+print(w, w @ V)  # [0.731, 0.269] [0.731, 0.538]</code></pre>
+  <h3>直觉</h3><blockquote>Q 是问题，K 是索引，V 是内容。先把问题与索引比对打分，再按分数读内容。</blockquote>
+  <h3>边界与易错点</h3><p class="small muted">真实模型是多头、逐层、带因果掩码的；这个式子只展示一个头、一次调用。因果掩码会禁止看未来 token。</p>
+  <p class="small">相关术语：<a class="tag green" href="glossary/attention.html">注意力</a><a class="tag green" href="glossary/softmax.html">Softmax 函数</a><a class="tag green" href="glossary/multi-head-attention.html">多头注意力</a></p>
+</article>
+<article class="formula-card" id="kv-cache">
+  <div class="eyebrow-row"><span class="tag green">KV cache</span><span class="kicker">§2.1.1、§2.1.4、Table 1</span></div>
+  <h2>KV cache 的大小：为什么长上下文贵</h2>
+  <div class="formula-tex">$$\begin{aligned}\text{MHA: } &amp; 2n_hd_h l\\ \text{GQA: } &amp; 2n_gd_h l\\ \text{MQA: } &amp; 2d_h l\\ \text{MLA: } &amp; (d_c+d_h^{R})l \approx \tfrac92 d_h l\end{aligned}$$</div>
+  <h3>这个公式在做什么</h3><p>把“每生成一个 token 要存多少 K/V”变成一个可比的数量，解释 GQA/MQA/MLA 到底省了什么。</p>
+  <h3>符号与维度</h3>
+  <table class="symbol-table"><thead><tr><th>符号</th><th>含义</th><th>形状 / 取值</th></tr></thead><tbody><tr><td><span class="mono nowrap">$n_h$</span></td><td>query 注意力头数；DeepSeek-V2 为 128</td><td>标量</td></tr><tr><td><span class="mono nowrap">$d_h$</span></td><td>每个头的维度；V2 为 128</td><td>标量</td></tr><tr><td><span class="mono nowrap">$l$</span></td><td>层数；V2 为 60</td><td>标量</td></tr><tr><td><span class="mono nowrap">$n_g$</span></td><td>GQA 的 KV 分组数</td><td>标量</td></tr><tr><td><span class="mono nowrap">$d_c$</span></td><td>MLA 的 KV 压缩维度；V2 为 512</td><td>标量</td></tr><tr><td><span class="mono nowrap">$d_h^R$</span></td><td>解耦 RoPE 支路每头维度；V2 为 64</td><td>标量</td></tr></tbody></table>
+  <h3>需要先知道</h3><ul><li>一个注意力头每层要缓存 K 与 V 两个 $d_h$ 维向量</li><li>乘法就是重复相加</li><li>1 GB = $10^9$ 字节，1 GiB = $2^{30}$ 字节</li></ul>
+  <h3>一步一步来</h3><ol><li>第 1 步：一个头、一个 token、一层：K 向量 $d_h$ 个数，V 向量 $d_h$ 个数，共 $2d_h$。</li><li>第 2 步：$n_h$ 个头 → $2n_hd_h$；$l$ 层 → $2n_hd_hl$。</li><li>第 3 步：再乘序列长度 $L$、batch $B$ 与存储字节数。128K 时 $L=131072$。</li><li>第 4 步：MLA 不再存每头的完整 K/V，而是存 $c^{KV}$（$d_c$ 维）与解耦 RoPE 的共享 key（$d_h^R$ 维），再乘层数。</li></ol>
+  <h3>数字代入</h3><p>V2 配置：MHA 每层每 token 是 $2×128×128=32768$ 个数；MLA 是 512+64=576 个数。60 层后 MHA 每 token 1,966,080 个数；MLA 34,560 个。128K、batch=1、BF16 的理论 KV cache：MHA 约 515 GB，MLA 约 9.1 GB。93.3% 是论文相对 DeepSeek 67B 报告的降幅，不是这个 MHA 粗算的倍率。</p>
+  <h3>Python 小例子</h3>
+  <pre><code>def per_token_per_layer(kind, heads=128, head_dim=128, groups=8, d_c=512, d_rope=64):
+    if kind == &#x27;mha&#x27;: return 2 * heads * head_dim
+    if kind == &#x27;gqa&#x27;: return 2 * groups * head_dim
+    if kind == &#x27;mqa&#x27;: return 2 * head_dim
+    if kind == &#x27;mla&#x27;: return d_c + d_rope
+
+print(per_token_per_layer(&#x27;mha&#x27;), per_token_per_layer(&#x27;mla&#x27;))
+# 32768 576</code></pre>
+  <h3>直觉</h3><blockquote>KV cache 是“注意力用的草稿纸”。长度翻倍，草稿纸就翻倍；MHA 每层每头都写满，MLA 只写一张低秩摘要卡。</blockquote>
+  <h3>边界与易错点</h3><p class="small muted">这些是理论元素数；不含激活、临时缓冲、内存对齐与框架开销。实际可容下多长上下文取决于硬件与实现。</p>
+  <p class="small">相关术语：<a class="tag green" href="glossary/kv-cache.html">键值缓存</a><a class="tag green" href="glossary/mla.html">多头潜在注意力</a><a class="tag green" href="glossary/gqa.html">分组查询注意力</a><a class="tag green" href="glossary/mqa.html">多查询注意力</a></p>
+</article>
+<article class="formula-card" id="mla-compression">
+  <div class="eyebrow-row"><span class="tag green">MLA</span><span class="kicker">§2.1.2 (9)–(11)，§2.1.3 (14)–(19)</span></div>
+  <h2>MLA：把 K/V 联合压成一个低秩潜在向量</h2>
+  <div class="formula-tex">$$\begin{aligned}\mathbf c_t^{KV}&amp;=W^{DKV}\mathbf h_t\\ \mathbf k_t^C&amp;=W^{UK}\mathbf c_t^{KV}\\ \mathbf v_t^C&amp;=W^{UV}\mathbf c_t^{KV}\end{aligned}$$</div>
+  <h3>这个公式在做什么</h3><p>缓存 $\mathbf c_t^{KV}$ 而不是每个头的完整 K/V；让缓存从 $n_hd_h$ 维降到 $d_c$ 维。</p>
+  <h3>符号与维度</h3>
+  <table class="symbol-table"><thead><tr><th>符号</th><th>含义</th><th>形状 / 取值</th></tr></thead><tbody><tr><td><span class="mono nowrap">$\mathbf h_t$</span></td><td>第 t 个 token 的输入隐藏向量；V2 中 $d=5120$</td><td>$[5120]$</td></tr><tr><td><span class="mono nowrap">$W^{DKV}$</span></td><td>下投影矩阵：把 5120 维压到 512 维</td><td>$[512,5120]$</td></tr><tr><td><span class="mono nowrap">$\mathbf c_t^{KV}$</span></td><td>K/V 共用的压缩潜在向量，是推理时要缓存的</td><td>$[512]$</td></tr><tr><td><span class="mono nowrap">$W^{UK},W^{UV}$</span></td><td>K/V 的上投影矩阵；整组形状为 $[n_hd_h,d_c]$</td><td>$[16384,512]$</td></tr><tr><td><span class="mono nowrap">$\mathbf k_t^C,\mathbf v_t^C$</span></td><td>上投影得到的多头 K/V 表示（在需要时用）</td><td>$[16384]$</td></tr></tbody></table>
+  <h3>需要先知道</h3><ul><li>线性投影：$y=Wx$</li><li>矩阵形状；“低秩”指用更小维度的中间表示</li><li>MLA 还要配合 RoPE 的单独支路</li></ul>
+  <h3>一步一步来</h3><ol><li>第 1 步：把输入做一次下投影：$h_t\to c_t^{KV}$，这一步把缓存维度从 16384（128×128）压到 512。</li><li>第 2 步：K 和 V 共用同一个 c，分别用 $W^{UK},W^{UV}$ 上投影成各头的 Key/Value。</li><li>第 3 步：推理时缓存 c，而不是缓存已经展开的 K/V；需要时用 $W^{UK}$ 和 $W^{UV}$ 计算。</li><li>第 4 步：进一步利用线性性质，把 $W^{UK}$ 吸收进 query 投影、$W^{UV}$ 吸收进输出投影，于是可以不必显式展开完整 K/V。</li><li>第 5 步：位置信息不在主路压缩上做 RoPE，而是增加一条 $d_h^R=64$ 维的小支路（q^R 与共享 k^R）。</li></ol>
+  <h3>数字代入</h3><p>输入 $h_t$ 5120 维 → $c_t^{KV}$ 512 维；$W^{UK}$ 把 512 维变回 128 头 ×128 维 = 16384 维。每层每 token 缓存 512 个主 latent，再加 64 个 RoPE 共享 key，共 576 个。</p>
+  <h3>Python 小例子</h3>
+  <pre><code>import numpy as np
+
+# tiny toy: one token, d=8, two heads x head_dim=2, d_c=2
+d, nh, dh, dc = 8, 2, 2, 2
+h = np.random.randn(d)
+W_DKV = np.random.randn(dc, d)
+c = W_DKV @ h                    # [dc] -- this is what you cache
+W_UK = np.random.randn(nh * dh, dc)
+W_UV = np.random.randn(nh * dh, dc)
+k = W_UK @ c; v = W_UV @ c        # [nh*dh]
+print(c.shape, k.shape, v.shape)  # (2,) (4,) (4,)
+# Then reshape k/v to [nh, dh] for per-head attention.</code></pre>
+  <h3>直觉</h3><blockquote>先写一张小摘要卡（low-rank latent），需要时再用学好的上投影还原；K 和 V 共用这张卡。</blockquote>
+  <h3>边界与易错点</h3><p class="small muted">MLA 不是“无损压缩”，也不是简单把 head 数减少。查询也有一次低秩压缩，但那是为了训练时的激活显存，不减少 KV cache。</p>
+  <p class="small">相关术语：<a class="tag green" href="glossary/mla.html">多头潜在注意力</a><a class="tag green" href="glossary/rope.html">旋转位置编码</a><a class="tag green" href="glossary/kv-cache.html">键值缓存</a></p>
+</article>
+<article class="formula-card" id="decoupled-rope">
+  <div class="eyebrow-row"><span class="tag green">RoPE</span><span class="kicker">§2.1.3</span></div>
+  <h2>解耦 RoPE：位置信息为什么要走另一条路</h2>
+  <div class="formula-tex">$$\operatorname{RoPE}(\mathbf q,m)^{\top}\operatorname{RoPE}(\mathbf k,n)$$</div>
+  <h3>这个公式在做什么</h3><p>保留 RoPE 的相对位置性质，同时不破坏 MLA 的低秩压缩与“吸收”技巧。</p>
+  <h3>符号与维度</h3>
+  <table class="symbol-table"><thead><tr><th>符号</th><th>含义</th><th>形状 / 取值</th></tr></thead><tbody><tr><td><span class="mono nowrap">$m,n$</span></td><td>query 和 key 的位置</td><td>标量</td></tr><tr><td><span class="mono nowrap">$\mathbf q,\mathbf k$</span></td><td>注意力的 query / key</td><td>$d_h$ 的向量</td></tr><tr><td><span class="mono nowrap">$d_h^R$</span></td><td>解耦 RoPE 支路的每头维度；V2 取 64</td><td>标量</td></tr></tbody></table>
+  <h3>需要先知道</h3><ul><li>RoPE 把向量按位置做旋转</li><li>矩阵乘法不满足交换律</li><li>点积可以写为 $q^\top k$</li></ul>
+  <h3>一步一步来</h3><ol><li>第 1 步：标准 RoPE 给每个位置乘不同的旋转矩阵。两个旋转后向量的点积只依赖它们的相对位置。</li><li>第 2 步：MLA 想缓存 $c^{KV}=W^{DKV}h$，并把上投影吸收到 Q/O。位置相关的旋转与这个低秩投影不能直接交换。</li><li>第 3 步：因此把主路保留为“无 RoPE 的压缩向量”，再单独加一条 RoPE 小支路：额外 query $q^R$ 与共享 key $k^R$，每头 $d_h^R=64$ 维。</li><li>第 4 步：最终注意力分数等于主路（压缩向量）与 RoPE 支路的结果相加。</li></ol>
+  <h3>数字代入</h3><p>V2：$d_h=128$ 的头，另有 $d_h^R=64$ 的位置支路；每一层每 token 多缓存 64 个元素。</p>
+  <h3>Python 小例子</h3>
+  <pre><code># 概念性伪代码（一个头；省略多头与缩放）
+# q_c = W_UQ @ c_q                 # content part
+# q_r = rope(W_QR @ h_t, t)        # positional part
+# k_c = W_UK @ c_kv                # content part
+# k_r = rope(W_KR @ h_t, t)        # shared positional key
+# score = (q_c @ k_c.T + q_r @ k_r.T) / sqrt(d_h + d_h_R)</code></pre>
+  <h3>直觉</h3><blockquote>主要内容用低秩摘要表示；位置信息用一条很小、单独的“时钟信号”传。</blockquote>
+  <h3>边界与易错点</h3><p class="small muted">“RoPE 不兼容低秩压缩”是论文给出的设计动机；具体吸收顺序与 reshape 请看原文 Appendix C 和官方代码。</p>
+  <p class="small">相关术语：<a class="tag green" href="glossary/rope.html">旋转位置编码</a><a class="tag green" href="glossary/mla.html">多头潜在注意力</a></p>
+</article>
+<article class="formula-card" id="balance-loss">
+  <div class="eyebrow-row"><span class="tag green">MoE</span><span class="kicker">§2.2.3 (23)–(25)</span></div>
+  <h2>专家级负载均衡损失：别让 router 只宠一个专家</h2>
+  <div class="formula-tex">$$\mathcal L_{\mathrm{ExpBal}}=\alpha_1\sum_{i=1}^{N_r}f_iP_i,\quad f_i=\frac{N_r}{K_rT}\sum_{t=1}^{T}\mathbf 1[\text{token }t\text{ selects expert }i],\quad P_i=\frac1T\sum_{t=1}^{T}s_{i,t}$$</div>
+  <h3>这个公式在做什么</h3><p>避免 router 把大多 token 都送进少数专家（routing collapse），让专家并行能被用满。</p>
+  <h3>符号与维度</h3>
+  <table class="symbol-table"><thead><tr><th>符号</th><th>含义</th><th>形状 / 取值</th></tr></thead><tbody><tr><td><span class="mono nowrap">$N_r$</span></td><td>路由专家数；V2 为 160</td><td>标量</td></tr><tr><td><span class="mono nowrap">$K_r$</span></td><td>每 token 选择的 routed 专家数；V2 为 6</td><td>标量</td></tr><tr><td><span class="mono nowrap">$f_i$</span></td><td>专家 i 收到的 token 比例（乘了 $N_r/K_r$ 的归一化）</td><td>标量</td></tr><tr><td><span class="mono nowrap">$P_i$</span></td><td>专家 i 的平均路由概率（s 为 router 分数）</td><td>标量</td></tr><tr><td><span class="mono nowrap">$\alpha_1$</span></td><td>专家级平衡损失系数（超参数）</td><td>标量</td></tr></tbody></table>
+  <h3>需要先知道</h3><ul><li>softmax/sigmoid 与 top-k</li><li>期望值：平均路由概率</li><li>负载均衡的直觉</li></ul>
+  <h3>一步一步来</h3><ol><li>第 1 步：$f_i$ 统计“实际被选中的比例”。它来自 top-k 的硬选择。</li><li>第 2 步：$P_i$ 统计 router 的软概率平均。若某专家概率高但没被选到，也在推动它。</li><li>第 3 步：两者的乘积 $f_iP_i$ 在“负载高且概率高”时大；$\sum_i$ 则均匀分布时最小。</li><li>第 4 步：把 $\alpha_1\sum_i f_iP_i$ 加到语言模型的 loss 上，训练时会惩罚不均衡。</li></ol>
+  <h3>数字代入</h3><p>若 160 个专家都平均分到 token，则 $f_i=1$，均匀概率 $P_i=1/160$，乘积之和 $=1$。若路由坍塌到 1 个专家，$f$ 几乎是 $160$，$P$ 也很大，损失会显著上升。</p>
+  <h3>Python 小例子</h3>
+  <pre><code># f and P are computed over a batch/sequence. This is the loss term:
+loss_exp_bal = alpha1 * (f * P).sum()
+# DeepSeek-V2 also uses device-level and communication balance losses.</code></pre>
+  <h3>直觉</h3><blockquote>既看“实际来了多少”，也看“router 想给多少”；两边都不均匀就罚。</blockquote>
+  <h3>边界与易错点</h3><p class="small muted">辅助损失可能和主语言模型目标竞争，系数不好调；V3 后来改用“无辅助损失”的偏置均衡。</p>
+  <p class="small">相关术语：<a class="tag green" href="glossary/load-balancing.html">负载均衡</a><a class="tag green" href="glossary/routing.html">路由 / 门控</a><a class="tag green" href="glossary/auxiliary-loss.html">辅助损失</a></p>
+</article>
+</div>
+
+  </main>
+  <footer class="footer">
+    <div class="shell foot-row">
+      <div><strong>DeepSeek Papers</strong> · 独立学习项目，不是 DeepSeek 官方产品。论文原文版权归原作者；本项目的解读为 AI 辅助生成，引用请以 arXiv 原文为准。</div>
+      <div><a href="about.html">关于本项目</a> · <a href="index.html#papers">论文库</a> · Sprint 1 · 2026-12-20</div>
+    </div>
+  </footer>
+</body>
+</html>
