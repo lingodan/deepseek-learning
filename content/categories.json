@@ -1,0 +1,10 @@
+[
+  {"slug":"foundation","name":"基础与预训练","desc":"预训练、缩放规律、通用语言模型"},
+  {"slug":"architecture","name":"架构与稀疏化","desc":"MoE、注意力、残差连接、记忆"},
+  {"slug":"reasoning","name":"推理与强化学习","desc":"RL、推理、蒸馏、验证"},
+  {"slug":"code","name":"代码智能","desc":"代码模型、编程与代码基准"},
+  {"slug":"math","name":"数学与形式化证明","desc":"数学推理、Lean 4、定理证明"},
+  {"slug":"multimodal","name":"多模态与视觉","desc":"视觉语言、OCR、统一理解与生成"},
+  {"slug":"longcontext","name":"长上下文","desc":"稀疏注意力、KV 压缩、百万上下文"},
+  {"slug":"systems","name":"系统与效率","desc":"训练基础设施、推理系统、沙箱"}
+]

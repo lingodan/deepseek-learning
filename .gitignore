@@ -1,0 +1,11 @@
+.cache/
+.venv/
+dist/
+__pycache__/
+*.pyc
+public/pdfs/*.pdf
+public/pdfs/*.json
+site/build/
+.DS_Store
+.local/
+node_modules/

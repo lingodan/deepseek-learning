@@ -1,0 +1,17 @@
+{
+  "name": "deepseek-papers",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DeepSeek Papers — 中文交互式论文精读平台（Sprint 0 + Sprint 1）",
+  "scripts": {
+    "setup": "python3 -m pip install --target .cache/pydeps -r requirements.txt",
+    "build": "python3 scripts/build_site.py",
+    "build:public": "python3 scripts/build_site.py --public",
+    "validate": "python3 scripts/validate_content.py",
+    "test": "python3 -m unittest discover -s tests -v",
+    "serve": "python3 -m http.server 4321 --bind 127.0.0.1 --directory dist",
+    "pdfs": "python3 scripts/download_papers.py --all",
+    "dev": "python3 scripts/build_site.py && python3 -m http.server 4321 --bind 127.0.0.1 --directory dist"
+  },
+  "license": "MIT"
+}

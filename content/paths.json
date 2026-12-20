@@ -1,0 +1,188 @@
+[
+  {
+    "id": "route-a",
+    "tag": "A",
+    "title": "快速理解大模型核心原理",
+    "audience": "想先建立完整直觉的人",
+    "duration": "约 8–10 小时",
+    "goal": "用最少论文串起：预训练 → 稀疏架构 → RL → 长上下文 → 下一代架构。",
+    "items": [
+      {
+        "paper": "deepseek-llm",
+        "focus": "什么是预训练、scaling law、SFT/DPO",
+        "hours": "30 分钟"
+      },
+      {
+        "paper": "deepseek-moe",
+        "focus": "条件计算与 MoE",
+        "hours": "30 分钟"
+      },
+      {
+        "paper": "deepseek-math",
+        "focus": "GRPO：为什么能省掉 value model",
+        "hours": "30 分钟"
+      },
+      {
+        "paper": "deepseek-v2",
+        "focus": "MLA 与 KV cache（首篇完整精读）",
+        "hours": "2–3 小时"
+      },
+      {
+        "paper": "deepseek-v3",
+        "focus": "负载均衡、MTP、FP8 与训练系统",
+        "hours": "1.5 小时"
+      },
+      {
+        "paper": "deepseek-r1",
+        "focus": "RLVR：推理能力从哪里来",
+        "hours": "1.5 小时"
+      },
+      {
+        "paper": "deepseek-v3.2",
+        "focus": "DSA 与可扩展 RL",
+        "hours": "1 小时"
+      },
+      {
+        "paper": "deepseek-v4",
+        "focus": "CSA/HCA、mHC 与 1M 上下文",
+        "hours": "1.5 小时"
+      }
+    ],
+    "checks": [
+      "能用自己的话解释 KV cache 为什么是推理瓶颈",
+      "能说出 GRPO 省掉了什么，以及何时组内优势会变成 0",
+      "能区分 MoE 稀疏与注意力稀疏",
+      "能解释 R1-Zero 的奖励从哪来"
+    ],
+    "prereq": "读得懂矩阵形状、softmax 和梯度下降的大意即可；不要求先学完机器学习课程。建议先看首页的 10 分钟地图。"
+  },
+  {
+    "id": "route-b",
+    "tag": "B",
+    "title": "系统掌握 DeepSeek 技术演进",
+    "audience": "愿意按时间线读、建立全景的人",
+    "duration": "约 18–24 小时",
+    "goal": "沿着 2024→2026 的主线，理解每个阶段在解决什么问题。",
+    "items": [
+      {
+        "paper": "deepseek-llm",
+        "focus": "起点：缩放与预训练",
+        "hours": "30 分钟"
+      },
+      {
+        "paper": "deepseek-moe",
+        "focus": "MoE 原语",
+        "hours": "30 分钟"
+      },
+      {
+        "paper": "deepseek-coder",
+        "focus": "代码线起点",
+        "hours": "20 分钟"
+      },
+      {
+        "paper": "deepseek-math",
+        "focus": "GRPO 原语",
+        "hours": "40 分钟"
+      },
+      {
+        "paper": "deepseek-v2",
+        "focus": "MLA + MoE 规模化",
+        "hours": "2–3 小时"
+      },
+      {
+        "paper": "deepseek-v3",
+        "focus": "V3 全栈配方",
+        "hours": "2 小时"
+      },
+      {
+        "paper": "deepseek-r1",
+        "focus": "推理 RL 范式",
+        "hours": "1.5 小时"
+      },
+      {
+        "paper": "nsa",
+        "focus": "稀疏注意力研究线",
+        "hours": "40 分钟"
+      },
+      {
+        "paper": "deepseek-v3.2",
+        "focus": "DSA、scaled RL、agent",
+        "hours": "1 小时"
+      },
+      {
+        "paper": "mhc",
+        "focus": "残差拓扑新思路",
+        "hours": "40 分钟"
+      },
+      {
+        "paper": "engram",
+        "focus": "条件记忆新稀疏轴",
+        "hours": "40 分钟"
+      },
+      {
+        "paper": "deepseek-v4",
+        "focus": "V4 代际跃迁",
+        "hours": "2 小时"
+      },
+      {
+        "paper": "deepseek-v4.1-flash",
+        "focus": "KV cache 压缩的极限",
+        "hours": "40 分钟"
+      }
+    ],
+    "checks": [
+      "能画出 DeepSeekMoE → V2 → V3 → V4 的架构继承线",
+      "能区分 GRPO 的出处和 R1 的贡献",
+      "能指出 mHC 被哪代模型采用、Engram 被哪代采用",
+      "能说出 V4 为什么不是 R2"
+    ],
+    "prereq": "同上。跟到 V3 时需要了解 attention、MoE、RL 的基本词，遇到再查术语词典即可。"
+  },
+  {
+    "id": "route-c",
+    "tag": "C",
+    "title": "从软件工程师视角理解底层实现",
+    "audience": "想看懂实现、算显存、做实验的人",
+    "duration": "约 6–8 小时",
+    "goal": "从代码和数字出发：KV cache、TLB 级联、并行、内存、推理成本。",
+    "items": [
+      {
+        "paper": "deepseek-v2",
+        "focus": "MLA 的 KV cache 形状、RoPE 解耦、KV cache 计算",
+        "hours": "1.5–2 小时"
+      },
+      {
+        "paper": "deepseek-v3",
+        "focus": "aux-loss-free、MTP、FP8、DualPipe（先懂设计动机）",
+        "hours": "1.5 小时"
+      },
+      {
+        "paper": "nsa",
+        "focus": "稀疏注意力的选择与 kernel 思路",
+        "hours": "40 分钟"
+      },
+      {
+        "paper": "deepseek-v3.2",
+        "focus": "DSA 的 lightning indexer 与 top-k",
+        "hours": "45 分钟"
+      },
+      {
+        "paper": "deepseek-v4.1-flash",
+        "focus": "CED、CSA2、FP4 KV cache 的工程取舍",
+        "hours": "40 分钟"
+      },
+      {
+        "paper": "dsec",
+        "focus": "agentic RL 的沙箱与大系统",
+        "hours": "30 分钟"
+      }
+    ],
+    "checks": [
+      "能计算一份 KV cache 大约占多少 GB",
+      "能解释 MLA 为什么能少缓存、少多少",
+      "能解释 FP8 为什么不能“全模型都用”",
+      "能画出一次 decode 中 KV cache 的使用流程"
+    ],
+    "prereq": "能读 Python，知道 attention 与矩阵乘法；不懂也可以先补前两周。"
+  }
+]

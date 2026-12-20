@@ -1,0 +1,923 @@
+[
+  {
+    "slug": "deepseek-llm",
+    "short": "DeepSeek LLM",
+    "title": "DeepSeek LLM: Scaling Open-Source Language Models with Longtermism",
+    "zh": "DeepSeek LLM：以长期主义扩展开源语言模型",
+    "date": "2024-01-05",
+    "authors": "DeepSeek-AI",
+    "arxiv": "2401.02954",
+    "cats": [
+      "foundation"
+    ],
+    "difficulty": 2,
+    "minutes": 30,
+    "prereq": [
+      "transformer",
+      "scaling-law"
+    ],
+    "prior": [],
+    "next": [
+      "deepseek-moe",
+      "deepseek-v2"
+    ],
+    "tags": [
+      "scaling law",
+      "SFT",
+      "DPO",
+      "2T tokens"
+    ],
+    "one": "用自己拟合的缩放规律，训练 2T token 的 7B/67B 双语稠密模型，并走通 SFT → DPO。",
+    "contrib": "重新拟合模型/数据的 scaling law；发布 7B、67B 开源模型，并给出数据、预训练、对齐的完整配方。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2401.02954",
+    "pdfUrl": "https://arxiv.org/pdf/2401.02954",
+    "versionNote": "arXiv:2401.02954v1 · 2024-01-05",
+    "codeUrl": "https://github.com/deepseek-ai/DeepSeek-LLM"
+  },
+  {
+    "slug": "deepseek-moe",
+    "short": "DeepSeekMoE",
+    "title": "DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models",
+    "zh": "DeepSeekMoE：迈向混合专家语言模型的极致专家专业化",
+    "date": "2024-01-11",
+    "authors": "Damai Dai 等（DeepSeek-AI）",
+    "arxiv": "2401.06066",
+    "cats": [
+      "architecture"
+    ],
+    "difficulty": 3,
+    "minutes": 35,
+    "prereq": [
+      "transformer",
+      "moe"
+    ],
+    "prior": [],
+    "next": [
+      "deepseek-v2",
+      "deepseek-v3"
+    ],
+    "tags": [
+      "MoE",
+      "fine-grained experts",
+      "shared experts"
+    ],
+    "one": "把专家切得更细、再隔离几个共享专家：让稀疏模型既省算力，又能学到更专精的知识。",
+    "contrib": "提出细粒度专家切分与共享专家隔离，在 2B/16B/145B 规模验证；V2/V3 的 MoE 基础。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2401.06066",
+    "pdfUrl": "https://arxiv.org/pdf/2401.06066",
+    "versionNote": "arXiv:2401.06066v1 · 2024-01-11",
+    "codeUrl": "https://github.com/deepseek-ai/DeepSeek-MoE"
+  },
+  {
+    "slug": "deepseek-coder",
+    "short": "DeepSeek-Coder",
+    "title": "DeepSeek-Coder: When the Large Language Model Meets Programming — The Rise of Code Intelligence",
+    "zh": "DeepSeek-Coder：当大语言模型遇见编程",
+    "date": "2024-01-25",
+    "authors": "Daya Guo 等（DeepSeek-AI）",
+    "arxiv": "2401.14196",
+    "cats": [
+      "code"
+    ],
+    "difficulty": 2,
+    "minutes": 25,
+    "prereq": [
+      "transformer"
+    ],
+    "prior": [],
+    "next": [
+      "deepseek-coder-v2",
+      "deepseek-math"
+    ],
+    "tags": [
+      "code",
+      "FIM",
+      "repo-level"
+    ],
+    "one": "从零训练 1.3B–33B 的代码模型：项目级语料、16K 填空训练，开源代码模型开始追上闭源。",
+    "contrib": "2T token 代码语料；项目级上下文与 fill-in-the-blank 训练；1.3B–33B 全系列开源。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2401.14196",
+    "pdfUrl": "https://arxiv.org/pdf/2401.14196",
+    "versionNote": "arXiv:2401.14196v2 · 2024-01-26",
+    "codeUrl": "https://github.com/deepseek-ai/DeepSeek-Coder"
+  },
+  {
+    "slug": "deepseek-math",
+    "short": "DeepSeekMath",
+    "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+    "zh": "DeepSeekMath：突破开源模型数学推理的极限",
+    "date": "2024-02-05",
+    "authors": "Zhihong Shao 等（DeepSeek-AI）",
+    "arxiv": "2402.03300",
+    "cats": [
+      "reasoning",
+      "math"
+    ],
+    "difficulty": 3,
+    "minutes": 45,
+    "prereq": [
+      "ppo",
+      "grpo"
+    ],
+    "prior": [
+      "deepseek-coder"
+    ],
+    "next": [
+      "deepseek-r1",
+      "deepseek-prover"
+    ],
+    "tags": [
+      "GRPO",
+      "math",
+      "RL"
+    ],
+    "one": "用 120B 数学 token 继续预训练，并提出 GRPO：用组内相对分数作基线，省掉昂贵的 value model。",
+    "contrib": "DeepSeekMath 7B 在 MATH 达 51.7%；提出 GRPO，成为后来 R1 的 RL 算法基础。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2402.03300",
+    "pdfUrl": "https://arxiv.org/pdf/2402.03300",
+    "versionNote": "arXiv:2402.03300v3 · 2024-04-27",
+    "codeUrl": "https://github.com/deepseek-ai/DeepSeek-Math"
+  },
+  {
+    "slug": "deepseek-vl",
+    "short": "DeepSeek-VL",
+    "title": "DeepSeek-VL: Towards Real-World Vision-Language Understanding",
+    "zh": "DeepSeek-VL：面向真实世界的视觉语言理解",
+    "date": "2024-03-08",
+    "authors": "Haoyu Lu 等（DeepSeek-AI）",
+    "arxiv": "2403.05525",
+    "cats": [
+      "multimodal"
+    ],
+    "difficulty": 2,
+    "minutes": 25,
+    "prereq": [
+      "transformer"
+    ],
+    "prior": [],
+    "next": [
+      "deepseek-vl2",
+      "janus"
+    ],
+    "tags": [
+      "vision-language",
+      "hybrid encoder"
+    ],
+    "one": "面向网页、PDF、OCR、图表等真实场景的开源视觉语言模型，1.3B / 7B 两个规模。",
+    "contrib": "混合视觉编码器；从预训练开始联合语言与视觉，配套真实场景数据与指令数据。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2403.05525",
+    "pdfUrl": "https://arxiv.org/pdf/2403.05525",
+    "versionNote": "arXiv:2403.05525v2 · 2024-03-11",
+    "codeUrl": "https://github.com/deepseek-ai/DeepSeek-VL"
+  },
+  {
+    "slug": "deepseek-v2",
+    "short": "DeepSeek-V2",
+    "title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",
+    "zh": "DeepSeek-V2：强、省、快的混合专家语言模型",
+    "date": "2024-05-07",
+    "authors": "DeepSeek-AI",
+    "arxiv": "2405.04434",
+    "cats": [
+      "architecture",
+      "longcontext"
+    ],
+    "difficulty": 3,
+    "minutes": 90,
+    "prereq": [
+      "attention",
+      "kv-cache",
+      "moe"
+    ],
+    "prior": [
+      "deepseek-moe",
+      "deepseek-llm"
+    ],
+    "next": [
+      "deepseek-v3",
+      "deepseek-coder-v2",
+      "deepseek-vl2"
+    ],
+    "tags": [
+      "MLA",
+      "DeepSeekMoE",
+      "KV cache",
+      "128K"
+    ],
+    "one": "236B 总参数只激活 21B：MLA 把 KV cache 压掉 93.3%，DeepSeekMoE 让训练与推理更省。",
+    "contrib": "提出 MLA（多头潜在注意力）与 DeepSeekMoE 的规模化组合；128K 上下文；相对 DeepSeek 67B，KV cache −93.3%、吞吐 5.76×、训练成本 −42.5%。",
+    "status": "sample",
+    "absUrl": "https://arxiv.org/abs/2405.04434",
+    "pdfUrl": "https://arxiv.org/pdf/2405.04434",
+    "versionNote": "arXiv:2405.04434v5 · 2024-06-19",
+    "codeUrl": "https://github.com/deepseek-ai/DeepSeek-V2"
+  },
+  {
+    "slug": "deepseek-prover",
+    "short": "DeepSeek-Prover",
+    "title": "DeepSeek-Prover: Advancing Theorem Proving in LLMs through Large-Scale Synthetic Data",
+    "zh": "DeepSeek-Prover：用大规模合成数据推进定理证明",
+    "date": "2024-05-23",
+    "authors": "Huajian Xin 等（DeepSeek-AI）",
+    "arxiv": "2405.14333",
+    "cats": [
+      "math"
+    ],
+    "difficulty": 3,
+    "minutes": 30,
+    "prereq": [
+      "transformer"
+    ],
+    "prior": [
+      "deepseek-math"
+    ],
+    "next": [
+      "deepseek-prover-v1.5"
+    ],
+    "tags": [
+      "Lean 4",
+      "theorem proving",
+      "synthetic data"
+    ],
+    "one": "自动合成 800 万条 Lean 4 证明数据，微调 DeepSeekMath 7B 做形式化定理证明。",
+    "contrib": "合成 8M 条 Lean 4 陈述/证明；miniF2F 累计通过率 52%，FIMO 解出 5/148。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2405.14333",
+    "pdfUrl": "https://arxiv.org/pdf/2405.14333",
+    "versionNote": "arXiv:2405.14333v1 · 2024-05-23",
+    "codeUrl": null
+  },
+  {
+    "slug": "deepseek-coder-v2",
+    "short": "DeepSeek-Coder-V2",
+    "title": "DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence",
+    "zh": "DeepSeek-Coder-V2：打破代码智能领域的闭源壁垒",
+    "date": "2024-06-17",
+    "authors": "DeepSeek-AI",
+    "arxiv": "2406.11931",
+    "cats": [
+      "code",
+      "architecture"
+    ],
+    "difficulty": 3,
+    "minutes": 35,
+    "prereq": [
+      "moe",
+      "attention"
+    ],
+    "prior": [
+      "deepseek-v2",
+      "deepseek-coder"
+    ],
+    "next": [
+      "deepseek-v3"
+    ],
+    "tags": [
+      "MoE",
+      "code",
+      "128K"
+    ],
+    "one": "从 V2 中间 checkpoint 继续预训练 6T token，把代码能力扩展到 338 种语言与 128K 上下文。",
+    "contrib": "继续预训练 V2 得到 MoE 代码模型；语言 86→338，上下文 16K→128K；代码与数学能力显著提升。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2406.11931",
+    "pdfUrl": "https://arxiv.org/pdf/2406.11931",
+    "versionNote": "arXiv:2406.11931v1 · 2024-06-17",
+    "codeUrl": "https://github.com/deepseek-ai/DeepSeek-Coder-V2"
+  },
+  {
+    "slug": "deepseek-prover-v1.5",
+    "short": "DeepSeek-Prover-V1.5",
+    "title": "DeepSeek-Prover-V1.5: Harnessing Proof Assistant Feedback for Reinforcement Learning and Monte-Carlo Tree Search",
+    "zh": "DeepSeek-Prover-V1.5：利用证明助手反馈做强化学习与树搜索",
+    "date": "2024-08-15",
+    "authors": "Huajian Xin 等（DeepSeek-AI）",
+    "arxiv": "2408.08152",
+    "cats": [
+      "math",
+      "reasoning"
+    ],
+    "difficulty": 4,
+    "minutes": 45,
+    "prereq": [
+      "grpo",
+      "rlvr"
+    ],
+    "prior": [
+      "deepseek-prover",
+      "deepseek-math"
+    ],
+    "next": [
+      "deepseek-prover-v2"
+    ],
+    "tags": [
+      "Lean 4",
+      "RLPAF",
+      "RMaxTS"
+    ],
+    "one": "让证明助手当裁判：用 proof assistant 的反馈做 RL，再用带内在奖励的树搜索找证明。",
+    "contrib": "提出 RLPAF 与 RMaxTS；miniF2F 63.5%、ProofNet 25.3%。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2408.08152",
+    "pdfUrl": "https://arxiv.org/pdf/2408.08152",
+    "versionNote": "arXiv:2408.08152v1 · 2024-08-15",
+    "codeUrl": "https://github.com/deepseek-ai/DeepSeek-Prover-V1.5"
+  },
+  {
+    "slug": "janus",
+    "short": "Janus",
+    "title": "Janus: Decoupling Visual Encoding for Unified Multimodal Understanding and Generation",
+    "zh": "Janus：解耦视觉编码的统一多模态理解与生成",
+    "date": "2024-10-17",
+    "authors": "Chengyue Wu 等（DeepSeek-AI）",
+    "arxiv": "2410.13848",
+    "cats": [
+      "multimodal"
+    ],
+    "difficulty": 3,
+    "minutes": 30,
+    "prereq": [
+      "transformer"
+    ],
+    "prior": [
+      "deepseek-vl"
+    ],
+    "next": [
+      "janus-pro"
+    ],
+    "tags": [
+      "unified model",
+      "generation",
+      "understanding"
+    ],
+    "one": "理解要语义、生成要细节：Janus 解耦两套视觉编码，但共用一个 Transformer 做理解与生成。",
+    "contrib": "指出统一多模态模型的视觉编码冲突；用双路径编码 + 单一 Transformer 统一理解与生成。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2410.13848",
+    "pdfUrl": "https://arxiv.org/pdf/2410.13848",
+    "versionNote": "arXiv:2410.13848v1 · 2024-10-17",
+    "codeUrl": "https://github.com/deepseek-ai/Janus"
+  },
+  {
+    "slug": "deepseek-vl2",
+    "short": "DeepSeek-VL2",
+    "title": "DeepSeek-VL2: Mixture-of-Experts Vision-Language Models for Advanced Multimodal Understanding",
+    "zh": "DeepSeek-VL2：面向高级多模态理解的混合专家视觉语言模型",
+    "date": "2024-12-13",
+    "authors": "Zhiyu Wu 等（DeepSeek-AI）",
+    "arxiv": "2412.10302",
+    "cats": [
+      "multimodal",
+      "architecture"
+    ],
+    "difficulty": 3,
+    "minutes": 30,
+    "prereq": [
+      "attention",
+      "moe",
+      "mla"
+    ],
+    "prior": [
+      "deepseek-vl",
+      "deepseek-v2",
+      "deepseek-moe"
+    ],
+    "next": [],
+    "tags": [
+      "MoE",
+      "MLA",
+      "dynamic tiling"
+    ],
+    "one": "把 DeepSeekMoE 与 MLA 装进视觉语言模型，配合动态切图处理高分辨率输入。",
+    "contrib": "Ve 系列 1.0B/2.8B/4.5B 激活参数；动态 tiling 视觉编码；VQA、OCR、表格、图表与 grounding。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2412.10302",
+    "pdfUrl": "https://arxiv.org/pdf/2412.10302",
+    "versionNote": "arXiv:2412.10302v1 · 2024-12-13",
+    "codeUrl": "https://github.com/deepseek-ai/DeepSeek-VL2"
+  },
+  {
+    "slug": "deepseek-v3",
+    "short": "DeepSeek-V3",
+    "title": "DeepSeek-V3 Technical Report",
+    "zh": "DeepSeek-V3 技术报告",
+    "date": "2024-12-27",
+    "authors": "DeepSeek-AI",
+    "arxiv": "2412.19437",
+    "cats": [
+      "architecture",
+      "foundation"
+    ],
+    "difficulty": 4,
+    "minutes": 150,
+    "prereq": [
+      "moe",
+      "mla",
+      "fp8",
+      "mtp"
+    ],
+    "prior": [
+      "deepseek-v2",
+      "deepseek-moe",
+      "deepseek-math"
+    ],
+    "next": [
+      "deepseek-r1",
+      "deepseek-v3.2"
+    ],
+    "tags": [
+      "MoE",
+      "MTP",
+      "FP8",
+      "auxiliary-loss-free"
+    ],
+    "one": "671B 总参数、37B 激活：把 MLA、MoE、MTP、FP8 和系统优化装在一起，用 2.788M H800 GPU 小时训完。",
+    "contrib": "无辅助损失负载均衡、MTP、FP8 混合精度训练；14.8T tokens；671B/37B；完整训练 2.788M H800 GPU 小时。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2412.19437",
+    "pdfUrl": "https://arxiv.org/pdf/2412.19437",
+    "versionNote": "arXiv:2412.19437v2 · 2025-02-18",
+    "codeUrl": "https://github.com/deepseek-ai/DeepSeek-V3"
+  },
+  {
+    "slug": "deepseek-r1",
+    "short": "DeepSeek-R1",
+    "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+    "zh": "DeepSeek-R1：通过强化学习激励大模型的推理能力",
+    "date": "2025-01-22",
+    "authors": "DeepSeek-AI",
+    "arxiv": "2501.12948",
+    "cats": [
+      "reasoning"
+    ],
+    "difficulty": 3,
+    "minutes": 100,
+    "prereq": [
+      "grpo",
+      "rlvr",
+      "sft",
+      "distillation"
+    ],
+    "prior": [
+      "deepseek-v3",
+      "deepseek-math"
+    ],
+    "next": [
+      "deepseek-v3.2",
+      "deepseek-math-v2"
+    ],
+    "tags": [
+      "RLVR",
+      "R1-Zero",
+      "distillation"
+    ],
+    "one": "不靠人工写推理链：只给答案正确性和格式奖励，RL 让 R1-Zero 自己出现反思、验证与更长的推理。",
+    "contrib": "R1-Zero 从 V3-Base 仅用 RL 训练；R1 加入 cold start、拒绝采样、SFT 与第二阶段 RL；把推理蒸馏到小模型。Nature 645:633–638 (2025)。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2501.12948",
+    "pdfUrl": "https://arxiv.org/pdf/2501.12948",
+    "versionNote": "arXiv:2501.12948v2 · 2026-01-04；Nature 2025-09-17 在线",
+    "codeUrl": "https://github.com/deepseek-ai/DeepSeek-R1"
+  },
+  {
+    "slug": "janus-pro",
+    "short": "Janus-Pro",
+    "title": "Janus-Pro: Unified Multimodal Understanding and Generation with Data and Model Scaling",
+    "zh": "Janus-Pro：通过数据与模型规模扩展的统一多模态理解与生成",
+    "date": "2025-01-29",
+    "authors": "Xiaokang Chen 等（DeepSeek-AI）",
+    "arxiv": "2501.17811",
+    "cats": [
+      "multimodal"
+    ],
+    "difficulty": 3,
+    "minutes": 20,
+    "prereq": [
+      "attention"
+    ],
+    "prior": [
+      "janus"
+    ],
+    "next": [],
+    "tags": [
+      "unified model",
+      "text-to-image"
+    ],
+    "one": "Janus 的规模扩展版：优化训练策略、扩数据、放大模型，提升理解、文生图与稳定性。",
+    "contrib": "Janus 的训练与规模升级；显著改善多模态理解与文生图指令跟随。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2501.17811",
+    "pdfUrl": "https://arxiv.org/pdf/2501.17811",
+    "versionNote": "arXiv:2501.17811v1 · 2025-01-29",
+    "codeUrl": "https://github.com/deepseek-ai/Janus"
+  },
+  {
+    "slug": "nsa",
+    "short": "Native Sparse Attention",
+    "title": "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention",
+    "zh": "原生稀疏注意力：硬件对齐且可原生训练的稀疏注意力",
+    "date": "2025-02-16",
+    "authors": "Jingyang Yuan 等（DeepSeek-AI）",
+    "arxiv": "2502.11089",
+    "cats": [
+      "longcontext",
+      "architecture"
+    ],
+    "difficulty": 4,
+    "minutes": 60,
+    "prereq": [
+      "attention",
+      "context-window",
+      "sparse-attention"
+    ],
+    "prior": [],
+    "next": [
+      "deepseek-v3.2"
+    ],
+    "tags": [
+      "sparse attention",
+      "compression",
+      "selection"
+    ],
+    "one": "把注意力拆成压缩、筛选和滑窗三路，并让稀疏从头参与训练：不是推理时外挂，而是原生可训练。",
+    "contrib": "NSA：粗粒度 token 压缩 + 细粒度 token 选择 + 滑动窗口，硬件对齐 kernel；64K 解码最高 11.6× 加速。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2502.11089",
+    "pdfUrl": "https://arxiv.org/pdf/2502.11089",
+    "versionNote": "arXiv:2502.11089v2 · 2025-02-27",
+    "codeUrl": null
+  },
+  {
+    "slug": "deepseek-prover-v2",
+    "short": "DeepSeek-Prover-V2",
+    "title": "DeepSeek-Prover-V2: Advancing Formal Mathematical Reasoning via Reinforcement Learning for Subgoal Decomposition",
+    "zh": "DeepSeek-Prover-V2：以子目标分解强化学习推进形式化数学推理",
+    "date": "2025-04-30",
+    "authors": "Z. Z. Ren 等（DeepSeek-AI）",
+    "arxiv": "2504.21801",
+    "cats": [
+      "math",
+      "reasoning"
+    ],
+    "difficulty": 4,
+    "minutes": 45,
+    "prereq": [
+      "grpo",
+      "rlvr"
+    ],
+    "prior": [
+      "deepseek-v3",
+      "deepseek-prover-v1.5"
+    ],
+    "next": [
+      "deepseek-math-v2"
+    ],
+    "tags": [
+      "Lean 4",
+      "subgoal",
+      "RL"
+    ],
+    "one": "让 V3 把难题拆成子目标、合成 cold start，再用 RL 训练 Lean 4 证明器。",
+    "contrib": "子目标分解 + RL；Prover-V2-671B 在 miniF2F 达 88.9%，PutnamBench 49/658。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2504.21801",
+    "pdfUrl": "https://arxiv.org/pdf/2504.21801",
+    "versionNote": "arXiv:2504.21801v2 · 2025-07-18",
+    "codeUrl": "https://github.com/deepseek-ai/DeepSeek-Prover-V2"
+  },
+  {
+    "slug": "deepseek-ocr",
+    "short": "DeepSeek-OCR",
+    "title": "DeepSeek-OCR: Contexts Optical Compression",
+    "zh": "DeepSeek-OCR：上下文的光学压缩",
+    "date": "2025-10-21",
+    "authors": "Haoran Wei 等（DeepSeek-AI）",
+    "arxiv": "2510.18234",
+    "cats": [
+      "multimodal",
+      "longcontext"
+    ],
+    "difficulty": 3,
+    "minutes": 35,
+    "prereq": [
+      "transformer"
+    ],
+    "prior": [
+      "deepseek-vl"
+    ],
+    "next": [
+      "deepseek-ocr2"
+    ],
+    "tags": [
+      "OCR",
+      "optical compression",
+      "vision tokens"
+    ],
+    "one": "把文本画成 2D 图像再用视觉 token 读：当压缩比 <10× 时，OCR 精度约 97%。",
+    "contrib": "DeepEncoder + 3B MoE 解码器；10× 内约 97% OCR 精度，20× 约 60%；探索用视觉模态压缩长上下文。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2510.18234",
+    "pdfUrl": "https://arxiv.org/pdf/2510.18234",
+    "versionNote": "arXiv:2510.18234v1 · 2025-10-21",
+    "codeUrl": "https://github.com/deepseek-ai/DeepSeek-OCR"
+  },
+  {
+    "slug": "deepseek-math-v2",
+    "short": "DeepSeekMath-V2",
+    "title": "DeepSeekMath-V2: Towards Self-Verifiable Mathematical Reasoning",
+    "zh": "DeepSeekMath-V2：迈向可自我验证的数学推理",
+    "date": "2025-11-27",
+    "authors": "Zhihong Shao 等（DeepSeek-AI）",
+    "arxiv": "2511.22570",
+    "cats": [
+      "math",
+      "reasoning"
+    ],
+    "difficulty": 4,
+    "minutes": 60,
+    "prereq": [
+      "grpo",
+      "rlvr",
+      "test-time-compute"
+    ],
+    "prior": [
+      "deepseek-v3.2",
+      "deepseek-math",
+      "deepseek-prover-v2"
+    ],
+    "next": [],
+    "tags": [
+      "self-verification",
+      "verifier",
+      "theorem proving"
+    ],
+    "one": "不只奖励最终答案：训练一个能挑错的 verifier 当奖励，让生成器学会检查并修正自己的证明。",
+    "contrib": "用 verifier 作 reward，扩大验证计算来自动标注难验证的证明；自报 IMO 2025/CMO 2024 金牌级、Putnam 2024 118/120。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2511.22570",
+    "pdfUrl": "https://arxiv.org/pdf/2511.22570",
+    "versionNote": "arXiv:2511.22570v1 · 2025-11-27",
+    "codeUrl": "https://github.com/deepseek-ai/DeepSeek-Math-V2"
+  },
+  {
+    "slug": "deepseek-v3.2",
+    "short": "DeepSeek-V3.2",
+    "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models",
+    "zh": "DeepSeek-V3.2：推动开源大语言模型的前沿",
+    "date": "2025-12-02",
+    "authors": "DeepSeek-AI",
+    "arxiv": "2512.02556",
+    "cats": [
+      "longcontext",
+      "reasoning"
+    ],
+    "difficulty": 4,
+    "minutes": 90,
+    "prereq": [
+      "grpo",
+      "sparse-attention",
+      "context-window"
+    ],
+    "prior": [
+      "deepseek-v3",
+      "nsa"
+    ],
+    "next": [
+      "deepseek-math-v2",
+      "deepseek-v4"
+    ],
+    "tags": [
+      "DSA",
+      "scaled GRPO",
+      "agentic tasks"
+    ],
+    "one": "用 DSA 把核心注意力从 O(L²) 降到 O(Lk)，同时把 RL 后训练、工具使用和 agent 任务规模做大。",
+    "contrib": "DeepSeek Sparse Attention；可扩展 RL 框架与 agentic task synthesis；V3.2-Speciale 自报 IMO/IOI 2025 金牌级。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2512.02556",
+    "pdfUrl": "https://arxiv.org/pdf/2512.02556",
+    "versionNote": "arXiv:2512.02556v1 · 2025-12-02",
+    "codeUrl": "https://github.com/deepseek-ai/DeepSeek-V3.2-Exp"
+  },
+  {
+    "slug": "mhc",
+    "short": "mHC",
+    "title": "mHC: Manifold-Constrained Hyper-Connections",
+    "zh": "mHC：流形约束的超连接",
+    "date": "2025-12-31",
+    "authors": "Zhenda Xie 等（DeepSeek-AI）",
+    "arxiv": "2512.24880",
+    "cats": [
+      "architecture"
+    ],
+    "difficulty": 4,
+    "minutes": 50,
+    "prereq": [
+      "residual-connection",
+      "transformer"
+    ],
+    "prior": [],
+    "next": [
+      "deepseek-v4"
+    ],
+    "tags": [
+      "Hyper-Connections",
+      "residual",
+      "Sinkhorn"
+    ],
+    "one": "给残差连接加几何约束：把映射限制为双随机矩阵，恢复恒等性质，让更宽、更复杂的残差流也训得稳。",
+    "contrib": "把 HC 的残差映射用 Sinkhorn-Knopp 投影到双随机矩阵流形；27B 实验；V4 采用。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2512.24880",
+    "pdfUrl": "https://arxiv.org/pdf/2512.24880",
+    "versionNote": "arXiv:2512.24880v2 · 2026-01-05",
+    "codeUrl": null
+  },
+  {
+    "slug": "engram",
+    "short": "Engram",
+    "title": "Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models",
+    "zh": "条件记忆：以可扩展查找开辟大语言模型的新稀疏性维度",
+    "date": "2026-01-12",
+    "authors": "Xin Cheng 等（DeepSeek-AI）",
+    "arxiv": "2601.07372",
+    "cats": [
+      "architecture"
+    ],
+    "difficulty": 4,
+    "minutes": 50,
+    "prereq": [
+      "moe",
+      "embedding"
+    ],
+    "prior": [
+      "deepseek-moe"
+    ],
+    "next": [
+      "deepseek-v4.1-flash"
+    ],
+    "tags": [
+      "Engram",
+      "conditional memory",
+      "N-gram"
+    ],
+    "one": "MoE 是“选谁来算”，Engram 是“直接查记忆”：用哈希 N-gram 以 O(1) 查可训练表。",
+    "contrib": "提出条件记忆与 Engram 模块；MoE/记忆分配的 U 形 scaling law；27B 在等参数、等 FLOPs 下优于 MoE 基线。V4.1-Flash 才采用的。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2601.07372",
+    "pdfUrl": "https://arxiv.org/pdf/2601.07372",
+    "versionNote": "arXiv:2601.07372v2 · 2026-07-12",
+    "codeUrl": "https://github.com/deepseek-ai/Engram"
+  },
+  {
+    "slug": "deepseek-ocr2",
+    "short": "DeepSeek-OCR 2",
+    "title": "DeepSeek-OCR 2: Visual Causal Flow",
+    "zh": "DeepSeek-OCR 2：视觉因果流",
+    "date": "2026-01-28",
+    "authors": "Haoran Wei 等（DeepSeek-AI）",
+    "arxiv": "2601.20552",
+    "cats": [
+      "multimodal"
+    ],
+    "difficulty": 3,
+    "minutes": 30,
+    "prereq": [
+      "attention",
+      "transformer"
+    ],
+    "prior": [
+      "deepseek-ocr"
+    ],
+    "next": [],
+    "tags": [
+      "visual causal flow",
+      "DeepEncoder V2"
+    ],
+    "one": "不再按固定的从上到下、从左到右读图：让编码器按图像语义动态重排视觉 token。",
+    "contrib": "DeepEncoder V2 做语义驱动的视觉 token 重排，探索两段 1D 因果结构处理 2D 图像。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2601.20552",
+    "pdfUrl": "https://arxiv.org/pdf/2601.20552",
+    "versionNote": "arXiv:2601.20552v1 · 2026-01-28",
+    "codeUrl": "https://github.com/deepseek-ai/DeepSeek-OCR-2"
+  },
+  {
+    "slug": "deepseek-v4",
+    "short": "DeepSeek-V4",
+    "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence",
+    "zh": "DeepSeek-V4：迈向高效的百万 token 上下文智能",
+    "date": "2026-04-24",
+    "authors": "DeepSeek-AI",
+    "arxiv": "2606.19348",
+    "cats": [
+      "architecture",
+      "longcontext"
+    ],
+    "difficulty": 5,
+    "minutes": 180,
+    "prereq": [
+      "moe",
+      "mtp",
+      "mhc",
+      "sparse-attention",
+      "context-window"
+    ],
+    "prior": [
+      "deepseek-v3",
+      "deepseek-v3.2",
+      "nsa",
+      "mhc"
+    ],
+    "next": [
+      "deepseek-v4.1-flash"
+    ],
+    "tags": [
+      "CSA",
+      "HCA",
+      "mHC",
+      "Muon",
+      "1M context"
+    ],
+    "one": "V4-Pro 1.6T/49B 与 V4-Flash 284B/13B，均支持 1M 上下文：用 CSA/HCA、mHC、Muon 把长上下文成本压低。",
+    "contrib": "CSA+HCA 混合注意力、mHC、Muon、1M 上下文；1M 下 Pro 约 V3.2 的 27% 推理 FLOPs / 10% KV cache。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2606.19348",
+    "pdfUrl": "https://arxiv.org/pdf/2606.19348",
+    "versionNote": "arXiv:2606.19348v1 · 2026-04-26；官方发布 2026-04-24",
+    "codeUrl": null
+  },
+  {
+    "slug": "deepseek-v4.1-flash",
+    "short": "DeepSeek-V4.1-Flash",
+    "title": "DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression",
+    "zh": "DeepSeek-V4.1-Flash：逼近 KV cache 压缩的极限",
+    "date": "2026-09-10",
+    "authors": "DeepSeek-AI",
+    "arxiv": "2609.19969",
+    "cats": [
+      "architecture",
+      "longcontext"
+    ],
+    "difficulty": 4,
+    "minutes": 70,
+    "prereq": [
+      "engram",
+      "kv-cache",
+      "mla"
+    ],
+    "prior": [
+      "deepseek-v4",
+      "engram",
+      "mhc"
+    ],
+    "next": [],
+    "tags": [
+      "CED",
+      "CSA2",
+      "FP4 KV",
+      "Engram"
+    ],
+    "one": "552B 骨干 + 196B Engram；CED 让 prefill 激活 8B、decode 激活 16B；FP4 KV 与 CSA2 把 HBM KV 压到约 890 字节/token。",
+    "contrib": "Causal Encoder-Decoder；CSA2 跨层 KV/索引复用；FP4 KV；原生长上下文与多模态；45T tokens。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2609.19969",
+    "pdfUrl": "https://arxiv.org/pdf/2609.19969",
+    "versionNote": "arXiv:2609.19969v1 · 2026-09-17；官方发布 2026-09-10",
+    "codeUrl": null
+  },
+  {
+    "slug": "dsec",
+    "short": "DSec",
+    "title": "DeepSeek Elastic Compute (DSec): A Sandbox Infrastructure for Effective Agentic Training at Scale",
+    "zh": "DeepSeek 弹性计算（DSec）：面向大规模 Agent 训练的沙箱基础设施",
+    "date": "2026-09-19",
+    "authors": "Jialiang Huang 等（DeepSeek-AI）",
+    "arxiv": "2609.22978",
+    "cats": [
+      "systems"
+    ],
+    "difficulty": 3,
+    "minutes": 45,
+    "prereq": [],
+    "prior": [],
+    "next": [],
+    "tags": [
+      "agentic RL",
+      "sandbox",
+      "infrastructure"
+    ],
+    "one": "让 agentic RL 的百万级沙箱既隔离又有状态可回放：统一 FnCall、容器、microVM 与 VM 后端。",
+    "contrib": "生产级弹性沙箱平台；单生产单元约 160 节点、每日约 300 万沙箱、38 万并发；与 RL 框架协同。",
+    "status": "metadata",
+    "absUrl": "https://arxiv.org/abs/2609.22978",
+    "pdfUrl": "https://arxiv.org/pdf/2609.22978",
+    "versionNote": "arXiv:2609.22978v1 · 2026-09-19",
+    "codeUrl": null
+  }
+]

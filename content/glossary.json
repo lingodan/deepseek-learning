@@ -1,0 +1,1011 @@
+[
+  {
+    "slug": "token",
+    "en": "Token",
+    "full": "Token",
+    "zh": "词元",
+    "aliases": [
+      "token",
+      "tokens",
+      "词元"
+    ],
+    "one": "模型读写文本的最小单位，可以是一个词、词的一部分或一个字节。",
+    "analogy": "像把一句话拆成乐高积木：模型只处理积木，不直接读整句话。局限是拆法由 tokenizer 决定，不是语言学上的词。",
+    "definition": "Tokenizer 按固定词表把字符串切成 token，并映射成整数 ID；模型再把 ID 变成向量。",
+    "how": "常见做法是 BPE：从字符开始，反复合并高频相邻片段，得到固定大小的子词词表。",
+    "math": "文本 $x_1,\\dots,x_T$ 被编码为整数序列 $t_1,\\dots,t_T$，其中 $t_i\\in\\{1,\\dots,V\\}$。",
+    "example": "一个英文词可能被切成几个子词；“深度学习”可能是一个或多个 token，具体取决于 tokenizer。",
+    "related": [
+      "embedding",
+      "context-window"
+    ],
+    "papers": [
+      "deepseek-v2",
+      "deepseek-llm"
+    ]
+  },
+  {
+    "slug": "embedding",
+    "en": "Embedding",
+    "full": "Token Embedding",
+    "zh": "词嵌入",
+    "aliases": [
+      "embedding",
+      "embeddings",
+      "词嵌入",
+      "嵌入"
+    ],
+    "one": "把 token ID 查表变成一个可训练的稠密向量。",
+    "analogy": "给每个词一张可学习的“特征卡”；意思相近的词，卡上的数字也会慢慢靠近。",
+    "definition": "一个 $V\times d$ 的查找表：第 $i$ 行是 token $i$ 的向量表示。",
+    "how": "输入 token ID → 查表 → 得到 $d$ 维向量；位置还需要额外的位置编码（如 RoPE）。",
+    "math": "$\\mathbf{e}_i=E[t_i],\\quad E\\in\\mathbb{R}^{V\\times d}$。",
+    "example": "一句话 10 个 token、$d=5120$ 时，嵌入矩阵每行有 5120 个数；但一次只取出这 10 行。",
+    "related": [
+      "token",
+      "attention",
+      "rope"
+    ],
+    "papers": [
+      "deepseek-v2",
+      "deepseek-v3"
+    ]
+  },
+  {
+    "slug": "transformer",
+    "en": "Transformer",
+    "full": "Transformer",
+    "zh": "Transformer 架构",
+    "aliases": [
+      "Transformer",
+      "Transformer 架构"
+    ],
+    "one": "由注意力层和前馈网络层反复堆叠成的序列建模架构。",
+    "analogy": "一层层“开会”：注意力负责互相参考，FFN 负责各自消化。",
+    "definition": "每个 block 通常包含多头自注意力、残差连接、归一化、前馈网络（FFN）。Decoder-only 的 GPT/DeepSeek 用因果掩码保证只能看前面。",
+    "how": "输入嵌入 → N 层 block → 输出 logits → softmax → 预测下一个 token。",
+    "math": "$\\mathbf{x}_{l+1}=\\mathbf{x}_l+\\operatorname{Attention}(\\operatorname{Norm}(\\mathbf{x}_l))$，再加 FFN 分支。",
+    "example": "DeepSeek-V2 把标准 Transformer 的注意力与 FFN 分别换成 MLA 与 DeepSeekMoE。",
+    "related": [
+      "attention",
+      "moe",
+      "residual-connection"
+    ],
+    "papers": [
+      "deepseek-v2",
+      "deepseek-llm"
+    ]
+  },
+  {
+    "slug": "attention",
+    "en": "Attention",
+    "full": "Scaled Dot-Product Attention",
+    "zh": "注意力",
+    "aliases": [
+      "Attention",
+      "attention",
+      "注意力"
+    ],
+    "one": "用 query 和每个 key 的相似度，给对应的 value 做加权平均。",
+    "analogy": "在图书馆找资料：query 是问题，key 是书脊，value 是书里的内容；问题与哪本书的标签更匹配，就多读那本。",
+    "definition": "缩放点积注意力：先把 Q 与 K 做点积、缩放、softmax 得权重，再对 V 加权求和。",
+    "how": "$Q=XW^Q$，$K=XW^K$，$V=XW^V$；分数除以 $\\sqrt{d_k}$ 防止 softmax 过尖。",
+    "math": "$\\operatorname{Attention}(Q,K,V)=\\operatorname{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt{d_k}}\\right)V$。",
+    "example": "若长度为 4，Q、K 各有 4 行；分数矩阵 4×4 的每一行是“当前 token 对 4 个位置的注意力权重”。",
+    "related": [
+      "self-attention",
+      "multi-head-attention",
+      "kv-cache",
+      "softmax"
+    ],
+    "papers": [
+      "deepseek-v2",
+      "deepseek-llm"
+    ]
+  },
+  {
+    "slug": "self-attention",
+    "en": "Self-Attention",
+    "full": "Self-Attention",
+    "zh": "自注意力",
+    "aliases": [
+      "Self-Attention",
+      "self-attention",
+      "自注意力"
+    ],
+    "one": "Q、K、V 都来自同一个输入序列的注意力；训练时加因果掩码。",
+    "analogy": "同一段文字内部“互相看”：每个词回看它前面的词，来决定自己该怎么解释。",
+    "definition": "与普通 attention 的区别是 Q/K/V 的来源相同；decoder-only 模型使用 causal mask，让第 t 个位置只能看 ≤t。",
+    "how": "当前 token 生成 query，历史 token 提供 key/value；解码时复用之前算过的 K/V，即 KV cache。",
+    "math": "$\\operatorname{softmax}\\!\\left(\\operatorname{mask}\\!\\left(\\frac{QK^\\top}{\\sqrt{d_k}}\\right)\\right)V$。",
+    "example": "句子“我 喜欢 猫”里，位置 3 的输出只能由位置 1–3 的表示加权得到。",
+    "related": [
+      "attention",
+      "kv-cache"
+    ],
+    "papers": [
+      "deepseek-v2"
+    ]
+  },
+  {
+    "slug": "multi-head-attention",
+    "en": "Multi-Head Attention",
+    "full": "Multi-Head Attention (MHA)",
+    "zh": "多头注意力",
+    "aliases": [
+      "Multi-Head Attention",
+      "Multi-Head Attention (MHA)",
+      "MHA"
+    ],
+    "one": "把注意力并行做在多组子空间上，再拼起来。",
+    "analogy": "多个不同专长的读者同时对同一段文字做标注，最后综合。",
+    "definition": "$n_h$ 个 head，每头使用自己的投影与 head 维度 $d_h$，把每头结果 concat 后再做输出投影。",
+    "how": "总维度通常是 $n_h d_h$；MHA 要缓存全部头的 K/V，缓存很大。",
+    "math": "$\\mathrm{head}_i=\\operatorname{Attention}(XW_i^Q,XW_i^K,XW_i^V)$，$n_h=128,d_h=128$ 是 DeepSeek-V2 的配置。",
+    "example": "DeepSeek-V2 的 MHA 基线有 128 个注意力头，每头 128 维；每 token 每层要缓存 $2\times128\times128$ 个数。",
+    "related": [
+      "attention",
+      "kv-cache",
+      "gqa",
+      "mqa",
+      "mla"
+    ],
+    "papers": [
+      "deepseek-v2"
+    ]
+  },
+  {
+    "slug": "kv-cache",
+    "en": "KV Cache",
+    "full": "Key-Value Cache",
+    "zh": "键值缓存",
+    "aliases": [
+      "KV cache",
+      "KV Cache",
+      "KV-Cache",
+      "kv cache",
+      "键值缓存",
+      "KV 缓存"
+    ],
+    "one": "解码时保存过去 token 每层的 K/V，避免每一步重新计算历史。",
+    "analogy": "写长文时把前面的“要点卡”收好；每写一句只翻卡片，不重读整篇。",
+    "definition": "自回归解码中，第 t 步的注意力需要历史 K/V；把它们存下来可把每步的时间从重算历史降为与新 query 做点积。",
+    "how": "每层、每个 KV 头、每个位置都存 Key 与 Value。序列越长、层越多、KV 头越多，缓存越大。",
+    "math": "近似元素数：MHA $2n_hd_hl$；MLA $(d_c+d_h^R)l$。$l$ 为层数，$l$ 个层合计。",
+    "example": "DeepSeek-V2 配置下，MHA 每 token 全层约 $2\times128\times128\times60=1{,}966{,}080$ 个元素。",
+    "related": [
+      "attention",
+      "mla",
+      "gqa",
+      "mqa"
+    ],
+    "papers": [
+      "deepseek-v2",
+      "deepseek-v3"
+    ]
+  },
+  {
+    "slug": "moe",
+    "en": "MoE",
+    "full": "Mixture of Experts",
+    "zh": "混合专家模型",
+    "aliases": [
+      "MoE",
+      "Mixture-of-Experts",
+      "Mixture of Experts",
+      "混合专家"
+    ],
+    "one": "把 FFN 换成很多个专家，每个 token 只让其中少数几个专家计算。",
+    "analogy": "大医院有很多专科医生，但病人只挂相关的几个科；挂号台就是 router。",
+    "definition": "对每个 token，router 给专家打分并选 top-k；总参数很高，但每 token 的激活计算只走少数专家。",
+    "how": "输出是共享专家与被选中的 routed experts 的加权和；负载均衡与通信是工程重点。",
+    "math": "$\\mathbf{h}' = \\mathbf{u}+\\sum_i \\mathrm{FFN}^{shared}_i(\\mathbf{u})+\\sum_{i\\in\\top k} g_i\\mathrm{FFN}^{routed}_i(\\mathbf{u})$。",
+    "example": "DeepSeek-V2 每层 2 个共享专家 + 160 个路由专家，每个 token 激活 6 个路由专家。",
+    "related": [
+      "routing",
+      "load-balancing",
+      "mla",
+      "engram"
+    ],
+    "papers": [
+      "deepseek-moe",
+      "deepseek-v2",
+      "deepseek-v3",
+      "deepseek-v4"
+    ]
+  },
+  {
+    "slug": "mla",
+    "en": "MLA",
+    "full": "Multi-head Latent Attention",
+    "zh": "多头潜在注意力",
+    "aliases": [
+      "MLA",
+      "Multi-head Latent Attention",
+      "多头潜在注意力"
+    ],
+    "one": "先把 K/V 联合压成一个低秩潜在向量，只缓存这个更小的向量，再按需还原。",
+    "analogy": "不再把整份会议记录存下来，而是存成一小张摘要卡；需要时用已学好的规则展开。局限是展开仍要额外计算，并需要配套 kernel。",
+    "definition": "对输入 $h_t$ 做下投影得 $c_t^{KV}$，再用上投影得到各头的 K/V；RoPE 部分单独解耦保存。",
+    "how": "缓存的是 $c_t^{KV}$ 与解耦 RoPE 的共享 key，而不是完整的 K/V。上投影矩阵可在推理时吸收到 Q/O 投影中。",
+    "math": "$\\mathbf{c}_t^{KV}=W^{DKV}\\mathbf{h}_t$；$\\mathbf{k}_t^C=W^{UK}\\mathbf{c}_t^{KV}$；$\\mathbf{v}_t^C=W^{UV}\\mathbf{c}_t^{KV}$；缓存约 $(d_c+d_h^R)l$。",
+    "example": "DeepSeek-V2：$d_c=512,d_h^R=64,d_h=128$，每 token 每层缓存 $512+64=576$ 个数，而 MHA 是 32768 个。",
+    "related": [
+      "kv-cache",
+      "rope",
+      "attention"
+    ],
+    "papers": [
+      "deepseek-v2",
+      "deepseek-v3",
+      "deepseek-v4"
+    ]
+  },
+  {
+    "slug": "rope",
+    "en": "RoPE",
+    "full": "Rotary Position Embedding",
+    "zh": "旋转位置编码",
+    "aliases": [
+      "RoPE",
+      "Rotary Position Embedding",
+      "旋转位置编码"
+    ],
+    "one": "按位置旋转 Q/K 向量，让点积自然带上相对位置信息。",
+    "analogy": "把每张卡片按它在队列中的位置旋转不同角度，两张卡片的夹角就暗示了它们相距多远。",
+    "definition": "对每维成对做 2D 旋转；位置 m 的旋转角随 m 线性变化，因此内积可表示为相对位置的函数。",
+    "how": "RoPE 与低秩投影不直接兼容：旋转矩阵与投影矩阵不可交换。MLA 用额外的 q^R/k^R 支路单独做 RoPE。",
+    "math": "$\\operatorname{RoPE}(\\mathbf{q},m)^\\top\\operatorname{RoPE}(\\mathbf{k},n)$ 依赖 $m-n$。",
+    "example": "DeepSeek-V2 在 MLA 中设 $d_h^R=64$，只在解耦支路做 RoPE。",
+    "related": [
+      "mla",
+      "attention"
+    ],
+    "papers": [
+      "deepseek-v2",
+      "deepseek-v3"
+    ]
+  },
+  {
+    "slug": "gqa",
+    "en": "GQA",
+    "full": "Grouped-Query Attention",
+    "zh": "分组查询注意力",
+    "aliases": [
+      "GQA",
+      "Grouped-Query Attention",
+      "分组查询注意力"
+    ],
+    "one": "把 query 头分组，每组共享一组 K/V，借此缩小 KV cache。",
+    "analogy": "原来每个窗口各配一套档案，现在一组窗口共用一套。省钱，但每个窗口看到的信息少了。",
+    "definition": "共有 $n_g$ 组 KV；每组的 K/V 向组内多个 query 头广播。",
+    "how": "缓存从 $2n_hd_hl$ 降为 $2n_gd_hl$；性能与缓存之间的折中。",
+    "math": "GQA KV cache $=2n_gd_hl$。",
+    "example": "DeepSeek-V2 的 MLA 缓存量约等于“只有 2.25 组的 GQA”，但论文报告性能强于 MHA。",
+    "related": [
+      "multi-head-attention",
+      "mqa",
+      "kv-cache",
+      "mla"
+    ],
+    "papers": [
+      "deepseek-v2"
+    ]
+  },
+  {
+    "slug": "mqa",
+    "en": "MQA",
+    "full": "Multi-Query Attention",
+    "zh": "多查询注意力",
+    "aliases": [
+      "MQA",
+      "Multi-Query Attention",
+      "多查询注意力"
+    ],
+    "one": "所有 query 头共享同一组 K/V，缓存省得最多，但可能损失质量。",
+    "analogy": "所有窗口共用唯一一套档案，最省空间，也最容易漏掉不同窗口的特殊需求。",
+    "definition": "只有一个 KV 头（$n_g=1$）；每层每 token 的 KV cache 为 $2d_hl$。",
+    "how": "KV cache 最小，是 GQA 的极端形式；用于极端追求推理效率的场景。",
+    "math": "MQA KV cache $=2d_hl$。",
+    "example": "DeepSeek-V2 论文把 MQA 作为 MHA/GQA 之间的旧方案对照，MLA 同时追求更小缓存与更强性能。",
+    "related": [
+      "gqa",
+      "multi-head-attention",
+      "kv-cache"
+    ],
+    "papers": [
+      "deepseek-v2"
+    ]
+  },
+  {
+    "slug": "routing",
+    "en": "Routing",
+    "full": "Router / Gating",
+    "zh": "路由 / 门控",
+    "aliases": [
+      "router",
+      "Router",
+      "routing",
+      "路由",
+      "门控"
+    ],
+    "one": "MoE 中决定每个 token 去哪些专家的小网络。",
+    "analogy": "分诊台：看症状（token 表示）决定挂哪几个科。",
+    "definition": "对每个 token 计算对各专家的亲和分数，取 top-k 并归一化得到门控权重。",
+    "how": "DeepSeek-V2 用 sigmoid 亲和度 + top-k 归一化；V3 又给专家加偏置做无辅助损失均衡。",
+    "math": "$s_{i,t}=\\operatorname{Sigmoid}(\\mathbf{u}_t^\\top\\mathbf{e}_i)$，取 top-k 后归一化得到 $g_{i,t}$。",
+    "example": "160 个路由专家中为每个 token 选 6 个，再与 2 个共享专家一起输出。",
+    "related": [
+      "moe",
+      "load-balancing"
+    ],
+    "papers": [
+      "deepseek-moe",
+      "deepseek-v2",
+      "deepseek-v3"
+    ]
+  },
+  {
+    "slug": "load-balancing",
+    "en": "Load Balancing",
+    "full": "Load Balancing / Auxiliary Loss",
+    "zh": "负载均衡",
+    "aliases": [
+      "load balance",
+      "load balancing",
+      "负载均衡"
+    ],
+    "one": "防止路由把大多 token 都送进少数专家，导致其他专家闲置、通信倾斜。",
+    "analogy": "医院分诊不能把病人都塞进同一个科，否则医生过载、别的科没病人。",
+    "definition": "用辅助损失或路由偏置，让各专家/设备的负载分布更均匀。",
+    "how": "DeepSeek-V2 有 expert-level、device-level、communication 三类辅助损失；V3 改用辅助损失无关的偏置调节。",
+    "math": "$\\mathcal{L}_{ExpBal}=\\alpha_1\\sum_i f_i P_i$，其中 $f_i$ 是专家负载比例，$P_i$ 是平均门控概率。",
+    "example": "若 95% token 都选专家 1，训练会不均衡且通信拥堵。",
+    "related": [
+      "moe",
+      "routing",
+      "auxiliary-loss"
+    ],
+    "papers": [
+      "deepseek-moe",
+      "deepseek-v2",
+      "deepseek-v3"
+    ]
+  },
+  {
+    "slug": "auxiliary-loss",
+    "en": "Auxiliary Loss",
+    "full": "Auxiliary Loss",
+    "zh": "辅助损失",
+    "aliases": [
+      "auxiliary loss",
+      "auxiliary-loss",
+      "辅助损失",
+      "aux loss"
+    ],
+    "one": "为了约束某个目标（如均衡负载）额外加到总损失里的项。",
+    "analogy": "主任务是考试分数，辅任务是班级值日必须均匀；辅任务太重会分散主任务的注意力。",
+    "definition": "总损失 = 主语言模型损失 + 权重 × 辅助损失；可能和主目标冲突。",
+    "how": "DeepSeek-V2 用多个 balance loss 控制专家/设备/通信负载；V3 用 bias-based、辅助损失无关的均衡。",
+    "math": "$\\mathcal{L}=\\mathcal{L}_{LM}+\\alpha\\mathcal{L}_{balance}$。",
+    "example": "如果均衡项系数太大，语言建模 loss 可能变差；这就是 V3 要找“无辅助损失”方法的原因。",
+    "related": [
+      "load-balancing",
+      "moe"
+    ],
+    "papers": [
+      "deepseek-v2",
+      "deepseek-v3"
+    ]
+  },
+  {
+    "slug": "mtp",
+    "en": "MTP",
+    "full": "Multi-Token Prediction",
+    "zh": "多 token 预测",
+    "aliases": [
+      "MTP",
+      "Multi-Token Prediction",
+      "多 token 预测",
+      "多 token 预测目标"
+    ],
+    "one": "在预测下一个 token 之外，再额外预测未来一个或多个 token 的训练目标。",
+    "analogy": "不只是猜下一颗落子，还要顺手猜后面一两步，逼模型学到更长程的规律。",
+    "definition": "增加顺序的 MTP 模块，利用中间隐状态预测未来 token；DeepSeek-V3 设 $D=1$，即在主 loss 之外多预测 1 个。",
+    "how": "每个 MTP 模块有自己的输出头，共享主模型的 embedding 与 output head；可以丢弃，也可用于投机解码。",
+    "math": "$\\mathcal{L}_{MTP}=\\sum_k \\mathrm{CrossEntropy}(p_{i+k},t_{i+k})$（每个深度各算一项）。",
+    "example": "V3 的 MTP 模块在推理时可以直接丢掉，不影响主模型工作。",
+    "related": [],
+    "papers": [
+      "deepseek-v3"
+    ]
+  },
+  {
+    "slug": "sft",
+    "en": "SFT",
+    "full": "Supervised Fine-Tuning",
+    "zh": "监督微调",
+    "aliases": [
+      "SFT",
+      "Supervised Fine-Tuning",
+      "监督微调"
+    ],
+    "one": "用人工或合成的高质量“指令 → 回答”示例继续训练基础模型，让它更会听指令。",
+    "analogy": "先上完通识课（预训练），再跟师傅看示范题（SFT）。",
+    "definition": "在预训练得到的 base model 上，用监督数据（输入、期望输出）做下一 token 交叉熵训练。",
+    "how": "调小学习率、训练几个 epoch；质量与多样性比数量更重要（不完全绝对）。",
+    "math": "$\\max_\\theta\\sum_{(x,y)\\in D}\\log p_\\theta(y\\mid x)$。",
+    "example": "DeepSeek-V2 的 SFT 数据包含约 1.5M 条示例（1.2M 帮助性、0.3M 安全）。",
+    "related": [
+      "dpo",
+      "rlhf",
+      "grpo",
+      "reward-model"
+    ],
+    "papers": [
+      "deepseek-v2",
+      "deepseek-v3",
+      "deepseek-r1"
+    ]
+  },
+  {
+    "slug": "rlhf",
+    "en": "RLHF",
+    "full": "Reinforcement Learning from Human Feedback",
+    "zh": "基于人类反馈的强化学习",
+    "aliases": [
+      "RLHF",
+      "Reinforcement Learning from Human Feedback",
+      "人类反馈强化学习"
+    ],
+    "one": "用人类偏好训练一个奖励模型，再用 RL 让模型优化这个奖励。",
+    "analogy": "老师不只是给标准答案，而是比较两个答案谁更好，学生据此调整答题习惯。",
+    "definition": "通常三步：SFT → 偏好数据训 reward model → PPO 等 RL 优化策略并加 KL 约束。",
+    "how": "奖励模型给整段回答打分；策略优化容易 reward hacking，所以加参考模型 KL 惩罚。",
+    "math": "$r(x,y)=R_\\phi(x,y)-\\beta\\log\\frac{\\pi_\\theta(y|x)}{\\pi_{ref}(y|x)}$（PPO 常见写法）。",
+    "example": "DeepSeek-V2 的 RL 同时用奖励模型与 GRPO，但数学/代码任务用规则或测试作为奖励。",
+    "related": [
+      "reward-model",
+      "ppo",
+      "grpo",
+      "dpo"
+    ],
+    "papers": [
+      "deepseek-v2",
+      "deepseek-math"
+    ]
+  },
+  {
+    "slug": "dpo",
+    "en": "DPO",
+    "full": "Direct Preference Optimization",
+    "zh": "直接偏好优化",
+    "aliases": [
+      "DPO",
+      "Direct Preference Optimization",
+      "直接偏好优化"
+    ],
+    "one": "不用单独训 reward model，直接用成对偏好数据优化语言模型。",
+    "analogy": "看了一眼“A 比 B 好”的批注，就直接改自己的答题风格，而不是先拟合一个打分老师。",
+    "definition": "通过重参数化，把 RLHF 的目标写成对偏好对的直接分类式损失；需要参考模型。",
+    "how": "给定同一 prompt 的 chosen 与 rejected，最大化前者的相对对数概率。",
+    "math": "$\\mathcal{L}_{DPO}=-\\log\\sigma\\left(\\beta[\\log\\frac{\\pi_\\theta(y_w|x)}{\\pi_{ref}(y_w|x)}-\\log\\frac{\\pi_\\theta(y_l|x)}{\\pi_{ref}(y_l|x)}]\\right)$。",
+    "example": "DeepSeek LLM Chat 的后训练使用了 DPO。",
+    "related": [
+      "rlhf",
+      "sft",
+      "reward-model"
+    ],
+    "papers": [
+      "deepseek-llm"
+    ]
+  },
+  {
+    "slug": "ppo",
+    "en": "PPO",
+    "full": "Proximal Policy Optimization",
+    "zh": "近端策略优化",
+    "aliases": [
+      "PPO",
+      "Proximal Policy Optimization",
+      "近端策略优化"
+    ],
+    "one": "一种策略梯度 RL 算法：用裁剪限制每次策略更新幅度，常配 value model 估基线。",
+    "analogy": "每次只小步改答题习惯，别一下子全改；还有一个“预期分数”的助手告诉你这次超常发挥没有。",
+    "definition": "最大化带 clip 的替代目标，并估计 advantage；变体很多，常加 KL 惩罚。",
+    "how": "在 LLM RLHF 中，PPO 需要 policy、value model（常与 policy 同规模）、reward model，训练成本高。",
+    "math": "$\\mathcal{L}_{clip}=\\min(r_tA_t,\\operatorname{clip}(r_t,1-\\epsilon,1+\\epsilon)A_t)$。",
+    "example": "DeepSeekMath 比较发现，PPO 的 value model 占大量显存；于是提出 GRPO。",
+    "related": [
+      "grpo",
+      "rlhf",
+      "reward-model"
+    ],
+    "papers": [
+      "deepseek-math",
+      "deepseek-r1"
+    ]
+  },
+  {
+    "slug": "grpo",
+    "en": "GRPO",
+    "full": "Group Relative Policy Optimization",
+    "zh": "组相对策略优化",
+    "aliases": [
+      "GRPO",
+      "Group Relative Policy Optimization",
+      "组相对策略优化"
+    ],
+    "one": "对同一道题采样一组答案，用组内平均/标准差算相对优势，省掉 value model。",
+    "analogy": "同一道题让同一个学生写 8 版，和这 8 版自己的平均分比：高于平均的加强，低于平均的减弱。",
+    "definition": "由 DeepSeekMath 提出。对每个问题采样 $G$ 个输出，用组内奖励标准化作 advantage；仍保留 PPO 式裁剪与 KL。",
+    "how": "省掉与策略模型同量级的 critic，降低显存。组内奖励全相同则优势全 0，无学习信号。",
+    "math": "$\\hat A_i=\\frac{r_i-\\operatorname{mean}(r)}{\\operatorname{std}(r)}$；目标带 $\\operatorname{clip}$ 与 $\\mathrm{KL}$。",
+    "example": "R1-Zero 用 GRPO + 规则奖励（答案对不对、格式是否正确）训练推理。",
+    "related": [
+      "ppo",
+      "rlvr",
+      "reward-model"
+    ],
+    "papers": [
+      "deepseek-math",
+      "deepseek-r1",
+      "deepseek-v3",
+      "deepseek-v3.2"
+    ]
+  },
+  {
+    "slug": "reward-model",
+    "en": "Reward Model",
+    "full": "Reward Model",
+    "zh": "奖励模型",
+    "aliases": [
+      "reward model",
+      "Reward Model",
+      "奖励模型"
+    ],
+    "one": "学习给回答打分的模型，通常在人类偏好对上训练。",
+    "analogy": "阅卷老师：看过很多“A 比 B 好”的评分之后，学会独立给新答案打分。",
+    "definition": "输入 prompt + 回答，输出标量分数；可以是偏好模型（Bradley-Terry）或生成式打分。",
+    "how": "RL 中可给出整段分数（outcome）或配合过程 reward；容易被 reward hacking。",
+    "math": "$P(y_w\\succ y_l)=\\sigma(R_\\phi(x,y_w)-R_\\phi(x,y_l))$。",
+    "example": "R1-Zero 的数学/代码不用 neural reward model，而是用规则校验最终答案和格式。",
+    "related": [
+      "rlhf",
+      "ppo",
+      "grpo",
+      "rlvr"
+    ],
+    "papers": [
+      "deepseek-v2",
+      "deepseek-r1",
+      "deepseek-v3.2"
+    ]
+  },
+  {
+    "slug": "distillation",
+    "en": "Distillation",
+    "full": "Knowledge Distillation",
+    "zh": "知识蒸馏",
+    "aliases": [
+      "distillation",
+      "Distillation",
+      "蒸馏",
+      "知识蒸馏"
+    ],
+    "one": "让一个小模型去学强模型的输出、推理链或概率分布。",
+    "analogy": "学霸把解题过程写清楚，学弟学妹不只背答案，还学思路。",
+    "definition": "用 teacher 的输出作为 target 训练 student；R1 中用 R1 生成的高质量答案/推理链 SFT 小模型。",
+    "how": "可蒸馏 logits、token 概率，也可只蒸馏 sampled reasoning；前者需同词表，后者更简单。",
+    "math": "$\\min_\\theta \\mathrm{KL}(p_{teacher}\\,\\|\\,p_\\theta)$ 或对 teacher 生成序列做交叉熵。",
+    "example": "R1 的 32B 蒸馏模型比同规模 base 直接做大规模 RL 的模型表现更好（论文 Table 16）。",
+    "related": [
+      "sft",
+      "rlvr",
+      "grpo"
+    ],
+    "papers": [
+      "deepseek-r1",
+      "deepseek-v3.2"
+    ]
+  },
+  {
+    "slug": "fp8",
+    "en": "FP8",
+    "full": "8-bit Floating Point",
+    "zh": "8 位浮点",
+    "aliases": [
+      "FP8",
+      "8-bit floating point",
+      "8 位浮点",
+      "FP8 混合精度"
+    ],
+    "one": "用 8 位浮点表示大部分矩阵乘法，降低显存与计算开销，同时保留敏感部分高精度。",
+    "analogy": "大部分账目用更短的写法记，只有关键小数字仍用完整精度。",
+    "definition": "IEEE 风格的低精度格式（如 E4M3）；FP8 训练需细粒度缩放、较高精度累加与敏感层保护。",
+    "how": "DeepSeek-V3 对多数 GEMM 用 FP8，embedding、输出头、gating、归一化、attention 等保持 BF16/FP32。",
+    "math": "FP8(E4M3): 4 位指数、3 位尾数、1 位符号；动态范围小，需要 per-tile/block scaling。",
+    "example": "V3 的 FP8 混合精度训练验证了在超大模型上的可行性；并不是“所有东西都换成 FP8”。",
+    "related": [],
+    "papers": [
+      "deepseek-v3",
+      "deepseek-v4.1-flash"
+    ]
+  },
+  {
+    "slug": "scaling-law",
+    "en": "Scaling Law",
+    "full": "Scaling Law",
+    "zh": "缩放规律",
+    "aliases": [
+      "scaling law",
+      "scaling laws",
+      "Scaling Law",
+      "缩放规律"
+    ],
+    "one": "模型/数据/算力规模与损失之间的经验幂律关系，用来指导如何分配训练预算。",
+    "analogy": "盖更高的楼要按比例加钢筋水泥；经验公式告诉你怎样分配最省料，但只是拟合，不是物理定律。",
+    "definition": "在特定数据分布与架构下，loss 随参数量 N、数据量 D、算力 C 呈近似幂律下降；最优配比随规模变化。",
+    "how": "先用小规模实验拟合，再外推到大规模；可预测 loss 并选预算分配。",
+    "math": "$L(N,D)\\approx E+\\frac{A}{N^\\alpha}+\\frac{B}{D^\\beta}$（Chinchilla 形式）。",
+    "example": "DeepSeek LLM 为 7B/67B 重新拟合缩放规律；DeepSeek-V2 报告相对 67B 省 42.5% 训练成本。",
+    "related": [
+      "transformer"
+    ],
+    "papers": [
+      "deepseek-llm"
+    ]
+  },
+  {
+    "slug": "softmax",
+    "en": "Softmax",
+    "full": "Softmax",
+    "zh": "Softmax 函数",
+    "aliases": [
+      "softmax",
+      "Softmax",
+      "Softmax 函数"
+    ],
+    "one": "把一组实数（logits）变成非负、和为 1 的概率分布。",
+    "analogy": "把各种评分换成百分比份额；分数高的拿更多份额。",
+    "definition": "$\\operatorname{softmax}(z_i)=e^{z_i}/\\sum_j e^{z_j}$。",
+    "how": "注意力里对 query-key 分数做 softmax 得权重；输出层用 softmax 得下一个 token 的概率。",
+    "math": "$\\operatorname{softmax}(\\mathbf z)_i=\\frac{\\exp(z_i)}{\\sum_j\\exp(z_j)}$。",
+    "example": "logits [2,1,0] → 概率约 [0.665, 0.245, 0.090]。",
+    "related": [
+      "attention",
+      "token"
+    ],
+    "papers": [
+      "deepseek-v2",
+      "deepseek-llm"
+    ]
+  },
+  {
+    "slug": "residual-connection",
+    "en": "Residual Connection",
+    "full": "Residual Connection",
+    "zh": "残差连接",
+    "aliases": [
+      "residual connection",
+      "residual connections",
+      "残差连接",
+      "residual"
+    ],
+    "one": "把一层的输入直接加到输出上，让深层网络有恒等捷径，便于梯度传播。",
+    "analogy": "接力赛中每一棒都保留上一棒的路线；学不会的新东西可以暂时“不加”。",
+    "definition": "$x_{l+1}=x_l+F(x_l)$；使梯度可以通过恒等路径直达浅层。",
+    "how": "常与归一化配合；DeepSeek 的 mHC 把单条残差流扩展成多条并加约束。",
+    "math": "$\\mathbf{x}_{l+1}=\\mathbf{x}_l+F(\\mathbf{x}_l)$。",
+    "example": "没有残差，几十层以上的 Transformer 很难稳定训练。",
+    "related": [
+      "transformer",
+      "mhc"
+    ],
+    "papers": [
+      "deepseek-v2",
+      "mhc",
+      "deepseek-v4"
+    ]
+  },
+  {
+    "slug": "rmsnorm",
+    "en": "RMSNorm",
+    "full": "Root Mean Square Layer Normalization",
+    "zh": "均方根归一化",
+    "aliases": [
+      "RMSNorm",
+      "Root Mean Square Normalization",
+      "均方根归一化"
+    ],
+    "one": "只按向量的均方根做归一化，不加均值中心化，计算简单。",
+    "analogy": "把一队人的声音统一音量，不改音调。",
+    "definition": "$\\operatorname{RMSNorm}(x)=x/\\operatorname{RMS}(x)\\cdot\\gamma$。",
+    "how": "DeepSeek 系列常用 RMSNorm；V2 还在低秩瓶颈后加额外 RMSNorm 和缩放因子以稳定训练。",
+    "math": "$\\operatorname{RMS}(x)=\\sqrt{\\frac1d\\sum_i x_i^2}$。",
+    "example": "V2 在压缩潜在向量后增加 RMSNorm，避免低秩压缩改变输出尺度。",
+    "related": [
+      "transformer",
+      "mla"
+    ],
+    "papers": [
+      "deepseek-v2",
+      "deepseek-v3"
+    ]
+  },
+  {
+    "slug": "rlvr",
+    "en": "RLVR",
+    "full": "RL with Verifiable Rewards",
+    "zh": "可验证奖励的强化学习",
+    "aliases": [
+      "RLVR",
+      "RL with Verifiable Rewards",
+      "可验证奖励强化学习"
+    ],
+    "one": "用可自动校验的奖励（答案正确、代码测试通过、格式正确）做强化学习。",
+    "analogy": "用标准答案和编译器当裁判，省掉主观打分老师。",
+    "definition": "奖励由规则/测试/环境给出，不需要学习的 reward model；常用于数学、代码、逻辑题。",
+    "how": "GRPO 等策略优化算法 + 组内相对优势；R1-Zero 只用 RL 在 V3-Base 上训练。",
+    "math": "$r(x,y)=\\mathbf{1}[\\text{answer correct}]+\\alpha\\,\\mathbf{1}[\\text{format ok}]$。",
+    "example": "R1-Zero 的奖励 = 准确率奖励 + 格式奖励；数学用最终答案、代码用测试。",
+    "related": [
+      "grpo",
+      "reward-model"
+    ],
+    "papers": [
+      "deepseek-r1",
+      "deepseek-v3.2"
+    ]
+  },
+  {
+    "slug": "sparse-attention",
+    "en": "Sparse Attention",
+    "full": "Sparse Attention",
+    "zh": "稀疏注意力",
+    "aliases": [
+      "sparse attention",
+      "sparse-attention",
+      "稀疏注意力"
+    ],
+    "one": "不让每个 query 看全部历史 token，只访问被选中的一小部分。",
+    "analogy": "读长文档时先看摘要、再挑相关段落，外加关注最近几段。",
+    "definition": "通过 token 压缩、选择、滑动窗口等减少注意力连接，目标是把复杂度从 $O(L^2)$ 降到近似线性/次二次。",
+    "how": "关键是选择规则能否端到端训练、是否与硬件配合；NSA 是一个可原生训练的例子。",
+    "math": "朴素注意力约 $O(L^2d)$；若每个 query 只选 $k\\ll L$ 个 token，则为 $O(Lkd)$（不含 indexer 成本）。",
+    "example": "DeepSeek-V3.2 的 DSA 选 top-k 做注意力；NSA 用三路稀疏。",
+    "related": [
+      "attention",
+      "nsa",
+      "dsa",
+      "csa-hca"
+    ],
+    "papers": [
+      "nsa",
+      "deepseek-v3.2",
+      "deepseek-v4"
+    ]
+  },
+  {
+    "slug": "nsa",
+    "en": "NSA",
+    "full": "Native Sparse Attention",
+    "zh": "原生稀疏注意力",
+    "aliases": [
+      "NSA",
+      "Native Sparse Attention",
+      "原生稀疏注意力"
+    ],
+    "one": "把压缩、细粒度选择、滑窗三种注意力路径合在一起，并从头端到端训练。",
+    "analogy": "读长文：先看章节目录摘要（压缩），再挑相关段落（选择），同时不忘记最近读过的句子（滑窗）。",
+    "definition": "每条路径有自己的投影/权重，输出经门控合并；配套硬件对齐 kernel。",
+    "how": "不是推理时才套稀疏，而是预训练时就让稀疏参与前向与反向。",
+    "math": "$\\mathbf{o}_t=\\sum_{s\\in\\{\\text{cmp},\\text{sel},\\text{win}\\}}g_s\\cdot\\operatorname{Attn}_s(\\mathbf{q}_t,\\cdots)$。",
+    "example": "NSA 在 64K 长度下报告最高 11.6× 解码加速，并保持或超过 full attention 的基准表现。",
+    "related": [
+      "sparse-attention",
+      "dsa"
+    ],
+    "papers": [
+      "nsa"
+    ]
+  },
+  {
+    "slug": "dsa",
+    "en": "DSA",
+    "full": "DeepSeek Sparse Attention",
+    "zh": "DeepSeek 稀疏注意力",
+    "aliases": [
+      "DSA",
+      "DeepSeek Sparse Attention",
+      "DeepSeek 稀疏注意力"
+    ],
+    "one": "一个轻量 lightning indexer 为历史 token 打分，主注意力只对 top-k 个 token 计算。",
+    "analogy": "先让一个廉价的索引员扫一遍所有笔记并标出最相关的 k 条，再由主注意力精读这 k 条。",
+    "definition": "V3.2 引入；在 MLA 下实例化。先密集 warm-up 再稀疏训练。",
+    "how": "indexer 仍为 $O(L^2)$，但比主注意力便宜得多；主注意力从 $O(L^2)$ 降到 $O(Lk)$。",
+    "math": "$I_{t,s}=\\sum_j w_{t,j}\\operatorname{ReLU}(\\mathbf{q}_{t,j}^I\\cdot\\mathbf{k}_s^I)$；选 top-k 的 KV 后再算主注意力。",
+    "example": "V3.2 的核心注意力复杂度从 $O(L^2)$ 降为 $O(Lk)$；这不意味着整个模型全部 $O(Lk)$。",
+    "related": [
+      "sparse-attention",
+      "mla",
+      "csa-hca"
+    ],
+    "papers": [
+      "deepseek-v3.2",
+      "deepseek-v4"
+    ]
+  },
+  {
+    "slug": "csa-hca",
+    "en": "CSA / HCA",
+    "full": "Compressed Sparse Attention / Heavily Compressed Attention",
+    "zh": "压缩稀疏注意力 / 重压缩注意力",
+    "aliases": [
+      "CSA",
+      "HCA",
+      "CSA/HCA",
+      "Compressed Sparse Attention",
+      "Heavily Compressed Attention"
+    ],
+    "one": "V4 的两条长上下文注意力路径：CSA 先压缩再稀疏选择，HCA 更狠地压缩但保留稠密注意力。",
+    "analogy": "一个像“缩成摘要再挑重点”，另一个像“做成超短提纲后全部看完”；两者混合兼顾精确与成本。",
+    "definition": "CSA 对 KV 沿序列维压缩后做 DSA 式 top-k；HCA 用更强压缩并保持 dense attention。",
+    "how": "配合共享 KV MQA、分组输出投影、滑窗分支与 1M context 的缓存管理。",
+    "math": "两路输出加权合并；具体定义见 V4 §2.3。",
+    "example": "V4 用 CSA+HCA 混合注意力；1M 上下文时 Pro 的推理 FLOPs 是 V3.2 的 27%，KV cache 为 10%。",
+    "related": [
+      "dsa",
+      "sparse-attention"
+    ],
+    "papers": [
+      "deepseek-v4"
+    ]
+  },
+  {
+    "slug": "mhc",
+    "en": "mHC",
+    "full": "Manifold-Constrained Hyper-Connections",
+    "zh": "流形约束超连接",
+    "aliases": [
+      "mHC",
+      "Manifold-Constrained Hyper-Connections",
+      "流形约束超连接"
+    ],
+    "one": "把 Hyper-Connections 的残差映射限制为双随机矩阵，恢复恒等映射、让训练更稳定。",
+    "analogy": "拓宽残差通道后，既要多条路都通，也要每层把信号“按比例混合”，不能无限放大。",
+    "definition": "把残差映射投影到 Birkhoff 多面体（双随机矩阵）用 Sinkhorn-Knopp 实现；每层表示是输入的凸组合。",
+    "how": "双随机矩阵行和列和为 1，复合后仍双随机；均值保持、范数受控。系残差拓扑改造，不是 attention。",
+    "math": "$H^{res}\\in\\mathcal{B}_{n}=\\{P\\ge0:P\\mathbf1=\\mathbf1,\\mathbf1^\\top P=\\mathbf1^\\top\\}$。",
+    "example": "V4 采用 mHC；论文在 27B 规模报告稳定性和扩展性提升。",
+    "related": [
+      "residual-connection"
+    ],
+    "papers": [
+      "mhc",
+      "deepseek-v4"
+    ]
+  },
+  {
+    "slug": "engram",
+    "en": "Engram",
+    "full": "Engram / Conditional Memory",
+    "zh": "Engram / 条件记忆",
+    "aliases": [
+      "Engram",
+      "conditional memory",
+      "条件记忆"
+    ],
+    "one": "用上下文中的哈希 N-gram 以 O(1) 查静态可训练嵌入表，作为与 MoE 互补的稀疏轴。",
+    "analogy": "MoE 是“找谁来计算”，Engram 是“直接翻随身小词典查一下”。它不是 RAG，也不访问外部文档。",
+    "definition": "按 token 的 n-gram 哈希到表项，上下文门控后加到隐藏状态；参数是静态但可训练的表。",
+    "how": "与 MoE 计算维度的稀疏互补；固定预算下提出 U 形 scaling law 来配比 memory 与 compute。",
+    "math": "$g_t=\\operatorname{Gate}(x_t,h_t)$，$e_t=\\operatorname{Lookup}(\\operatorname{hash}(n\\text{-gram}_t))$。",
+    "example": "27B 规模下，Engram 在 iso-params/iso-FLOPs 条件下优于 MoE 基线；V4.1-Flash 用 196B Engram 参数。",
+    "related": [
+      "moe"
+    ],
+    "papers": [
+      "engram",
+      "deepseek-v4.1-flash"
+    ]
+  },
+  {
+    "slug": "muon",
+    "en": "Muon",
+    "full": "Muon Optimizer",
+    "zh": "Muon 优化器",
+    "aliases": [
+      "Muon",
+      "Muon optimizer",
+      "Muon 优化器"
+    ],
+    "one": "对梯度/动量矩阵做正交化更新的优化器（区别于 Adam）。",
+    "analogy": "把每一步更新方向“校正到更均匀的方向”，避免某些方向被过度放大。",
+    "definition": "在矩阵参数上对动量做 Newton-Schulz 正交化后更新；常与 Adam 并用（非矩阵参数）。",
+    "how": "V4 采用 Muon 追求更快收敛与训练稳定性，并配套混合 Newton-Schulz 与 kernel 实现。",
+    "math": "$O_t=\\operatorname{NS}(\\text{动量})$；$W_t=W_{t-1}-\\eta O_t$。",
+    "example": "V4 的 Muon 是“下一代架构”部分的重要训练改动。",
+    "related": [],
+    "papers": [
+      "deepseek-v4"
+    ]
+  },
+  {
+    "slug": "context-window",
+    "en": "Context Window",
+    "full": "Context Window",
+    "zh": "上下文窗口",
+    "aliases": [
+      "context length",
+      "context window",
+      "上下文长度",
+      "上下文窗口"
+    ],
+    "one": "模型一次能看到的最大 token 数（训练时设定，推理时可扩展）。",
+    "analogy": "读长文的视野范围；窗口越大，能同时翻看的材料越多，但注意力与缓存成本也越高。",
+    "definition": "训练/推理时允许的最大输入长度；长上下文能力不仅指窗口长度，也指能有效利用多远的信息。",
+    "how": "通过更长序列的训练、位置编码外推（如 YaRN）、稀疏/压缩注意力实现。",
+    "math": "窗口为 $L$ 时，朴素注意力矩阵大小为 $L\\times L$。",
+    "example": "DeepSeek-V2 用 YaRN 把默认 4K 扩到 128K；V4 支持 1M。",
+    "related": [
+      "attention",
+      "sparse-attention",
+      "rope"
+    ],
+    "papers": [
+      "deepseek-v2",
+      "deepseek-v4"
+    ]
+  },
+  {
+    "slug": "test-time-compute",
+    "en": "Test-time Compute",
+    "full": "Test-time Compute / Inference-time Scaling",
+    "zh": "测试时计算 / 推理时扩展",
+    "aliases": [
+      "test-time compute",
+      "test time compute",
+      "test-time scaling",
+      "推理时计算"
+    ],
+    "one": "在推理时多花算力：多采样、搜索、验证、延长思考，以换取更好答案。",
+    "analogy": "考试时多检查几遍、多想一会儿，而不是只凭第一反应。",
+    "definition": "模型参数不变，在 inference 阶段用更多计算提升性能；与“训练更大模型”相对。",
+    "how": "self-consistency、best-of-n、MCTS、长时间 CoT、verifier 打分等。",
+    "math": "通常近似 $P(\\text{正确})\\uparrow$，但计算成本 $C$ 也线性或更高增长。",
+    "example": "DeepSeekMath-V2 的 118/120 是 scaled test-time compute 下自报。",
+    "related": [
+      "rlvr",
+      "grpo"
+    ],
+    "papers": [
+      "deepseek-r1",
+      "deepseek-math-v2"
+    ]
+  },
+  {
+    "slug": "flash-attention",
+    "en": "FlashAttention",
+    "full": "FlashAttention",
+    "zh": "FlashAttention",
+    "aliases": [
+      "FlashAttention",
+      "flash attention",
+      "Flash Attention"
+    ],
+    "one": "通过分块与融合在 GPU 上高效计算注意力，不物化完整的 $L^2$ 矩阵。",
+    "analogy": "不把整张巨大表格打印出来，而是分块在高速缓存里逐块算完就丢，省内存也省带宽。",
+    "definition": "IO-aware 的精确注意力实现；不是近似算法，反向也会重算而不是存全分数矩阵。",
+    "how": "把 Q/K/V 切块，fused kernel 在 SRAM 里做 softmax；显存从 $O(L^2)$ 降到 $O(L)$（仍有计算量）。",
+    "math": "计算量仍约 $O(L^2d)$，但 HBM 访问更少、无需 $L\\times L$ 常驻。",
+    "example": "“训练时注意力 $O(L^2)$”与“decode 时 KV cache 随 $L$ 线性”不是一回事；FlashAttention 不改变长上下文 KV cache 的线性增长。",
+    "related": [
+      "attention",
+      "kv-cache"
+    ],
+    "papers": [
+      "deepseek-v2"
+    ]
+  }
+]

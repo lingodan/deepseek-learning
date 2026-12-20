@@ -1,0 +1,206 @@
+{
+  "nodes": [
+    "deepseek-moe",
+    "deepseek-v2",
+    "deepseek-v3",
+    "deepseek-math",
+    "deepseek-r1",
+    "deepseek-coder",
+    "deepseek-coder-v2",
+    "deepseek-prover",
+    "deepseek-prover-v1.5",
+    "deepseek-prover-v2",
+    "deepseek-vl2",
+    "janus-pro",
+    "deepseek-ocr2",
+    "nsa",
+    "deepseek-v3.2",
+    "mhc",
+    "engram",
+    "deepseek-v4",
+    "deepseek-v4.1-flash",
+    "deepseek-math-v2",
+    "deepseek-vl",
+    "janus",
+    "deepseek-ocr",
+    "deepseek-llm",
+    "dsec"
+  ],
+  "edges": [
+    {
+      "from": "deepseek-moe",
+      "to": "deepseek-v2",
+      "type": "inherits",
+      "label": "DeepSeekMoE 是其 FFN 基础",
+      "evidence": "V2 §2.2.1"
+    },
+    {
+      "from": "deepseek-v2",
+      "to": "deepseek-v3",
+      "type": "inherits",
+      "label": "MLA + DeepSeekMoE",
+      "evidence": "V3 摘要、§2.1"
+    },
+    {
+      "from": "deepseek-v2",
+      "to": "deepseek-coder-v2",
+      "type": "continues",
+      "label": "从 V2 中间 checkpoint 继续预训练",
+      "evidence": "Coder-V2 摘要"
+    },
+    {
+      "from": "deepseek-coder",
+      "to": "deepseek-coder-v2",
+      "type": "lineages",
+      "label": "代码模型同一路线",
+      "evidence": "Coder-V2 §1"
+    },
+    {
+      "from": "deepseek-coder",
+      "to": "deepseek-math",
+      "type": "base",
+      "label": "从 Coder-Base-v1.5 7B 继续预训练",
+      "evidence": "DeepSeekMath 摘要"
+    },
+    {
+      "from": "deepseek-math",
+      "to": "deepseek-r1",
+      "type": "method",
+      "label": "GRPO",
+      "evidence": "R1 §2.1"
+    },
+    {
+      "from": "deepseek-v3",
+      "to": "deepseek-r1",
+      "type": "base",
+      "label": "从 V3-Base 开始 RL",
+      "evidence": "R1 §2"
+    },
+    {
+      "from": "deepseek-math",
+      "to": "deepseek-prover",
+      "type": "base",
+      "label": "微调 DeepSeekMath 7B",
+      "evidence": "Prover 摘要"
+    },
+    {
+      "from": "deepseek-prover",
+      "to": "deepseek-prover-v1.5",
+      "type": "extends",
+      "label": "V1.5 改进 V1",
+      "evidence": "Prover-V1.5 摘要"
+    },
+    {
+      "from": "deepseek-prover-v1.5",
+      "to": "deepseek-prover-v2",
+      "type": "lineages",
+      "label": "形式化证明的下一代",
+      "evidence": "Prover-V2 §1"
+    },
+    {
+      "from": "deepseek-v3",
+      "to": "deepseek-prover-v2",
+      "type": "method",
+      "label": "V3 生成递归子目标数据",
+      "evidence": "Prover-V2 摘要"
+    },
+    {
+      "from": "deepseek-prover-v1.5",
+      "to": "deepseek-math-v2",
+      "type": "related",
+      "label": "从证明反馈到自验证",
+      "evidence": "DeepSeekMath-V2 §1"
+    },
+    {
+      "from": "deepseek-v2",
+      "to": "deepseek-vl2",
+      "type": "inherits",
+      "label": "采用 DeepSeekMoE 与 MLA",
+      "evidence": "VL2 摘要"
+    },
+    {
+      "from": "deepseek-vl",
+      "to": "deepseek-vl2",
+      "type": "extends",
+      "label": "VL 系列的升级",
+      "evidence": "VL2 摘要"
+    },
+    {
+      "from": "janus",
+      "to": "janus-pro",
+      "type": "extends",
+      "label": "Janus 的规模扩展",
+      "evidence": "Janus-Pro 摘要"
+    },
+    {
+      "from": "deepseek-ocr",
+      "to": "deepseek-ocr2",
+      "type": "extends",
+      "label": "OCR 2 的下一版",
+      "evidence": "OCR 2 摘要"
+    },
+    {
+      "from": "nsa",
+      "to": "deepseek-v3.2",
+      "type": "related",
+      "label": "同属原生可训练稀疏注意力路线",
+      "evidence": "V3.2 §2.1 引用；DSA 不是 NSA 的复制"
+    },
+    {
+      "from": "deepseek-v3",
+      "to": "deepseek-v3.2",
+      "type": "extends",
+      "label": "基于 V3 系列继续预训练",
+      "evidence": "V3.2 §2.1"
+    },
+    {
+      "from": "deepseek-v3.2",
+      "to": "deepseek-math-v2",
+      "type": "base",
+      "label": "基于 V3.2-Exp-Base",
+      "evidence": "DeepSeekMath-V2 §2.2"
+    },
+    {
+      "from": "mhc",
+      "to": "deepseek-v4",
+      "type": "adopted",
+      "label": "V4 采用 mHC",
+      "evidence": "V4 §2.2"
+    },
+    {
+      "from": "engram",
+      "to": "deepseek-v4.1-flash",
+      "type": "adopted",
+      "label": "V4.1-Flash 整合 196B Engram 参数",
+      "evidence": "V4.1-Flash §2.4.2"
+    },
+    {
+      "from": "deepseek-v4",
+      "to": "deepseek-v4.1-flash",
+      "type": "extends",
+      "label": "V4.1-Flash 继续压缩 KV cache",
+      "evidence": "V4.1-Flash 摘要"
+    },
+    {
+      "from": "deepseek-v3",
+      "to": "deepseek-v4",
+      "type": "inherits",
+      "label": "沿用 MoE 与 MTP",
+      "evidence": "V4 §2.1"
+    },
+    {
+      "from": "deepseek-v3.2",
+      "to": "deepseek-v4",
+      "type": "extends",
+      "label": "DSA → CSA 的长上下文路线",
+      "evidence": "V4 §2.3"
+    },
+    {
+      "from": "deepseek-v2",
+      "to": "deepseek-v4",
+      "type": "lineages",
+      "label": "从 MLA 到 CSA/HCA（注意不是直接继承 MLA）",
+      "evidence": "V4 §2.1、§2.3"
+    }
+  ]
+}
