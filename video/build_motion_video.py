@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """DeepSeek-V2 §2.1.2 — a narrated motion-graphics short (not a slide deck).
 
-Outputs (in video/): deepseek-v2-mla-70s.mp4 + cover + srt + script.
+Outputs (in video/): deepseek-v2-mla-75s.mp4 + cover + srt + script.
 
 Dependencies:
   - Pillow, numpy: bundled Python
@@ -21,6 +21,7 @@ import subprocess
 import sys
 import time
 import wave
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -58,34 +59,41 @@ AMBER = (255, 176, 108)
 AMBER_D = (139, 88, 52)
 CARD = (10, 27, 24)
 
-SANS = "/System/Library/Fonts/Hiragino Sans GB.ttc"
-MENLO = "/System/Library/Fonts/Menlo.ttc"
+FONTDIR = HERE / "fonts"
+NOTO_SC = FONTDIR / "NotoSansSC" / "NotoSansSC-wght.ttf"
+OPENMONO = FONTDIR / "OpenMonoNerd"
 
 
+@lru_cache(maxsize=None)
 def f_sans(size, bold=False):
-    return ImageFont.truetype(SANS, size, 2 if bold else 0)
+    # Noto Sans SC (variable) for Chinese + fallback Latin.
+    f = ImageFont.truetype(str(NOTO_SC), size)
+    f.set_variation_by_name("Bold" if bold else "Regular")
+    return f
 
 
+@lru_cache(maxsize=None)
 def f_mono(size, bold=True):
-    return ImageFont.truetype(MENLO, size, 1 if bold else 0)
+    # OpenMono Nerd is a monospaced Latin/digit/icon face (no CJK coverage).
+    return ImageFont.truetype(str(OPENMONO / f"OpenMonoNerd-{'Bold' if bold else 'Medium'}.ttf"), size)
 
 
 SCENES = [
     dict(say="大模型每写一个字，都像在参加开卷考试：得先把前面的笔记，从头翻一遍。",
          caption="大模型每写一个字，\n都像在参加开卷考试。"),
-    dict(say="这本笔记叫 KV 缓存。上下文从 4K 到 128K，它也跟着变厚三十二倍。",
+    dict(say="这本笔记叫 KV 缓存。上下文从四千到十二万八千，它也跟着变厚三十二倍。",
          caption="这本笔记，叫 KV 缓存。\n上下文 ×32，它也 ×32。"),
     dict(say="于是有人让几个注意力头共用笔记，比如 GQA、MQA。缓存省了，成绩却会掉一点。",
          caption="GQA / MQA：共用笔记\n缓存省了，成绩会掉一点。"),
-    dict(say="DeepSeek 的办法更绝：别带整本笔记，只带一张摘要卡。它叫 MLA。",
+    dict(say="深度求索的办法更绝：别带整本笔记，只带一张摘要卡。它叫 MLA。",
          caption="别带整本笔记，\n只带一张摘要卡。它叫 MLA。"),
-    dict(say="一张 512 维的卡片，就装下一个 token 的 K 和 V。需要时再展开；更妙的是，连展开都能被吸收进查询和输出的矩阵里。",
+    dict(say="一张五百一十二维的卡片，就装下一个 token 的键和值。需要的时候再展开；更妙的是，连展开都能被吸收进查询和输出的矩阵里。",
          caption="512 维摘要卡，装下 K 和 V。\n展开还能被 Q / O 吸收。"),
-    dict(say="可位置信息怎么办？RoPE 和这种压缩不兼容。那就再加一条 64 维的小支路。",
+    dict(say="可位置信息怎么办？旋转位置编码和这种压缩不兼容。那就再加一条六十四维的小支路。",
          caption="RoPE 与低秩压缩不兼容\n再加一条 64 维的小支路。"),
-    dict(say="结果，相对 DeepSeek 67B，KV 缓存减少百分之九十三点三，生成吞吐提升至五点七六倍；支持 128K 上下文，每个 token 只激活 210 亿参数。",
+    dict(say="结果，相对深度求索六十七 B，KV 缓存减少百分之九十三点三。最大吞吐量提升至五点七六倍；支持十二万八千上下文，每个 token 只激活两百一十亿个参数。",
          caption="相对 DeepSeek 67B：\nKV cache 减少 93.3% · 吞吐 5.76×\n128K 上下文 · 每 token 激活 21B"),
-    dict(say="记住：MLA，用一张低秩摘要卡，换掉了完整的 K 和 V。完整图解，在 DeepSeek Papers。",
+    dict(say="这就是 MLA。用一张低秩摘要卡，换掉了完整的 K 和 V。完整图解，在 DeepSeek Papers。",
          caption="MLA：一张低秩摘要卡\n完整图解在 DeepSeek Papers"),
 ]
 
@@ -161,9 +169,11 @@ def write_docs(starts, ends, cuts):
     srt = []
     for i, s in enumerate(SCENES):
         srt.append(f"{i+1}\n{srt_time(starts[i])} --> {srt_time(ends[i] + (GAP if i < 7 else TAIL))}\n{s['caption']}\n")
-    (HERE / "deepseek-v2-mla-70s.srt").write_text("\n".join(srt), encoding="utf-8")
-    md = ["# DeepSeek-V2 §2.1.2 · 短视频口播稿（动态版）", "",
-          f"时长：约 {cuts[-1]:.0f} 秒 · 1080×1920 · 30fps · 中文神经语音：{VOICE}", "",
+    (HERE / "deepseek-v2-mla-75s.srt").write_text("\n".join(srt), encoding="utf-8")
+    md = ["# DeepSeek-V2 §2.1.2 · 短视频口播稿（声纹克隆版）", "",
+          f"时长：约 {cuts[-1]:.0f} 秒 · 1080×1920 · 30fps", "",
+          "配音：F5-TTS MLX zero-shot 声纹克隆（用户本人提供的录音）+ 高频提亮 EQ。", "",
+          "字体：OpenMono Nerd（英文 / 数字 / 公式） + Noto Sans SC（中文）。", "",
           "来源：DeepSeek-V2, arXiv:2405.04434v5, §2.1.2", "",
           "风格：开卷考试类比 · 动态图形 · 无 PPT 式要点页", ""]
     for i, s in enumerate(SCENES):
@@ -172,7 +182,7 @@ def write_docs(starts, ends, cuts):
            "相对 DeepSeek 67B 的论文报告值：KV cache −93.3%，最大生成吞吐 5.76×，训练成本 −42.5%；128K 上下文；236B 总参数 / 21B 激活。",
            "", "每层每 token 的 MHA K+V 元素数为 2×128×128=32,768；MLA 主 latent 为 512 维（另有 64 维 RoPE 支路）。",
            "", "AI 辅助内容，非 DeepSeek 官方；引用以论文为准。"]
-    (HERE / "deepseek-v2-mla-70s-script.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    (HERE / "deepseek-v2-mla-75s-script.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
 
 # ---------------------------------------------------------------------------
@@ -643,14 +653,14 @@ def build_cover():
     d.text((84, 820), "和一张 512 维的摘要卡", font=f_sans(57, True), fill=CYAN)
     rounded(d, (84, 980, 996, 1140), 26, fill=(8, 28, 23), outline=CYAN_D, width=2)
     d.text((540, 1002), "DeepSeek-V2  §2.1.2", font=f_mono(49), fill=WHITE, anchor="ma")
-    d.text((540, 1072), "70 秒读懂 MLA", font=f_sans(42, True), fill=AMBER, anchor="ma")
+    d.text((540, 1072), "75 秒读懂 MLA", font=f_sans(42, True), fill=AMBER, anchor="ma")
     d.text((540, 1500), "DeepSeek Papers", font=f_sans(72, True), fill=CYAN, anchor="ma")
     d.text((540, 1590), "lingodan.github.io/deepseek-learning", font=f_mono(34), fill=MUTED, anchor="ma")
-    img.save(HERE / "deepseek-v2-mla-70s-cover.png", optimize=True)
+    img.save(HERE / "deepseek-v2-mla-75s-cover.png", optimize=True)
 
 
 def encode(narration, total):
-    out = HERE / "deepseek-v2-mla-70s.mp4"
+    out = HERE / "deepseek-v2-mla-75s.mp4"
     nframes = int(round(total * FPS))
     cmd = [FFMPEG, "-y", "-loglevel", "error",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
@@ -678,7 +688,10 @@ CUTS = None
 
 def main():
     global CUTS
-    audio_dir = synth()
+    if "--voice-dir" in sys.argv:
+        audio_dir = Path(sys.argv[sys.argv.index("--voice-dir") + 1]).resolve()
+    else:
+        audio_dir = synth()
     narration, total, starts, ends, CUTS = build_audio(audio_dir)
     write_docs(starts, ends, CUTS)
     build_cover()
@@ -691,7 +704,9 @@ def preview_only():
     """Write one frame around the middle of each scene for layout QA (not used in the final)."""
     global CUTS
     audio_dir = BUILD / "voice"
-    if not (audio_dir / "v01.wav").exists():
+    if "--voice-dir" in sys.argv:
+        audio_dir = Path(sys.argv[sys.argv.index("--voice-dir") + 1]).resolve()
+    elif not (audio_dir / "v01.wav").exists():
         audio_dir = synth()
     narration, total, starts, ends, cuts = build_audio(audio_dir)
     CUTS = cuts
