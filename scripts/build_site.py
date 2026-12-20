@@ -549,6 +549,7 @@ def build_reader() -> str:
     <span class="tag">arXiv:2405.04434v5</span>
     <span class="tag">DeepSeek-AI · 2024-05</span>
     <span class="tag green">完整样板</span>
+    <a class="tag" href="../video/deepseek-v2-mla-70s.mp4" target="_blank" rel="noopener">▶ 70 秒视频 ↗</a>
     <a class="tag" href="../papers/deepseek-v2.html">论文元数据 →</a>
   </div>
   <div class="reader-progress-wrap">
@@ -1130,6 +1131,10 @@ def copy_static(out: Path, public: bool) -> None:
         shutil.copytree(vendor, assets / "vendor", dirs_exist_ok=True)
     write_data_js(out)
     write_favicon(out)
+    # Public short video (original, no paper PDFs): included in both local and public builds.
+    videodir = ROOT / "public" / "video"
+    if videodir.exists():
+        shutil.copytree(videodir, out / "video", dirs_exist_ok=True)
     # Local-only PDFs: included in local preview if present; skipped for public builds.
     if not public:
         pdfdir = ROOT / "public" / "pdfs"

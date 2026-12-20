@@ -9,3 +9,7 @@ site/build/
 .DS_Store
 .local/
 node_modules/
+video/audio/
+video/slides/
+video/slides.txt
+video/__pycache__/
