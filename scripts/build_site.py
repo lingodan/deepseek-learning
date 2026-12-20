@@ -71,6 +71,38 @@ TERM_BY_SLUG = {t["slug"]: t for t in GLOSSARY}
 FORMULAS = read_json("formulas.json")
 PATHS = read_json("paths.json")
 GRAPH = read_json("graph.json")
+
+# 手工图谱坐标（单位与 graphSvg 的 viewBox 相同）。
+# 上带：架构与训练；中带：推理与数学；下带：代码与多模态。
+# 坐标是“阅读排版”，不是时间轴：带内从左到右表示承接方向。
+GRAPH_NODE_CENTERS = {
+    "nsa": (520, 40),
+    "mhc": (705, 40),
+    "engram": (885, 40),
+    "deepseek-moe": (62, 96),
+    "deepseek-v2": (200, 96),
+    "deepseek-v3": (345, 96),
+    "deepseek-v3.2": (520, 96),
+    "deepseek-v4": (705, 96),
+    "deepseek-v4.1-flash": (885, 96),
+    "deepseek-coder": (62, 222),
+    "deepseek-math": (200, 222),
+    "deepseek-r1": (520, 222),
+    "deepseek-prover": (345, 330),
+    "deepseek-prover-v1.5": (520, 330),
+    "deepseek-prover-v2": (705, 330),
+    "deepseek-math-v2": (885, 222),
+    "deepseek-coder-v2": (120, 455),
+    "deepseek-vl": (300, 455),
+    "deepseek-vl2": (300, 545),
+    "janus": (470, 455),
+    "janus-pro": (470, 545),
+    "deepseek-ocr": (640, 455),
+    "deepseek-ocr2": (640, 545),
+    "deepseek-llm": (835, 455),
+    "dsec": (935, 455),
+}
+
 READER = read_json("deepseek-v2/reader.json")
 QUIZ = read_json("deepseek-v2/quiz.json")
 READER_SECTIONS = READER["sections"]
@@ -820,6 +852,109 @@ def build_graph_page() -> str:
             f'<td>{esc(e["label"])}</td><td class="small muted">{esc(e.get("evidence", ""))}</td></tr>'
         )
 
+    # The graph is a hand-laid SVG (no force layout, no client-side JavaScript).
+    # Every node and every edge must be in the output: the table below is the
+    # canonical evidence list, and the picture is the scannable overview.
+    missing_centers = [slug for slug in nodes if slug not in GRAPH_NODE_CENTERS]
+    if missing_centers:
+        raise ValueError(f"graph nodes without a diagram position: {missing_centers}")
+
+    node_geo = {}
+    for slug in nodes:
+        label = PAPER_BY_SLUG[slug]["short"]
+        width = max(44, round(len(label) * 6.5 + 18))
+        cx, cy = GRAPH_NODE_CENTERS[slug]
+        node_geo[slug] = {"cx": cx, "cy": cy, "w": width, "label": label}
+
+    def left(slug):
+        g = node_geo[slug]
+        return (g["cx"] - g["w"] / 2, g["cy"])
+
+    def right(slug):
+        g = node_geo[slug]
+        return (g["cx"] + g["w"] / 2, g["cy"])
+
+    def top(slug):
+        g = node_geo[slug]
+        return (g["cx"], g["cy"] - 15)
+
+    def bottom(slug):
+        g = node_geo[slug]
+        return (g["cx"], g["cy"] + 15)
+
+    def line(p1, p2):
+        return f"M {p1[0]:.1f} {p1[1]:.1f} L {p2[0]:.1f} {p2[1]:.1f}"
+
+    edge_path_map = {
+        # 架构主线
+        ("deepseek-moe", "deepseek-v2"): line(right("deepseek-moe"), left("deepseek-v2")),
+        ("deepseek-v2", "deepseek-v3"): line(right("deepseek-v2"), left("deepseek-v3")),
+        ("deepseek-v3", "deepseek-v3.2"): line(right("deepseek-v3"), left("deepseek-v3.2")),
+        ("deepseek-v3.2", "deepseek-v4"): line(right("deepseek-v3.2"), left("deepseek-v4")),
+        ("deepseek-v4", "deepseek-v4.1-flash"): line(right("deepseek-v4"), left("deepseek-v4.1-flash")),
+        ("nsa", "deepseek-v3.2"): line(bottom("nsa"), top("deepseek-v3.2")),
+        ("mhc", "deepseek-v4"): line(bottom("mhc"), top("deepseek-v4")),
+        ("engram", "deepseek-v4.1-flash"): line(bottom("engram"), top("deepseek-v4.1-flash")),
+        # 跨过 V3.2 的两条架构边：走主线下方，不穿过节点
+        ("deepseek-v3", "deepseek-v4"): "M 365 111 C 365 148, 690 148, 690 111",
+        ("deepseek-v2", "deepseek-v4"): "M 182 111 C 182 196, 720 196, 720 111",
+        # 推理 / 数学
+        ("deepseek-coder", "deepseek-math"): line(right("deepseek-coder"), left("deepseek-math")),
+        ("deepseek-math", "deepseek-r1"): line(right("deepseek-math"), left("deepseek-r1")),
+        ("deepseek-v3", "deepseek-r1"): "M 332 111 C 332 160, 495 155, 495 207",
+        ("deepseek-math", "deepseek-prover"): "M 200 237 C 200 270, 285 280, 320 315",
+        ("deepseek-prover", "deepseek-prover-v1.5"): line(right("deepseek-prover"), left("deepseek-prover-v1.5")),
+        ("deepseek-prover-v1.5", "deepseek-prover-v2"): line(right("deepseek-prover-v1.5"), left("deepseek-prover-v2")),
+        ("deepseek-v3", "deepseek-prover-v2"): "M 365 111 C 365 145, 380 166, 415 166 L 610 166 Q 625 166 625 181 L 625 285 Q 625 300 640 300 L 690 300 Q 705 300 705 315",
+        ("deepseek-prover-v1.5", "deepseek-math-v2"): "M 594 330 C 650 280, 760 250, 827 222",
+        ("deepseek-v3.2", "deepseek-math-v2"): "M 550 111 C 610 160, 750 160, 860 207",
+        # 代码与多模态
+        ("deepseek-v2", "deepseek-coder-v2"): "M 172 111 C 150 140, 132 175, 132 222 L 132 385 C 132 418, 139 432, 150 440",
+        ("deepseek-coder", "deepseek-coder-v2"): "M 62 237 C 62 300, 75 370, 90 440",
+        ("deepseek-v2", "deepseek-vl2"): "M 230 111 C 255 150, 285 300, 310 530",
+        ("deepseek-vl", "deepseek-vl2"): "M 292 470 L 292 530",
+        ("janus", "janus-pro"): line(bottom("janus"), top("janus-pro")),
+        ("deepseek-ocr", "deepseek-ocr2"): line(bottom("deepseek-ocr"), top("deepseek-ocr2")),
+    }
+    missing_paths = [(e["from"], e["to"]) for e in edges if (e["from"], e["to"]) not in edge_path_map]
+    if missing_paths:
+        raise ValueError(f"graph edges without a diagram path: {missing_paths}")
+
+    incident = {e["from"] for e in edges} | {e["to"] for e in edges}
+    isolated = [slug for slug in nodes if slug not in incident]
+
+    edge_svg = []
+    for e in edges:
+        etype = e["type"]
+        a = node_geo[e["from"]]["label"]
+        b = node_geo[e["to"]]["label"]
+        marker = {"adopted": "arrowWarm", "method": "arrowMethod"}.get(etype, "arrow")
+        title = f'{a} → {b} · {REL_TYPES.get(etype, etype)} · {e["label"]} · 依据：{e.get("evidence", "")}'
+        edge_svg.append(
+            f'<g class="graph-edge {esc(etype)}" data-from="{esc(e["from"])}" data-to="{esc(e["to"])}">'
+            f'<title>{esc(title)}</title>'
+            f'<path d="{edge_path_map[(e["from"], e["to"])]}" marker-end="url(#{marker})"></path>'
+            f'</g>'
+        )
+
+    node_svg = []
+    for slug in nodes:
+        g = node_geo[slug]
+        label = g["label"]
+        date = PAPER_BY_SLUG[slug].get("date", "")
+        cls = "graph-node" + (" is-isolated" if slug in isolated else "")
+        node_svg.append(
+            f'<a class="{cls}" href="papers/{slug}.html" data-node="{esc(slug)}" aria-label="{esc(label)}：打开论文">'
+            f'<title>{esc(label)} · {esc(date)}</title>'
+            f'<rect x="{g["cx"] - g["w"] / 2:.1f}" y="{g["cy"] - 15:.1f}" width="{g["w"]}" height="30" rx="6"></rect>'
+            f'<text x="{g["cx"]:.1f}" y="{g["cy"]:.1f}" text-anchor="middle" dominant-baseline="central">{esc(label)}</text>'
+            f'</a>'
+        )
+
+    isolated_note = ""
+    if isolated:
+        isolated_note = '<text class="graph-caption" x="787" y="418">暂无已录入的关系边</text>'
+
     body = f'''
 <header class="page-header">
   <div class="shell">
@@ -832,22 +967,26 @@ def build_graph_page() -> str:
   <div class="graph-layout">
     <div>
       <div class="graph-canvas" id="graphCanvas">
-        <svg id="graphSvg" viewBox="0 0 1000 600" role="img" aria-label="DeepSeek 技术关系简图：MoE 到 V2 到 V3，Math 到 R1 到 V3.2 等">
+        <svg id="graphSvg" viewBox="0 0 1000 600" role="group" aria-label="DeepSeek 技术演进关系图：{len(nodes)} 个论文节点、{len(edges)} 条带证据的关系边">
+          <title>DeepSeek 技术演进关系图</title>
+          <desc>按主题分成三条带的手工关系图：上方是架构主线（DeepSeekMoE → V2 → V3 → V3.2 → V4 → V4.1-Flash），中间是推理与数学，下方是代码与多模态。节点可打开论文页面，连线悬停可看关系说明与证据；完整列表见下方表格。</desc>
           <defs>
-            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9e988b"/></marker>
-            <marker id="arrowWarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a95624"/></marker>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="graph-arrow-default" d="M 0 0 L 10 5 L 0 10 z"/></marker>
+            <marker id="arrowWarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="graph-arrow-warm" d="M 0 0 L 10 5 L 0 10 z"/></marker>
+            <marker id="arrowMethod" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="graph-arrow-method" d="M 0 0 L 10 5 L 0 10 z"/></marker>
           </defs>
-          <g id="graphEdges"></g>
-          <g id="graphNodes"></g>
+          <g id="graphEdges">{''.join(edge_svg)}</g>
+          <g id="graphNodes">{''.join(node_svg)}</g>
+          <g id="graphNotes" aria-hidden="true">{isolated_note}</g>
         </svg>
         <div class="graph-legend">
-          <span>灰色实线：继承 / 继续训练</span><span class="adopted">橙色：已被采用</span><span class="method">绿色：方法沿用</span><span class="related">虚线：概念关联</span>
+          <span>灰色实线：继承 / 演进 / 基座 / 同路线</span><span class="adopted">橙色：已被采用</span><span class="method">绿色：方法沿用</span><span class="related">虚线：概念关联</span>
         </div>
       </div>
-      <p class="small muted" style="margin-top:10px">这是按“技术线索”手工排版的示意图；完整关系、类型与证据见右表。共 {len(nodes)} 个节点 / {len(edges)} 条关系。</p>
+      <p class="small muted" style="margin-top:10px">这是按“技术线索”手工排版的示意图；完整关系、类型与证据见下表。共 {len(nodes)} 个节点 / {len(edges)} 条关系。{("其中 " + esc("、".join(node_geo[s]["label"] for s in isolated)) + " 暂无已录入的关系边，单列在右下角。") if isolated else ""}</p>
     </div>
     <aside class="paper-side">
-      <div class="side-card"><h3>怎么读图谱</h3><p>先看同一行的时间顺序，再看箭头旁的关系类型。箭头代表论文明确写出的继承或方法沿用；虚线只是一条概念关联。</p></div>
+      <div class="side-card"><h3>怎么读图谱</h3><p>箭头从左向右表示承接方向，颜色和线型区分关系类型；虚线只是一条概念关联。节点可点击进入论文，连线悬停可看说明与依据。</p></div>
       <div class="side-card"><h3>四条硬证据</h3><ul><li>V3 §2.1：MLA + DeepSeekMoE 继承自 V2。</li><li>R1 §2：从 V3-Base 开始 RL。</li><li>V4 §2.2：采用 mHC。</li><li>V4.1 §2.4.2：整合 Engram。</li></ul></div>
       <div class="side-card"><h3>边界</h3><p>没有画出的“关系”不等于不存在；只保留原文能直接支撑的边。</p></div>
     </aside>

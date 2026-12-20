@@ -1,6 +1,7 @@
 """Build and link regression tests for the static DeepSeek Papers site."""
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 import sys
@@ -73,6 +74,18 @@ class SiteBuildTests(unittest.TestCase):
                 if not target.exists():
                     broken.append((str(file.relative_to(self.out)), href))
         self.assertEqual(broken, [], broken[:20])
+
+    def test_graph_page_draws_every_node_and_edge(self):
+        graph = json.loads((ROOT / "content" / "graph.json").read_text(encoding="utf-8"))
+        h = self.read("graph.html")
+        self.assertEqual(h.count('class="graph-node'), len(graph["nodes"]))
+        self.assertEqual(h.count('class="graph-edge '), len(graph["edges"]))
+        self.assertIn('<g id="graphEdges"><g class="graph-edge', h)
+        self.assertIn('<g id="graphNodes"><a class="graph-node', h)
+        self.assertNotIn('<g id="graphEdges"></g>', h)
+        self.assertNotIn('<g id="graphNodes"></g>', h)
+        for edge in graph["edges"]:
+            self.assertIn(f'data-from="{edge["from"]}" data-to="{edge["to"]}"', h)
 
     def test_home_lists_all_papers(self):
         h = self.read("index.html")
