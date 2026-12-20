@@ -4,6 +4,8 @@
 >
 > **当前交付：Sprint 0 + Sprint 1** · 首篇完整样板：**DeepSeek-V2** · 静态站点 · 无后端 · 无模型 API。
 
+**在线访问：<https://lingodan.github.io/deepseek-learning/>**  ·  [GitHub 仓库](https://github.com/lingodan/deepseek-learning)
+
 本地预览（开发服务器已在本会话启动）：<http://127.0.0.1:4321/>
 
 ## 立即运行
@@ -22,7 +24,7 @@ python3 -m http.server 4321 --bind 127.0.0.1 --directory dist
 
 也可以 `npm run validate`、`npm run build`、`npm run serve`、`npm test`。
 
-- **GitHub Pages**：推送到 `main` 后，`.github/workflows/pages.yml` 会自动 `validate → build --public → upload → deploy`。在仓库 Settings → Pages 选择 GitHub Actions 即可。由于全站使用相对链接，不需要配置 `base`。
+- **GitHub Pages**：推送到 `main` 后，`.github/workflows/pages.yml` 会自动 `validate → build --public → 发布 dist 到 gh-pages`，Pages 从 `gh-pages` 分支构建。已经上线：<https://lingodan.github.io/deepseek-learning/>。由于全站使用相对链接，不需要配置 `base`。
 - **PDF 原文**：`python3 scripts/download_papers.py --all` 下载到 `public/pdfs/`，仅供本地阅读；默认公开构建不包含 PDF。详见 [docs/COPYRIGHT.md](docs/COPYRIGHT.md)。
 
 ## Sprint 0 + 1 实际完成了什么

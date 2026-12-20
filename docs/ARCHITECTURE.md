@@ -10,7 +10,7 @@
 | 交互 | 原生 ES5+ JavaScript（`app.js` / `reader.js` / `lab.js`） | 小团队可读，无框架；页面用 data 属性声明行为 |
 | 数学 | 本地 KaTeX（`site/assets/vendor/katex`） | 公式清晰且不依赖 CDN；公式源码留在 Markdown / JSON |
 | 状态 | `localStorage['deeppapers:v1']` | 无后端，符合本地笔记 / Obsidian 导出需求 |
-| 部署 | GitHub Actions + Pages artifact | 构建前 validate，`--public` 跳过本地 PDF |
+| 部署 | GitHub Actions → `gh-pages` 分支 | 构建前 validate，`--public` 跳过本地 PDF；Pages 从 `gh-pages` 构建 |
 
 **为什么不用 Astro/React**：本项目的内容是高度结构化的“段落对齐 + 中文长文”，不是需要 hydration 的复杂应用；静态模板 + 少量原生 JS 更轻、更可审查。若 Sprint 3 的可视化需要，可在同一内容协议上引入 React island，不影响数据层。
 
@@ -130,7 +130,7 @@ DeepSeek 官方新闻、GitHub（人工核实）──────────�
 2. `build_site.py` 总是删除并重建输出目录，避免陈旧页面。
 3. `--public` 完全不复制 `public/pdfs`；本地预览构建则可包含。
 4. `site/assets/vendor/katex` 随仓库提交（MIT），不需要运行时 CDN。
-5. GitHub Actions：`checkout → setup-python 3.12 → pip install -r requirements.txt → validate → build --public → configure-pages → upload-pages-artifact → deploy-pages`。
+5. GitHub Actions：`checkout → setup-python 3.12 → pip install -r requirements.txt → validate → build --public → peaceiris/actions-gh-pages@v4 发布 dist 到 gh-pages`，Pages 从 `gh-pages` 分支构建。在线地址：<https://lingodan.github.io/deepseek-learning/>。
 
 ## 8. 可访问性与适配
 

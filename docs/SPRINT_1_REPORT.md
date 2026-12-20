@@ -1,6 +1,8 @@
 # Sprint 0 + Sprint 1 交付报告
 
 - 日期：2026-12-20
+- 在线地址：<https://lingodan.github.io/deepseek-learning/>
+- 仓库：<https://github.com/lingodan/deepseek-learning>
 - 本地预览：<http://127.0.0.1:4321/> （开发服务器：`python3 -m http.server 4321 --bind 127.0.0.1 --directory dist`）
 - 首篇完整样板：DeepSeek-V2（arXiv:2405.04434v5）
 
@@ -70,7 +72,7 @@ headless Chrome（CDP）冒烟测试
 - 自动 pipeline 没有实现自动翻译 / 自动 L3；`ingest_arxiv.py` 只做元数据草稿与可选 PDF。
 - 交互实验室只有 KV cache 估算器；其余交互在 Sprint 3。
 - 没有全文搜索（Pagefind）、没有图谱拖拽、没有服务端账号、没有云同步。
-- 未实际创建 GitHub 远程仓库 / 推送（没有远程权限）；workflow 已就绪，推上 main 即可。
+- 已同步到 GitHub `lingodan/deepseek-learning`，`main` 与 `gh-pages` 已推送，Pages 已上线。自动部署工作流已改为构建并发布 `gh-pages`。
 
 ## 5. 下一步（Sprint 2 第一周建议）
 
